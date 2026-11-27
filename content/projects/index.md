@@ -4,17 +4,13 @@ date: 2025-10-06T01:27:02+02:00
 draft: false
 ---
 
-## Commercial Apps and SaaS
-
-### zora
-
-Zora is a commercial desktop email app that I’m building as a solo founder, primarily using Rust. The app will offer a 14-day free trial, followed by a paid license. It’s currently under active development and isn’t available just yet, but you can already check out its landing page. Stay tuned — Zora is coming soon!
-
-- https://zoramail.app <img src="/projects/zora.png" alt="zora icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 0 0 6px;border:none;border-radius:0;box-shadow:none;"> | Rust
-
-### Professional Work
+## Professional Work
 
 You can find details about my professional experience as a full-time software engineer and contractor on [LinkedIn](https://www.linkedin.com/in/pwittchen), or read a brief overview on my [Professional Experience](/experience) page.
+
+## Commercial Apps
+
+- https://zoramail.app (estimated release: December 2026) <img src="/projects/zora.png" alt="zora icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 0 0 6px;border:none;border-radius:0;box-shadow:none;"> | Rust
 
 ## Open-source
 
