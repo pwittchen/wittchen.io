@@ -330,21 +330,50 @@ body {
 }
 
 /* Tags */
-.post-tags a {
-    background: var(--muted);
-    color: var(--muted-foreground);
-    border: 1px solid var(--border);
-    border-radius: calc(var(--radius) * 0.75);
-    font-size: 0.75rem;
-    font-weight: 500;
-    padding: 0.375rem 0.75rem;
-    line-height: 1.5;
-    transition: all 0.15s ease;
+.post-tags {
+    gap: 8px;
 }
 
-.post-tags a:hover {
-    color: var(--primary);
-    border-color: var(--secondary);
+.post-tags a {
+    text-transform: lowercase;
+}
+
+.post-tags a,
+.terms-tags a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+    padding: 0.25rem 0.75rem;
+    transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.post-tags a::before,
+.terms-tags a::before {
+    content: '#';
+    color: var(--brand);
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-color: var(--brand);
+}
+
+.post-tags a:hover::before,
+.terms-tags a:hover::before {
+    opacity: 1;
 }
 
 /* Pagination - styled like profile buttons with subtle background */
@@ -615,26 +644,42 @@ button#theme-toggle:hover {
 }
 
 /* Terms / Tags page */
+.terms-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.terms-tags li {
+    margin: 0;
+}
+
 .terms-tags a {
-    background: hsl(0 0% 94%);
-    color: var(--muted-foreground);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 0.5rem 1rem;
-    font-weight: 500;
-    font-size: 0.875rem;
-    transition: all 0.15s ease;
-    display: inline-block;
-    margin: 0.25rem;
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.5rem 0.375rem 0.875rem;
 }
 
-.dark .terms-tags a {
-    background: hsl(0 0% 15%);
+.terms-tags a:active {
+    background: var(--brand-soft);
+    transform: scale(0.97);
 }
 
-.terms-tags a:hover {
-    color: var(--primary);
-    border-color: var(--secondary);
+.terms-tags .term-count {
+    margin-left: 0.375rem;
+    min-width: 1.5em;
+    padding: 0 0.4em;
+    border-radius: 999px;
+    background: var(--border);
+    color: var(--secondary);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    text-align: center;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.terms-tags a:hover .term-count {
+    background: var(--brand);
+    color: var(--entry);
 }
 
 /* Home info section */
