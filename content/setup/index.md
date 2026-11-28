@@ -10,9 +10,9 @@ Software
 --------
 - OS: [macOS](https://www.apple.com/pl/macos/)
 - shell: [zsh](https://www.zsh.org) + [oh my zsh](https://ohmyz.sh/) + [p10k](https://github.com/romkatv/powerlevel10k)
-- terminal: [iTerm2](https://iterm2.com/)
-- text editor: [vim](https://vim.org) / [neovim](https://neovim.io/)
-- non-terminal text editor and presentations: [kayet](https://getkayet.app)
+- terminal: [nox](https://noxterminal.app)
+- text editor: [neovim](https://neovim.io/)
+- non-terminal text editor + presentations: [kayet](https://getkayet.app)
 - IDE: [JetBrains IDEs](https://www.jetbrains.com/ides/) + [Zed](https://zed.dev/) + [Xcode](https://developer.apple.com/xcode/)
 - VCS: [Git](https://git-scm.com)
 - web browser: [Brave](https://brave.com)
