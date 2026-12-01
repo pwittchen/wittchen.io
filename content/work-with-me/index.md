@@ -9,7 +9,7 @@ I'm an **AI-native Agentic Software Engineer** with over 20 years of [profession
 ## What I can help with
 
 - **Backend systems** - services and APIs in Java and Kotlin with Spring and Spring Boot
-- **Data streaming** - real-time processing pipelines with Apache Flink and Kafka
+- **Data streaming** - real-time processing pipelines with Apache Flink, Kafka and NATS
 - **Rust** - fast, reliable CLI tools, desktop apps and libraries (see my [projects](/projects))
 - **Mobile** - Android apps and libraries, with experience in iOS as well
 - **AI-native engineering** - building software with coding agents and integrating LLMs into products
