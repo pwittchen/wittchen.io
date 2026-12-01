@@ -1,7 +1,7 @@
 /* shadcn/ui inspired styles for PaperMod theme */
 
 /* Import Inter font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap');
 
 /* Root variables - Light mode (shadcn zinc palette) */
 :root {

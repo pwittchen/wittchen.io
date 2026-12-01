@@ -176,11 +176,35 @@
     gap: 0.5rem 1.75rem;
 }
 
+/* Section links prefixed with a prompt chevron: › about › notes ... */
 .hero-nav a {
-    display: inline-flex;
-    align-items: center;
-    font-weight: 500;
+    font-family: 'Space Mono', var(--font-mono);
+    font-size: 0.9em;
+    font-weight: 400;
     color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 10px;
+    box-shadow: none;
+    transition: text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
+}
+
+.hero-nav a::before {
+    content: '\203A';
+    display: inline-block;
+    margin-right: 0.4em;
+    color: var(--muted-foreground);
+    transition: color 0.2s ease;
+}
+
+.hero-nav a:hover {
+    text-decoration-color: var(--brand);
+    text-underline-offset: 7px;
+}
+
+.hero-nav a:hover::before {
+    color: var(--brand);
 }
 
 .arrow {
@@ -190,7 +214,6 @@
     transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.hero-nav a:hover .arrow,
 .latest-all:hover .arrow {
     transform: translateX(3px);
     color: var(--brand);
@@ -443,10 +466,6 @@
         flex-wrap: nowrap;
         gap: clamp(0.6rem, 3.5vw, 1.25rem);
         font-size: clamp(0.8rem, 4.2vw, 1rem);
-    }
-
-    .hero-nav .arrow {
-        display: none;
     }
 }
 
