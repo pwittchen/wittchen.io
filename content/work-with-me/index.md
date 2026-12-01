@@ -15,6 +15,7 @@ I'm an **AI-native Agentic Software Engineer** with over 20 years of [profession
 - **AI-native engineering** - building software with coding agents and integrating LLMs into products
 - **Stack-agnostic solutions** - thanks to AI-assisted development, I'm not limited to a single tech stack and can quickly get productive in the languages, frameworks and tools your project already uses
 - **Architecture and consulting** - technical design, code reviews and modernization of existing codebases
+- **Your custom project or idea** - have something else in mind? Tell me about it and let's see how I can help turn it into working software
 
 ## How I work
 
