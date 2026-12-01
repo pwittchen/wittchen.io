@@ -449,6 +449,28 @@
     }
 }
 
+/* Wide view: the title is at its max size, so stretch the section links
+   to span exactly the title's width. The hero shrinks to its content and
+   the links take its full width without adding to it themselves. */
+@media (min-width: 960px) {
+    .hero {
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    .hero-links {
+        width: 0;
+        min-width: 100%;
+    }
+
+    .hero-nav {
+        flex: 1;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+}
+
 /* Below this width the title shrinks and the status line would outgrow it,
    so the icons wrap to their own line */
 @media (max-width: 959px) {
