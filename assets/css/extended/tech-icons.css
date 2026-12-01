@@ -1,0 +1,11 @@
+.tech-icon {
+    display: inline-block;
+    width: 24px;
+    height: 16px;
+    margin: 0 8px 0 0;
+    vertical-align: -2px;
+    background-color: var(--primary);
+    opacity: .7;
+    -webkit-mask: var(--icon) center / 16px 16px no-repeat;
+    mask: var(--icon) center / 16px 16px no-repeat;
+}
