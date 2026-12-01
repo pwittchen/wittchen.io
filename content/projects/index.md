@@ -10,7 +10,7 @@ You can find details about my professional experience as a full-time software en
 
 ## Commercial Apps
 
-- https://zoramail.app <img src="/projects/zora.png" alt="zora icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 0 0 6px;border:none;border-radius:0;box-shadow:none;"> | Rust
+- https://zoramail.app <img src="/projects/zora.png" alt="zora icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 0 0 6px;border:none;border-radius:0;box-shadow:none;"> | Rust | paid, with a 14-day free trial
 
 ## Open-source
 
