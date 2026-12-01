@@ -13,4 +13,5 @@ I'm a [**Software Engineer**](https://www.linkedin.com/in/pwittchen/) from Polan
 
 ## Contact
 
-If you have a question, are interested in hiring me, or simply want to say hello, reach out at **piotr@wittchen.io**.
+If you have a question, are interested in hiring me, or simply want to say hello, reach out at **piotr@wittchen.io**. \
+If you'd like to hire me for your project, check out the [**work with me**](/work-with-me) page.
