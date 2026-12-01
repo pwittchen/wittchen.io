@@ -64,6 +64,8 @@ params:
         url: "/talks/"
       - name: projects
         url: "/projects/"
+      - name: work with me
+        url: "/work-with-me/"
 
   homeInfoParams:
     Title: "Hi there \U0001F44B"
@@ -127,6 +129,10 @@ menu:
       name: projects
       url: /projects/
       weight: 50
+    - identifier: work-with-me
+      name: work with me
+      url: /work-with-me/
+      weight: 55
     - identifier: search
       name: search
       url: /search/

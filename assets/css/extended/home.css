@@ -180,6 +180,7 @@
 .hero-nav a {
     font-family: 'Space Mono', var(--font-mono);
     font-size: 0.9em;
+    white-space: nowrap;
     font-weight: 400;
     color: var(--primary);
     text-decoration: underline;
@@ -461,11 +462,9 @@
 }
 
 @media (max-width: 520px) {
-    /* Keep all nav links on a single line */
     .hero-nav {
-        flex-wrap: nowrap;
-        gap: clamp(0.6rem, 3.5vw, 1.25rem);
-        font-size: clamp(0.8rem, 4.2vw, 1rem);
+        gap: 0.5rem 1.1rem;
+        font-size: 0.95rem;
     }
 }
 
