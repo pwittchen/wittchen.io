@@ -63,6 +63,38 @@
                 </div>
             </div>
 
+            <script>
+                // Wide view: end the name exactly at the right edge of the last
+                // social icon (breakpoint matches home.css); glyph widths do not
+                // scale linearly with the font size, so CSS alone is close only
+                (() => {
+                    const name = document.querySelector('.hero-name');
+                    const icon = document.querySelector('.hero-icons .social-icons a:last-child svg');
+                    if (!name || !icon) return;
+                    const wide = window.matchMedia('(min-width: 960px)');
+                    const textWidth = () => {
+                        const range = document.createRange();
+                        range.selectNodeContents(name);
+                        return range.getBoundingClientRect().width;
+                    };
+                    const fit = () => {
+                        name.style.fontSize = '';
+                        if (!wide.matches) return;
+                        for (let i = 0; i < 2; i++) {
+                            const target = icon.getBoundingClientRect().right - name.getBoundingClientRect().left;
+                            const width = textWidth();
+                            if (!width || target <= 0) return;
+                            const size = parseFloat(getComputedStyle(name).fontSize);
+                            name.style.fontSize = (size * target / width) + 'px';
+                        }
+                    };
+                    fit();
+                    wide.addEventListener('change', fit);
+                    new ResizeObserver(fit).observe(document.querySelector('.hero-status'));
+                    document.fonts?.ready.then(fit);
+                })();
+            </script>
+
             {{- if (not site.Params.disableThemeToggle) }}
             <script>
                 // Narrow view: the icons wrap to their own line, so move the
