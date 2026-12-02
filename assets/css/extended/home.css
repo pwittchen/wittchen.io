@@ -17,6 +17,12 @@
 /* Layout */
 :root {
     --home-width: 640px;
+    --avatar-size: 64px;
+    /* Date column of the latest notes; the bio text and the section links
+       line up with the note titles next to it */
+    --date-col: 5rem;
+    --date-gap: 1.25rem;
+    --text-offset: calc(var(--date-col) + var(--date-gap));
 }
 
 .main .profile {
@@ -60,8 +66,8 @@
 }
 
 .profile img.hero-avatar {
-    width: 64px;
-    height: 64px;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
     border-radius: 50%;
     flex-shrink: 0;
     border: 1px solid var(--border);
@@ -81,7 +87,7 @@
 .hero-intro {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: calc(var(--text-offset) - var(--avatar-size));
 }
 
 .hero-intro-text {
@@ -161,14 +167,11 @@
     animation: status-pulse 2.4s ease-out infinite;
 }
 
-/* Section links + socials */
+/* Section links, lined up with the bio text and the note titles */
 .hero-links {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
     width: 100%;
+    padding-left: var(--text-offset);
     margin-top: 0.75rem;
 }
 
@@ -287,13 +290,14 @@
 .latest-list a {
     display: flex;
     align-items: baseline;
-    gap: 1.25rem;
+    gap: var(--date-gap);
     padding: 0.85rem 0;
     color: var(--primary);
 }
 
 .latest-list time {
     flex-shrink: 0;
+    width: var(--date-col);
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--muted-foreground);
@@ -430,14 +434,19 @@
         font-size: 1rem;
     }
 
-    .profile img.hero-avatar {
-        width: 52px;
-        height: 52px;
+    /* Dates sit above the titles here, so align with the avatar instead */
+    :root {
+        --avatar-size: 52px;
+        --text-offset: calc(var(--avatar-size) + 1.25rem);
     }
 
     .latest-list a {
         flex-direction: column;
         gap: 0.2rem;
+    }
+
+    .latest-list time {
+        width: auto;
     }
 
     .latest-list .arrow {
