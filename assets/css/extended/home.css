@@ -143,8 +143,8 @@
 
 .status-dot {
     position: relative;
-    /* Center on the full letter height of the text, not the x-height */
-    top: -1px;
+    /* Center on the x-height of the (lowercase) status text */
+    top: 0;
     width: 8px;
     height: 8px;
     border-radius: 50%;
