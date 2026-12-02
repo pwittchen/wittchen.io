@@ -175,7 +175,7 @@
 .hero-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
+    gap: 0.5rem 1.1rem;
 }
 
 /* Section links prefixed with a prompt chevron: › about › notes ... */
@@ -451,9 +451,8 @@
     }
 }
 
-/* Wide view: the title is at its max size, so stretch the section links
-   to span exactly the title's width. The hero shrinks to its content and
-   the links take its full width without adding to it themselves. */
+/* Wide view: the hero shrinks to the title's width and the section links
+   sit on one line within it without adding to it themselves. */
 @media (min-width: 960px) {
     .hero {
         width: fit-content;
@@ -468,8 +467,7 @@
     .hero-nav {
         flex: 1;
         flex-wrap: nowrap;
-        justify-content: space-between;
-        gap: 1rem;
+        gap: 1.1rem;
     }
 }
 
@@ -487,7 +485,7 @@
 
 @media (max-width: 520px) {
     .hero-nav {
-        gap: 0.5rem 1.1rem;
+        gap: 0.5rem 0.8rem;
         font-size: 0.95rem;
     }
 }
