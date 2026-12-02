@@ -432,12 +432,40 @@
 
     .hero-bio {
         font-size: 1rem;
+        text-wrap: balance;
     }
 
-    /* Dates sit above the titles here, so align with the avatar instead */
+    /* The avatar sits next to the bio only; the status line, icons and
+       section links use the full width, aligned with the name and notes */
+    .hero-intro {
+        display: grid;
+        grid-template-columns: var(--avatar-size) minmax(0, 1fr);
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .hero-intro-text {
+        display: contents;
+    }
+
+    .hero-bio-details,
+    .hero-status {
+        grid-column: 1 / -1;
+    }
+
+    /* More room between the status text and the icons wrapped below it */
+    .hero-status {
+        row-gap: 0.75rem;
+    }
+
+    .hero-links {
+        padding-left: 0;
+        margin-top: 0.25rem;
+    }
+
     :root {
         --avatar-size: 52px;
-        --text-offset: calc(var(--avatar-size) + 1.25rem);
     }
 
     .latest-list a {
@@ -492,6 +520,12 @@
 
     .hero-icons {
         flex-basis: 100%;
+    }
+
+    /* A link that wraps to the start of a line would carry its separator
+       dot outside the menu's left edge: clip it there */
+    .hero-nav {
+        overflow-x: clip;
     }
 }
 
