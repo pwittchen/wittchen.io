@@ -180,10 +180,10 @@
 
 /* Section links prefixed with a prompt chevron: › about › notes ... */
 .hero-nav a {
-    font-family: 'Space Mono', var(--font-mono);
-    font-size: 0.9em;
+    font-family: var(--font-sans);
+    font-size: 0.875em;
     white-space: nowrap;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--primary);
     text-decoration: underline;
     text-decoration-color: transparent;
