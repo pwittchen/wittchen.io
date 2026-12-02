@@ -51,6 +51,15 @@
                         </div>
                     </div>
                     {{- end }}
+                    {{- with .buttons }}
+                    <div class="hero-links">
+                        <nav class="hero-nav" aria-label="Sections">
+                            {{- range . }}
+                            <a href="{{ trim .url " " }}">{{ .name }}</a>
+                            {{- end }}
+                        </nav>
+                    </div>
+                    {{- end }}
                 </div>
             </div>
 
@@ -70,16 +79,6 @@
                 })();
             </script>
             {{- end }}
-
-            <div class="hero-links reveal" style="--i: 2">
-                {{- with .buttons }}
-                <nav class="hero-nav" aria-label="Sections">
-                    {{- range . }}
-                    <a href="{{ trim .url " " }}">{{ .name }}</a>
-                    {{- end }}
-                </nav>
-                {{- end }}
-            </div>
         </section>
 
         {{- $notes := where (where site.RegularPages "Section" "notes") "Draft" false }}
