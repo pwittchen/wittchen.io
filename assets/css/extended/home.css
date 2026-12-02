@@ -175,11 +175,13 @@
 .hero-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
+    --nav-gap: 1.1rem;
+    gap: 0.5rem var(--nav-gap);
 }
 
-/* Section links prefixed with a prompt chevron: › about › notes ... */
+/* Section links separated by middle dots: about · notes · ... */
 .hero-nav a {
+    position: relative;
     font-family: var(--font-sans);
     font-size: 0.875em;
     white-space: nowrap;
@@ -193,21 +195,21 @@
     transition: text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
 }
 
-.hero-nav a::before {
-    content: '\203A';
-    display: inline-block;
-    margin-right: 0.4em;
+/* The dot is centred in the gap before every link but the first, and
+   kept out of the link's flow so it is neither underlined nor clickable */
+.hero-nav a + a::before {
+    content: '\00B7';
+    position: absolute;
+    right: 100%;
+    margin-right: calc(var(--nav-gap) / 2);
+    transform: translateX(50%);
     color: var(--muted-foreground);
-    transition: color 0.2s ease;
+    pointer-events: none;
 }
 
 .hero-nav a:hover {
     text-decoration-color: var(--brand);
     text-underline-offset: 7px;
-}
-
-.hero-nav a:hover::before {
-    color: var(--brand);
 }
 
 .arrow {
@@ -467,7 +469,8 @@
     .hero-nav {
         flex: 1;
         flex-wrap: nowrap;
-        gap: 1.1rem;
+        --nav-gap: 1.1rem;
+        gap: var(--nav-gap);
     }
 }
 
@@ -485,7 +488,8 @@
 
 @media (max-width: 520px) {
     .hero-nav {
-        gap: 0.5rem 0.8rem;
+        --nav-gap: 1rem;
+        gap: 0.5rem var(--nav-gap);
         font-size: 0.95rem;
     }
 }
