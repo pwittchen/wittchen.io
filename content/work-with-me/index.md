@@ -12,6 +12,7 @@ I'm an **AI-native Agentic Software Engineer** with over 20 years of [profession
 - **Data streaming** - real-time processing pipelines with Apache Flink, Kafka and NATS
 - **Rust** - fast, reliable CLI tools, desktop apps and libraries (see my [projects](/projects))
 - **Mobile** - Android apps and libraries, with experience in iOS as well
+- **3D modelling on the web** - interactive 3D scenes and models running in the browser (e.g. [nazarewav.es](https://nazarewav.es))
 - **AI-native engineering** - building software with coding agents and integrating LLMs into products
 - **Stack-agnostic solutions** - thanks to AI-assisted development, I'm not limited to a single tech stack and can quickly get productive in the languages, frameworks and tools your project already uses
 - **Architecture and consulting** - technical design, code reviews and modernization of existing codebases
