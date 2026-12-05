@@ -1,6 +1,6 @@
 ---
 title: "horin: a native macOS calendar without sign-in"
-date: 2026-12-06T00:00:00+01:00
+date: 2026-12-05T00:00:00+01:00
 tags:
 - rust
 - tauri
