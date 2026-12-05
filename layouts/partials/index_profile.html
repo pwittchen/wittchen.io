@@ -43,8 +43,7 @@
                     {{- end }}
                     {{- with .status }}
                     <div class="hero-status">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        <span>{{ . | markdownify }}</span>
+                        <span><span class="status-dot" aria-hidden="true"></span>{{ . | markdownify }}</span>
                         <span class="status-sep" aria-hidden="true">·</span>
                         <div class="hero-icons">
                             {{- partial "social_icons.html" -}}

@@ -149,8 +149,11 @@
 
 .status-dot {
     position: relative;
-    /* Center on the x-height of the (lowercase) status text */
-    top: 0;
+    display: inline-block;
+    /* Inline with the text: raise the dot's bottom edge from the baseline so
+       its centre sits at half the cap height (the middle of "based") */
+    vertical-align: calc(0.5cap - 4px);
+    margin-right: 0.6rem;
     width: 8px;
     height: 8px;
     border-radius: 50%;
