@@ -37,7 +37,7 @@ A selection of my free and open-source projects, grouped by area — from AI and
 - <span class="tech-icon" style="--icon:url(/projects/tech/rust.svg)" title="Rust" aria-hidden="true"></span>**[jsvs](https://github.com/pwittchen/jsvs)** | Rust\
   JavaScript vulnerability scanner
 - <span class="tech-icon" style="--icon:url(/projects/tech/rust.svg)" title="Rust" aria-hidden="true"></span>**[mikrus-cli](https://github.com/pwittchen/mikrus-cli)** | Rust\
-  Command line interface for mikr.us VPS
+  Command line interface and MCP server for mikr.us VPS
 
 ### Music and Audio
 
