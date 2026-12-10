@@ -18,7 +18,7 @@ Software
 - web browser: [Brave](https://brave.com)
 - file manager: [mc](https://github.com/MidnightCommander/mc) + Apple Finder
 - music and podcasts: [Spotify](https://www.spotify.com/)
-- videos: [VLC](https://www.videolan.org/vlc/)
+- videos: [VLC](https://www.videolan.org/vlc/), [QuickTime](https://support.apple.com/guide/quicktime-player/welcome/mac)
 - notes, spreadsheets, todo lists: [nodio](https://getnodio.app/)
 - diagrams and sketches: [excalidraw](https://excalidraw.com/) + [diagrams.net](https://app.diagrams.net/)
 - calendar: [Google Calendar](https://calendar.google.com) + [horin](https://horin.app)
