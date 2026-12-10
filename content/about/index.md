@@ -14,4 +14,5 @@ I'm a [**Software Engineer**](https://www.linkedin.com/in/pwittchen/) from Polan
 ## Contact
 
 If you have a question or simply want to say hello, reach out at **piotr@wittchen.io**. \
-If you'd like to hire me for your project, check out the [**work with me**](/work-with-me) page.
+If you'd like to hire me for your project, check out the [**work with me**](/work-with-me) page. \
+You can also find me on [LinkedIn](https://www.linkedin.com/in/pwittchen/), [X](https://x.com/piotr_wittchen), [GitHub](https://github.com/pwittchen), [Stack Overflow](https://stackoverflow.com/users/pwittchen), [Google Play](https://play.google.com/store/apps/dev?id=7269544076898428056) and [Product Hunt](https://www.producthunt.com/@piotr_wittchen).
