@@ -26,7 +26,7 @@ Software
 - password manager: [Pass](https://www.passwordstore.org)
 - repository hosting: [GitHub](https://github.com)
 - torrent client: [Transmission](https://transmissionbt.com)
-- invoices and accounting: [InFakt](https://www.infakt.pl/polecam/piotr-wittchen)
+- invoices and accounting: [InFakt](https://www.infakt.pl/polecam/piotr-wittchen), [Stripto](https://stripto.pl), [Stripe](https://stripe.com)
 - AI: [Claude Code](https://claude.com/product/claude-code), [Codex](https://openai.com/codex/)
 
 Hardware
