@@ -41,15 +41,6 @@
                     {{- with .bioDetails }}
                     <p class="hero-bio-details">{{ . | markdownify }}</p>
                     {{- end }}
-                    {{- with .status }}
-                    <div class="hero-status">
-                        <span><span class="status-dot" aria-hidden="true"></span>{{ . | markdownify }}</span>
-                        <span class="status-sep" aria-hidden="true">·</span>
-                        <div class="hero-icons">
-                            {{- partial "social_icons.html" -}}
-                        </div>
-                    </div>
-                    {{- end }}
                     {{- with .buttons }}
                     <div class="hero-links">
                         <nav class="hero-nav" aria-label="Sections">
@@ -97,23 +88,18 @@
 
             {{- if (not site.Params.disableThemeToggle) }}
             <script>
-                // Place the theme toggle (breakpoints match home.css): on phones
-                // next to the name in the header, as on the other pages; in the
-                // mid-width view at the end of the icons, which wrap to their own
-                // line; on wide screens after the bio
+                // Place the theme toggle (breakpoint matches home.css): on phones
+                // next to the name in the header, as on the other pages;
+                // otherwise after the bio
                 (() => {
                     const toggle = document.getElementById('theme-toggle');
                     const bioRow = document.querySelector('.hero-bio-row');
-                    const icons = document.querySelector('.hero-icons');
                     const header = document.querySelector('.header-home .logo-switches');
-                    if (!toggle || !bioRow || !icons || !header) return;
+                    if (!toggle || !bioRow || !header) return;
                     const phone = window.matchMedia('(max-width: 768px)');
-                    const narrow = window.matchMedia('(max-width: 959px)');
-                    const place = () =>
-                        (phone.matches ? header : narrow.matches ? icons : bioRow).appendChild(toggle);
+                    const place = () => (phone.matches ? header : bioRow).appendChild(toggle);
                     place();
                     phone.addEventListener('change', place);
-                    narrow.addEventListener('change', place);
                 })();
             </script>
             {{- end }}

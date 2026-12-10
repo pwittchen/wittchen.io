@@ -480,8 +480,24 @@ body {
     height: 1.25rem;
 }
 
+/* Inline after the "open-source" link; the icons' padding is offset so
+   the first one sits a separator's width after the dot */
 .footer .footer-social-icons {
-    margin-top: 0.5rem;
+    display: inline-flex;
+    vertical-align: middle;
+    margin: -0.5rem 0 -0.5rem -0.25rem;
+}
+
+/* On phones the icons get a line of their own, without the dot */
+@media (max-width: 520px) {
+    .footer .footer-social-sep {
+        display: none;
+    }
+
+    .footer .footer-social-icons {
+        display: block;
+        margin: 0.25rem 0 -0.5rem;
+    }
 }
 
 .footer .footer-social-icons a {

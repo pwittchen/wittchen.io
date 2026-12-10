@@ -128,8 +128,7 @@
     max-width: 34rem;
 }
 
-.hero-bio a,
-.hero-status a {
+.hero-bio a {
     color: var(--primary);
     text-decoration: underline;
     text-decoration-color: var(--brand);
@@ -139,48 +138,12 @@
     transition: text-decoration-thickness 0.15s ease;
 }
 
-.hero-bio a:hover,
-.hero-status a:hover {
+.hero-bio a:hover {
     text-decoration-thickness: 2px;
 }
 
-/* Status line */
-.hero-status {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.6rem;
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--muted-foreground);
-}
-
-.status-dot {
-    position: relative;
-    display: inline-block;
-    /* Inline with the text: raise the dot's bottom edge from the baseline so
-       its centre sits at half the cap height (the middle of "based") */
-    vertical-align: calc(0.5cap - 4px);
-    margin-right: 0.6rem;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--brand);
-    flex-shrink: 0;
-}
-
-.status-dot::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--brand);
-    animation: status-pulse 2.4s ease-out infinite;
-}
-
 /* Section links, in the text column next to the avatar so it is centred
-   against bio, status and links together */
+   against bio and links together */
 .hero-links {
     display: flex;
     width: 100%;
@@ -238,17 +201,6 @@
     color: var(--brand);
 }
 
-.hero-icons {
-    display: flex;
-    align-items: center;
-    margin: 0 -0.25rem;
-}
-
-.hero-icons .social-icons {
-    display: flex;
-}
-
-.hero-icons .social-icons a,
 .hero #theme-toggle {
     display: flex;
     padding: 0.3rem;
@@ -256,21 +208,10 @@
     transform: none;
 }
 
-/* In the narrow view the toggle is moved to the end of the social icons */
-.hero-icons .social-icons a,
-.hero-icons #theme-toggle {
-    padding: 0.25rem;
-}
-
-.hero-icons #theme-toggle {
-    margin: 0;
-}
-
 .hero #theme-toggle:hover {
     background: var(--muted);
 }
 
-.hero-icons .social-icons a svg,
 .hero #theme-toggle svg {
     width: 1rem;
     height: 1rem;
@@ -419,20 +360,8 @@
     }
 }
 
-@keyframes status-pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.6;
-    }
-    70%, 100% {
-        transform: scale(2.6);
-        opacity: 0;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .status-dot::after {
+    .reveal {
         animation: none;
     }
 }
@@ -478,17 +407,11 @@
         display: contents;
     }
 
-    .hero-bio-details,
-    .hero-status {
+    .hero-bio-details {
         grid-column: 1 / -1;
     }
 
-    /* More room between the status text and the icons wrapped below it */
-    .hero-status {
-        row-gap: 0.75rem;
-    }
-
-    /* Same grid gap above as between the bio and the status line */
+    /* Same grid gap above as between the bio and the details */
     .hero-links {
         grid-column: 1 / -1;
         margin-top: 0;
@@ -498,9 +421,8 @@
         --avatar-size: 52px;
     }
 
-    /* The status line, social icons and section links give way to the
-       header's drawer menu (the same one as on the other pages) */
-    .hero-status,
+    /* The section links give way to the header's drawer menu (the same
+       one as on the other pages) */
     .hero-links {
         display: none;
     }
@@ -564,17 +486,7 @@
     }
 }
 
-/* Below this width the title shrinks and the status line would outgrow it,
-   so the icons wrap to their own line */
 @media (max-width: 959px) {
-    .status-sep {
-        display: none;
-    }
-
-    .hero-icons {
-        flex-basis: 100%;
-    }
-
     /* A link that wraps to the start of a line would carry its separator
        dot outside the menu's left edge: clip it there */
     .hero-nav {
