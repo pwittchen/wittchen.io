@@ -49,11 +49,11 @@ params:
     title: "Piotr Wittchen"
     subtitle: "AI-native Agentic Software Engineer · indie dev"
     bio: "AI-native Agentic Software Engineer · indie dev"
-    status: "based in Poland 🇵🇱 · [send email](mailto:piotr@wittchen.io)"
+    status: "based in Poland 🇵🇱"
     imageUrl: "/profile/avatar.png"
     imageTitle: "avatar"
-    imageWidth: 64
-    imageHeight: 64
+    imageWidth: 96
+    imageHeight: 96
     buttons:
       - name: about
         url: "/about/"
@@ -65,6 +65,8 @@ params:
         url: "/projects/"
       - name: work with me
         url: "/work-with-me/"
+      - name: email
+        url: "mailto:piotr@wittchen.io"
 
   homeInfoParams:
     Title: "Hi there \U0001F44B"

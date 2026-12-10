@@ -63,13 +63,14 @@
             </div>
 
             <script>
-                // Wide view: end the name exactly at the right edge of the last
-                // social icon (breakpoint matches home.css); glyph widths do not
-                // scale linearly with the font size, so CSS alone is close only
+                // Wide view: make the name span a set share of the column
+                // (breakpoint matches home.css); glyph widths do not scale
+                // linearly with the font size, so CSS alone is close only
                 (() => {
+                    const NAME_SHARE = 1;
                     const name = document.querySelector('.hero-name');
-                    const icon = document.querySelector('.hero-icons .social-icons a:last-child svg');
-                    if (!name || !icon) return;
+                    const column = document.querySelector('.profile_inner');
+                    if (!name || !column) return;
                     const wide = window.matchMedia('(min-width: 960px)');
                     const textWidth = () => {
                         const range = document.createRange();
@@ -80,7 +81,7 @@
                         name.style.fontSize = '';
                         if (!wide.matches) return;
                         for (let i = 0; i < 2; i++) {
-                            const target = icon.getBoundingClientRect().right - name.getBoundingClientRect().left;
+                            const target = column.getBoundingClientRect().width * NAME_SHARE;
                             const width = textWidth();
                             if (!width || target <= 0) return;
                             const size = parseFloat(getComputedStyle(name).fontSize);
@@ -89,23 +90,29 @@
                     };
                     fit();
                     wide.addEventListener('change', fit);
-                    new ResizeObserver(fit).observe(document.querySelector('.hero-status'));
+                    new ResizeObserver(fit).observe(column);
                     document.fonts?.ready.then(fit);
                 })();
             </script>
 
             {{- if (not site.Params.disableThemeToggle) }}
             <script>
-                // Narrow view: the icons wrap to their own line, so move the
-                // theme toggle to the end of them (breakpoint matches home.css)
+                // Place the theme toggle (breakpoints match home.css): on phones
+                // next to the name in the header, as on the other pages; in the
+                // mid-width view at the end of the icons, which wrap to their own
+                // line; on wide screens after the bio
                 (() => {
                     const toggle = document.getElementById('theme-toggle');
                     const bioRow = document.querySelector('.hero-bio-row');
                     const icons = document.querySelector('.hero-icons');
-                    if (!toggle || !bioRow || !icons) return;
+                    const header = document.querySelector('.header-home .logo-switches');
+                    if (!toggle || !bioRow || !icons || !header) return;
+                    const phone = window.matchMedia('(max-width: 768px)');
                     const narrow = window.matchMedia('(max-width: 959px)');
-                    const place = () => (narrow.matches ? icons : bioRow).appendChild(toggle);
+                    const place = () =>
+                        (phone.matches ? header : narrow.matches ? icons : bioRow).appendChild(toggle);
                     place();
+                    phone.addEventListener('change', place);
                     narrow.addEventListener('change', place);
                 })();
             </script>
@@ -121,7 +128,7 @@
                 <li>
                     <a href="{{ .RelPermalink }}">
                         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                        <span class="latest-entry-title">{{ .Title }}</span>
+                        <span class="latest-entry-title" title="{{ .Title }}">{{ .Title }}</span>
                         <span class="arrow" aria-hidden="true">&rarr;</span>
                     </a>
                 </li>

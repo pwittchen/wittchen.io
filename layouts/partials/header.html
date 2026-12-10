@@ -43,7 +43,8 @@
     <nav class="nav">
         <div class="logo">
             {{- $label_text := (site.Params.label.text | default site.Title) }}
-            {{- if (and (site.Params.profileMode.enabled) (not .IsHome)) }}
+            {{- /* On home the label is shown on phones only (home.css) */}}
+            {{- if site.Params.profileMode.enabled }}
             {{- if site.Title }}
             <a href="{{ "" | absLangURL }}" accesskey="h" title="{{ $label_text }} (Alt + H)">
                 {{- if site.Params.label.icon }}
@@ -158,6 +159,29 @@
                         <path d="M10 14L21 3"></path>
                     </svg>
                     {{- end }}
+                </a>
+            </li>
+            {{- end }}
+        </ul>
+        {{- else if (and site.Params.profileMode.enabled .IsHome) }}
+        <!-- Home: the same mobile drawer, with the home page's section links -->
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+            <svg class="hamburger-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <ul id="menu">
+            {{- range site.Params.profileMode.buttons }}
+            <li>
+                <a href="{{ trim .url " " }}" title="{{ .name }}">
+                    <span>{{ .name }}</span>
                 </a>
             </li>
             {{- end }}
