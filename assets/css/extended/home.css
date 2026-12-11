@@ -152,6 +152,7 @@
 .hero-nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     --nav-gap: 1.1rem;
     gap: 0.5rem var(--nav-gap);
 }
@@ -187,6 +188,26 @@
 .hero-nav a:hover {
     text-decoration-color: var(--brand);
     text-underline-offset: 7px;
+}
+
+/* The highlighted link (work with me): a filled button */
+.hero-nav a.nav-highlight {
+    padding: 0.15rem 0.55rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    color: var(--entry);
+    background: var(--brand);
+    text-decoration: none;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.hero-nav a.nav-highlight:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+
+.hero-nav a.nav-highlight:active {
+    transform: none;
 }
 
 .arrow {

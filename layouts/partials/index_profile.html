@@ -45,7 +45,7 @@
                     <div class="hero-links">
                         <nav class="hero-nav" aria-label="Sections">
                             {{- range . }}
-                            <a href="{{ trim .url " " }}">{{ .name }}</a>
+                            <a href="{{ trim .url " " }}"{{ if .highlight }} class="nav-highlight"{{ end }}>{{ .name }}</a>
                             {{- end }}
                         </nav>
                     </div>

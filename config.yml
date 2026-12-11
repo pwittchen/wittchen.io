@@ -64,6 +64,7 @@ params:
         url: "/projects/"
       - name: work with me
         url: "/work-with-me/"
+        highlight: true
       - name: email
         url: "mailto:piotr@wittchen.io"
 
