@@ -4,7 +4,15 @@ date: 2026-12-01T12:00:00+01:00
 draft: false
 ---
 
+{{< rawhtml >}}
+<img src="/profile/avatar.png" alt="Piotr Wittchen" style="float: left; margin-right: 20px; margin-bottom: 10px; border-radius: 50%; width: 100px; height: auto;">
+{{< /rawhtml >}}
+
 I'm an **AI-native Agentic Software Engineer** with over 20 years of [professional experience](/experience) in backend, data streaming, web, desktop and mobile software development. I work remotely from Poland as a self-employed contractor through [VCU](https://vcu.sh), and I'm open to new projects and collaborations.
+
+{{< rawhtml >}}
+<div style="clear: both;"></div>
+{{< /rawhtml >}}
 
 ## What I can help with
 
