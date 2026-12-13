@@ -23,7 +23,7 @@ A selection of my free and open-source projects, grouped by area — from AI and
   Minimalistic text editor for macOS
 - <img src="/projects/nox.png" alt="nox icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[nox](https://github.com/pwittchen/nox)** · [website](https://noxterminal.app) | Rust\
   Minimalistic, fast, native terminal for macOS built with GPUI
-- <img src="/projects/horin.png" alt="horin icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[horin](https://github.com/pwittchen/horin)** · [website](https://horin.app) | Rust\
+- <img src="/projects/horin.png" alt="horin icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[horin](https://github.com/pwittchen/horin)** · [website](https://horin.app) | Rust | [#5 Product of the Day on Product Hunt](https://www.producthunt.com/products/horin)\
   Minimalistic desktop calendar for macOS
 - <img src="/projects/nodio.png" alt="nodio icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[nodio](https://github.com/pwittchen/nodio)** · [website](https://getnodio.app) | Rust\
   Minimalistic note-taking app for macOS
