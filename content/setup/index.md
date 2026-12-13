@@ -15,7 +15,7 @@ Software
 - non-terminal text editor: [kayet](https://getkayet.app)
 - IDE: [JetBrains IDEs](https://www.jetbrains.com/ides/) + [Zed](https://zed.dev/) + [Xcode](https://developer.apple.com/xcode/)
 - VCS: [Git](https://git-scm.com)
-- web browser: [Brave](https://brave.com)
+- web browser: [Helium](https://helium.computer/)
 - file manager: [mc](https://github.com/MidnightCommander/mc) + Apple Finder
 - music and podcasts: [Spotify](https://www.spotify.com/)
 - videos: [VLC](https://www.videolan.org/vlc/), [QuickTime](https://support.apple.com/guide/quicktime-player/welcome/mac)
