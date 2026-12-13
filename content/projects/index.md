@@ -10,6 +10,8 @@ You can find details about my professional experience as a full-time software en
 
 ## Commercial Apps
 
+The projects below are made by me as a solo founder and indie developer.
+
 - <img src="/projects/zora.png" alt="zora icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[zora](https://zoramail.app)** | Rust | paid, with a 14-day free trial\
   Native, fast email client for macOS
 
