@@ -17,7 +17,14 @@ You can find details about my professional experience as a full-time software en
 
 A selection of my free and open-source projects, grouped by area — from AI and desktop apps to Android libraries.
 
-### AI and Desktop Apps
+### AI
+
+- <img src="/projects/aictl.png" alt="aictl icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[aictl](https://github.com/pwittchen/aictl)** · [website](https://aictl.app) | Rust\
+  Native general-purpose AI agent for the terminal and macOS desktop, and LLM proxy server
+- <span class="tech-icon" style="--icon:url(/projects/tech/rust.svg)" title="Rust" aria-hidden="true"></span>**[wavo](https://github.com/pwittchen/wavo)** | Rust\
+  AI agent for music processing, based on Telegram, [demix](https://github.com/pwittchen/demix) and [plainsong](https://github.com/pwittchen/plainsong)
+
+### Desktop Apps
 
 - <img src="/projects/kayet.png" alt="kayet icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[kayet](https://github.com/pwittchen/kayet)** · [website](https://getkayet.app) | Rust\
   Minimalistic text editor for macOS
@@ -27,8 +34,6 @@ A selection of my free and open-source projects, grouped by area — from AI and
   Minimalistic desktop calendar for macOS
 - <img src="/projects/nodio.png" alt="nodio icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[nodio](https://github.com/pwittchen/nodio)** · [website](https://getnodio.app) | Rust\
   Minimalistic note-taking app for macOS
-- <img src="/projects/aictl.png" alt="aictl icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[aictl](https://github.com/pwittchen/aictl)** · [website](https://aictl.app) | Rust\
-  Native AI agent for the terminal and macOS desktop
 
 ### Developer Tools
 
@@ -49,8 +54,6 @@ A selection of my free and open-source projects, grouped by area — from AI and
   Audio processing tool: stem separation, tempo/pitch changes, key detection and transposition
 - <img src="/projects/moodbeat.png" alt="moodbeat icon" width="24" height="24" style="display:inline-block;vertical-align:middle;margin:0 8px 0 0;border:none;border-radius:0;box-shadow:none;">**[moodbeat](https://github.com/pwittchen/moodbeat)** | Rust\
   Music player creating custom playlists depending on your vibe
-- <span class="tech-icon" style="--icon:url(/projects/tech/rust.svg)" title="Rust" aria-hidden="true"></span>**[wavo](https://github.com/pwittchen/wavo)** | Rust\
-  AI agent for music processing
 - <span class="tech-icon" style="--icon:url(/projects/tech/rust.svg)" title="Rust" aria-hidden="true"></span>**[plainsong](https://github.com/pwittchen/plainsong)** | Rust, JS\
   Self-hosted minimal web app for storing and playing music files
 
