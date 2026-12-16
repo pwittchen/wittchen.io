@@ -432,6 +432,7 @@ a {
 
 /* Tables */
 .post-content table {
+    display: table;
     width: 100%;
     margin: 1.5rem 0;
     border-collapse: separate;
@@ -459,6 +460,21 @@ a {
 
 .post-content table tr:last-child td {
     border-bottom: none;
+}
+
+.post-content table tr:first-child th:first-child {
+    border-start-start-radius: var(--radius);
+}
+
+.post-content table tr:first-child th:last-child {
+    border-start-end-radius: var(--radius);
+}
+
+@media (max-width: 720px) {
+    .post-content table {
+        display: block;
+        overflow-x: auto;
+    }
 }
 
 .post-content img {
