@@ -5,7 +5,7 @@ draft: false
 ---
 
 {{< rawhtml >}}
-<img src="/profile/avatar.png" alt="Piotr Wittchen" style="float: left; margin-right: 20px; margin-bottom: 10px; border-radius: 50%; width: 150px; height: auto;">
+<img class="about-avatar" src="/profile/avatar.png" alt="Piotr Wittchen">
 {{< /rawhtml >}}
 
 Hello! I'm **Piotr Wittchen**, and I’m glad you took the time to visit my personal website. \

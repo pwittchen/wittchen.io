@@ -19,7 +19,7 @@ params:
   description: "Personal website and blog of Piotr Wittchen"
   keywords: [blog, personal, website]
   author: Piotr Wittchen
-  DateFormat: "January 2, 2006"
+  DateFormat: "Jan 2, 2006"
   defaultTheme: auto # dark, light
   disableThemeToggle: false
 
@@ -28,7 +28,8 @@ params:
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
-  ShowWordCount: true
+  ShowWordCount: false
+  hideAuthor: true
   ShowRssButtonInSectionTermList: true
   UseHugoToc: true
   disableSpecial1stPost: false

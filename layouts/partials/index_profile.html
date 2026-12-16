@@ -2,118 +2,62 @@
     {{- with site.Params.profileMode }}
     <div class="profile_inner">
         <section class="hero">
-            <h1 class="hero-name reveal" style="--i: 0">{{ .title | default site.Title | markdownify }}</h1>
-
-            <div class="hero-intro reveal" style="--i: 1">
+            <div class="hero-intro reveal" style="--i: 0">
                 {{- if .imageUrl }}
                 <img class="hero-avatar" draggable="false" src="{{ .imageUrl | absURL }}"
                     alt="{{ .imageTitle | default "profile image" }}" height="{{ .imageHeight | default 64 }}"
                     width="{{ .imageWidth | default 64 }}" />
                 {{- end }}
                 <div class="hero-intro-text">
+                    <div class="hero-name-row">
+                        <h1 class="hero-name">{{ .title | default site.Title | markdownify }}</h1>
+                    </div>
                     {{- with .bio }}
                     <div class="hero-bio-row">
                         <p class="hero-bio">{{ . | markdownify }}</p>
-                        {{- if (not site.Params.disableThemeToggle) }}
-                        <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                            <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                            </svg>
-                            <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="5"></circle>
-                                <line x1="12" y1="1" x2="12" y2="3"></line>
-                                <line x1="12" y1="21" x2="12" y2="23"></line>
-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                <line x1="1" y1="12" x2="3" y2="12"></line>
-                                <line x1="21" y1="12" x2="23" y2="12"></line>
-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                            </svg>
-                        </button>
-                        {{- end }}
                     </div>
                     {{- end }}
                     {{- with .bioDetails }}
                     <p class="hero-bio-details">{{ . | markdownify }}</p>
                     {{- end }}
-                    {{- with .buttons }}
-                    <div class="hero-links">
-                        <nav class="hero-nav" aria-label="Sections">
-                            {{- range . }}
-                            <a href="{{ trim .url " " }}"{{ if .highlight }} class="nav-highlight"{{ end }}>{{ .name }}</a>
-                            {{- end }}
-                        </nav>
-                    </div>
-                    {{- end }}
                 </div>
             </div>
+            {{- with .buttons }}
+            <div class="hero-links reveal" style="--i: 0">
+                <nav class="hero-nav" aria-label="Sections">
+                    {{- range . }}
+                    <a href="{{ trim .url " " }}"{{ if .highlight }} class="nav-highlight"{{ end }}>{{ .name }}</a>
+                    {{- end }}
+                </nav>
+            </div>
+            {{- end }}
 
             <script>
-                // Wide view: make the name span a set share of the column
-                // (breakpoint matches home.css); glyph widths do not scale
-                // linearly with the font size, so CSS alone is close only
-                (() => {
-                    const NAME_SHARE = 1;
-                    const name = document.querySelector('.hero-name');
-                    const column = document.querySelector('.profile_inner');
-                    if (!name || !column) return;
-                    const wide = window.matchMedia('(min-width: 960px)');
-                    const textWidth = () => {
-                        const range = document.createRange();
-                        range.selectNodeContents(name);
-                        return range.getBoundingClientRect().width;
-                    };
-                    const fit = () => {
-                        name.style.fontSize = '';
-                        if (!wide.matches) return;
-                        for (let i = 0; i < 2; i++) {
-                            const target = column.getBoundingClientRect().width * NAME_SHARE;
-                            const width = textWidth();
-                            if (!width || target <= 0) return;
-                            const size = parseFloat(getComputedStyle(name).fontSize);
-                            name.style.fontSize = (size * target / width) + 'px';
-                        }
-                    };
-                    fit();
-                    wide.addEventListener('change', fit);
-                    new ResizeObserver(fit).observe(column);
-                    document.fonts?.ready.then(fit);
-                })();
-            </script>
-
-            {{- if (not site.Params.disableThemeToggle) }}
-            <script>
-                // Place the theme toggle (breakpoint matches home.css): on phones
-                // next to the name in the header, as on the other pages;
-                // otherwise after the bio
+                // The theme toggle sits next to the name, as on the other pages:
+                // in the hero on wide screens, in the header on phones, where
+                // the hero hides the name (breakpoint matches home.css)
                 (() => {
                     const toggle = document.getElementById('theme-toggle');
-                    const bioRow = document.querySelector('.hero-bio-row');
+                    const row = document.querySelector('.hero-name-row');
                     const header = document.querySelector('.header-home .logo-switches');
-                    if (!toggle || !bioRow || !header) return;
+                    if (!toggle || !row || !header) return;
                     const phone = window.matchMedia('(max-width: 768px)');
-                    const place = () => (phone.matches ? header : bioRow).appendChild(toggle);
+                    const place = () => (phone.matches ? header : row).appendChild(toggle);
                     place();
                     phone.addEventListener('change', place);
                 })();
             </script>
-            {{- end }}
         </section>
 
         {{- $notes := where (where site.RegularPages "Section" "notes") "Draft" false }}
         {{- with first 5 $notes.ByDate.Reverse }}
-        <section class="latest reveal" style="--i: 3" aria-labelledby="latest-title">
+        <section class="latest reveal" style="--i: 1" aria-labelledby="latest-title">
             <h2 id="latest-title" class="latest-title">latest notes</h2>
             <ul class="latest-list">
                 {{- range . }}
                 <li>
                     <a href="{{ .RelPermalink }}">
-                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
                         <span class="latest-entry-title" title="{{ .Title }}">{{ .Title }}</span>
                         <span class="arrow" aria-hidden="true">&rarr;</span>
                     </a>

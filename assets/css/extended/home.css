@@ -1,10 +1,8 @@
-/* Home page - minimal, left-aligned hero with latest notes */
+/* Home page: a quiet, left-aligned column with the latest notes */
 
 /* Header on home: empty and transparent */
 .header.header-home,
-.dark .header.header-home,
-.header.header-home.scrolled,
-.dark .header.header-home.scrolled {
+.dark .header.header-home {
     position: absolute;
     left: 0;
     right: 0;
@@ -23,15 +21,11 @@
     }
 }
 
-/* Layout */
 :root {
     --home-width: 560px;
     --avatar-size: 64px;
-    /* Date column of the latest notes; the bio text and the section links
-       line up with the note titles next to it */
-    --date-col: 5rem;
-    --date-gap: 1.25rem;
-    --text-offset: calc(var(--date-col) + var(--date-gap));
+    --date-col: 5.75rem;
+    --date-gap: 1rem;
 }
 
 .main .profile {
@@ -39,268 +33,204 @@
     position: relative;
     min-height: auto;
     text-align: left;
-    padding-block: clamp(4rem, 14vh, 9rem) 2rem;
+    padding-block: clamp(4rem, 16vh, 9rem) 1rem;
 }
 
-/* Faint dot grid fading out from the top left */
+/* A faint neutral glow at the top of the page */
 .main .profile::before {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
+    height: 480px;
     z-index: -1;
     pointer-events: none;
-    background-image:
-        radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0),
-        radial-gradient(ellipse 60% 40% at 45% 10%, var(--brand-soft), transparent 70%);
-    background-size: 22px 22px, 100% 100%;
-    -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 15%, #000 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 55% at 50% 15%, #000 20%, transparent 75%);
+    background: radial-gradient(ellipse 50% 60% at 50% 0%, var(--muted), transparent 70%);
 }
 
 .profile .profile_inner {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 4.5rem;
+    gap: 4rem;
     max-width: var(--home-width);
     margin-inline: auto;
 }
 
 /* Hero */
-.hero {
+/* Avatar on the left, name and bio next to it */
+.hero-intro {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 1.25rem;
 }
 
 .profile img.hero-avatar {
     width: var(--avatar-size);
     height: var(--avatar-size);
+    margin: 0;
     border-radius: 50%;
     flex-shrink: 0;
     border: 1px solid var(--border);
-    box-shadow: 0 0 0 4px var(--theme);
-}
-
-.hero-name {
-    font-size: clamp(2.5rem, 7vw, 4.2rem);
-    font-weight: 300;
-    line-height: 1;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin: 0;
-}
-
-.hero-intro {
-    display: flex;
-    align-items: center;
-    gap: calc(var(--text-offset) - var(--avatar-size));
 }
 
 .hero-intro-text {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
+    gap: 0.25rem;
+    min-width: 0;
 }
 
-.hero-bio {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--muted-foreground);
-    margin: 0;
-    max-width: 34rem;
+.hero-name {
+    margin: 0 0 0.125rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.hero-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .hero-bio-row {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.375rem;
+}
+
+.hero-bio {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
 }
 
 .hero-bio-details {
-    margin: -0.6rem 0 0;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.01em;
-    color: var(--muted-foreground);
+    margin: 0;
     max-width: 34rem;
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
 }
 
 .hero-bio a {
     color: var(--primary);
     text-decoration: underline;
-    text-decoration-color: var(--brand);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-    box-shadow: none;
-    transition: text-decoration-thickness 0.15s ease;
+    text-decoration-color: var(--subtle);
+    text-underline-offset: 3px;
 }
 
 .hero-bio a:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-color: var(--primary);
 }
 
-/* Section links, in the text column next to the avatar so it is centred
-   against bio and links together */
+/* Section links: ghost buttons, the highlighted one a primary button */
 .hero-links {
     display: flex;
-    width: 100%;
+    margin-top: 1.75rem;
 }
 
 .hero-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    --nav-gap: 1.1rem;
-    gap: 0.5rem var(--nav-gap);
+    gap: 0.25rem;
+    margin-inline-start: -0.625rem;
 }
 
-/* Section links separated by middle dots: about · notes · ... */
 .hero-nav a {
-    position: relative;
-    font-family: var(--font-sans);
-    font-size: 0.875em;
-    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--primary);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 10px;
-    box-shadow: none;
-    transition: text-decoration-color 0.2s ease, text-underline-offset 0.2s ease;
-}
-
-/* The dot is centred in the gap before every link but the first, and
-   kept out of the link's flow so it is neither underlined nor clickable */
-.hero-nav a + a::before {
-    content: '\00B7';
-    position: absolute;
-    right: 100%;
-    margin-right: calc(var(--nav-gap) / 2);
-    transform: translateX(50%);
+    white-space: nowrap;
     color: var(--muted-foreground);
-    pointer-events: none;
 }
 
 .hero-nav a:hover {
-    text-decoration-color: var(--brand);
-    text-underline-offset: 7px;
-}
-
-/* The highlighted link (work with me): a filled button */
-.hero-nav a.nav-highlight {
-    padding: 0.15rem 0.55rem;
-    border-radius: var(--radius);
-    font-weight: 600;
-    color: var(--entry);
-    background: var(--brand);
-    text-decoration: none;
-    transition: filter 0.15s ease, transform 0.15s ease;
-}
-
-.hero-nav a.nav-highlight:hover {
-    filter: brightness(1.12);
-    transform: translateY(-1px);
-}
-
-.hero-nav a.nav-highlight:active {
-    transform: none;
-}
-
-.arrow {
-    display: inline-block;
-    margin-left: 0.3em;
-    color: var(--muted-foreground);
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.latest-all:hover .arrow {
-    transform: translateX(3px);
-    color: var(--brand);
-}
-
-.hero #theme-toggle {
-    display: flex;
-    padding: 0.3rem;
-    border-radius: var(--radius);
-    transform: none;
-}
-
-.hero #theme-toggle:hover {
+    color: var(--primary);
     background: var(--muted);
 }
 
-.hero #theme-toggle svg {
-    width: 1rem;
-    height: 1rem;
+.hero-nav a.nav-highlight {
+    margin-inline-start: 0.25rem;
+    color: var(--theme);
+    background: var(--primary);
+}
+
+.hero-nav a.nav-highlight:hover {
+    color: var(--theme);
+    background: var(--primary);
+    opacity: 0.88;
 }
 
 /* Latest notes */
 .latest-title {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     color: var(--muted-foreground);
-    margin: 0 0 0.75rem;
 }
 
 .latest-list {
     list-style: none;
-    margin: 0;
+    margin: 0 -0.75rem;
     padding: 0;
-    border-top: 1px solid var(--border);
-}
-
-.latest-list li {
-    border-bottom: 1px solid var(--border);
 }
 
 .latest-list a {
     display: flex;
     align-items: baseline;
     gap: var(--date-gap);
-    padding: 0.85rem 0;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius);
     color: var(--primary);
+}
+
+.latest-list a:hover {
+    background: var(--muted);
 }
 
 .latest-list time {
     flex-shrink: 0;
-    width: var(--date-col);
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--muted-foreground);
+    order: 2;
+    margin-inline-start: auto;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--subtle);
 }
 
 .latest-entry-title {
     flex: 1;
     min-width: 0;
+    font-size: 0.9375rem;
     font-weight: 500;
-    transition: color 0.15s ease;
-    /* One line per note; a long title ends in an ellipsis (full title on hover) */
+    letter-spacing: -0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .latest-list .arrow {
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    display: none;
 }
 
-.latest-list a:hover .latest-entry-title {
-    color: var(--brand);
+.arrow {
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: transform 0.15s ease;
 }
 
-.latest-list a:hover .arrow {
-    opacity: 1;
-    transform: translateX(0);
-    color: var(--brand);
+.latest-all:hover .arrow {
+    transform: translateX(2px);
 }
 
 .latest-footer {
@@ -310,70 +240,62 @@
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    margin-top: 1.25rem;
-    font-size: 0.875rem;
+    margin-top: 1rem;
+    font-size: 0.8125rem;
 }
 
 .latest-all {
     font-weight: 500;
+    color: var(--muted-foreground);
+}
+
+.latest-all:hover {
     color: var(--primary);
 }
 
-/* Search hint */
 .search-hint {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     color: var(--muted-foreground);
-    transition: color 0.15s ease;
 }
 
 .search-hint:hover {
     color: var(--primary);
 }
 
-/* System font: has a proper ⌘ glyph, unlike the mono fallback */
 .search-hint kbd {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 1px;
     min-width: 1.5rem;
-    height: 1.35rem;
-    padding: 0 0.4rem;
-    margin: 0 0.3rem;
+    height: 1.25rem;
+    padding: 0 0.375rem;
+    margin: 0 0.25rem;
     vertical-align: middle;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0.02em;
-    color: var(--primary);
-    background: var(--entry);
+    color: var(--muted-foreground);
+    background: var(--muted);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    box-shadow: 0 1px 0 var(--border), inset 0 -1px 0 hsl(0 0% 0% / 0.04);
+    border-radius: 4px;
     transform: translateY(-1px);
-}
-
-.dark .search-hint kbd {
-    background: hsl(0 0% 14%);
-    box-shadow: 0 1px 0 hsl(0 0% 0% / 0.5);
 }
 
 .search-hint-mobile {
     display: none;
 }
 
-/* Entrance animation */
+/* Entrance */
 .reveal {
-    animation: reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
+    animation: reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 @keyframes reveal {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(6px);
     }
     to {
         opacity: 1;
@@ -388,82 +310,46 @@
 }
 
 @media (max-width: 768px) {
-    /* Same header height as on the other pages, so the label, theme toggle
-       and drawer button sit in the same spots; the content starts below it */
     .header.header-home .nav {
-        min-height: 60px;
+        min-height: var(--header-height);
     }
 
     .main .profile {
-        padding-block: 3.25rem 1rem;
+        padding-block: 3.5rem 1rem;
     }
 
-    /* The header shows the name (and the theme toggle) as on other pages,
-       and the bio stands alone, without the avatar */
+    /* The header shows the name and the theme toggle, as on other pages */
     .hero-name,
     .profile img.hero-avatar {
         display: none;
     }
 
     .profile .profile_inner {
-        gap: 2rem;
+        gap: 2.5rem;
     }
 
     .hero-bio {
-        font-size: 1rem;
         text-wrap: balance;
     }
 
-    /* One column: the avatar is hidden and the bio uses the full width,
-       aligned with the notes */
-    .hero-intro {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: center;
-        gap: 1rem;
-        width: 100%;
-    }
-
-    .hero-intro-text {
-        display: contents;
-    }
-
-    .hero-bio-details {
-        grid-column: 1 / -1;
-    }
-
-    /* Same grid gap above as between the bio and the details */
-    .hero-links {
-        grid-column: 1 / -1;
-        margin-top: 0;
-    }
-
-    :root {
-        --avatar-size: 52px;
-    }
-
-    /* The section links give way to the header's drawer menu (the same
-       one as on the other pages) */
+    /* The section links give way to the header's drawer menu */
     .hero-links {
         display: none;
     }
 
     .latest-list a {
         flex-direction: column;
-        gap: 0.2rem;
+        gap: 0.125rem;
     }
 
     .latest-list time {
-        width: auto;
+        order: 0;
+        margin-inline-start: 0;
+        font-size: 0.75rem;
     }
 
-    /* Stacked on narrow screens: titles wrap instead */
     .latest-entry-title {
         white-space: normal;
-    }
-
-    .latest-list .arrow {
-        display: none;
     }
 
     .search-hint-desktop {
@@ -475,56 +361,15 @@
     }
 }
 
-/* Wide view: the hero spans the full column, like the latest notes below;
-   the name is sized by a script in index_profile.html, and the section
-   links sit on one line without adding to its width. */
-@media (min-width: 960px) {
-    .hero-name {
-        white-space: nowrap;
-    }
-
-    /* Avatar on the left, the text block pushed right so that it ends
-       where the name (and the latest notes below) end */
-    :root {
-        --avatar-size: 96px;
-    }
-
-    .hero-intro {
-        align-self: stretch;
-        justify-content: space-between;
-        gap: 1.5rem;
-    }
-
-    .hero-intro-text {
-        flex: none;
-    }
-
-    .hero-nav {
-        flex: 1;
-        flex-wrap: nowrap;
-        --nav-gap: 1.1rem;
-        gap: var(--nav-gap);
-    }
+/* The footer follows the content instead of sitting at the bottom of
+   the viewport */
+.main:has(> .profile) {
+    min-height: 0;
 }
 
-@media (max-width: 959px) {
-    /* A link that wraps to the start of a line would carry its separator
-       dot outside the menu's left edge: clip it there */
-    .hero-nav {
-        overflow-x: clip;
-    }
-}
-
-@media (max-width: 520px) {
-    .hero-nav {
-        --nav-gap: 0.8rem;
-        gap: 0.5rem var(--nav-gap);
-        font-size: 0.95rem;
-    }
-}
-
-/* Footer aligned with the left-aligned home content */
+/* Footer aligned with the home column */
 .footer.footer-home {
-    max-width: calc(var(--home-width) + var(--gap) * 2);
+    max-width: var(--home-width);
+    margin-top: 4rem;
     text-align: left;
 }
