@@ -1,0 +1,13 @@
+{{- /* Lite YouTube embed: static thumbnail until clicked, then a privacy-enhanced
+       (youtube-nocookie) player with YouTube's own UI hidden behind minimal custom
+       controls that fade out while playing (assets/js/youtube.js, loaded from
+       extend_head.html). No YouTube JS before the click.
+       Usage: {{< youtube ID >}} or {{< youtube id="ID" title="..." start="90" >}} */ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- $title := .Get "title" | default "Play video" -}}
+<div class="yt" data-id="{{ $id }}" data-start="{{ .Get "start" | default 0 }}">
+  <button type="button" class="yt-play" aria-label="{{ $title }}">
+    <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+    <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+  </button>
+</div>

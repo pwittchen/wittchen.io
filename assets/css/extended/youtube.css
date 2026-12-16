@@ -1,0 +1,176 @@
+/* Lite YouTube embed (layouts/shortcodes/youtube.html) */
+.post-content .yt {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin: var(--content-gap) 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--muted);
+}
+
+.post-content .yt iframe,
+.post-content .yt-play,
+.post-content .yt-play img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.post-content .yt-play {
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.post-content .yt-play img {
+    object-fit: cover;
+    transition: filter 0.2s ease;
+}
+
+.post-content .yt-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    background: hsl(0 0% 100% / 0.92);
+    color: hsl(240 10% 4%);
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.2);
+    transition: transform 0.2s ease;
+}
+
+.post-content .yt-icon svg {
+    margin-left: 3px;
+}
+
+.post-content .yt-play:hover img {
+    filter: brightness(0.85);
+}
+
+.post-content .yt-play:hover .yt-icon {
+    transform: translate(-50%, -50%) scale(1.06);
+}
+
+.post-content .yt-play:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+/* Playing state: custom controls over a mouse-blind iframe */
+.post-content .yt-on {
+    background: #000;
+}
+
+.post-content .yt-on iframe {
+    pointer-events: none;
+}
+
+.post-content .yt-layer {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+.post-content .yt-on:not(.yt-active):not(.yt-paused) .yt-layer {
+    cursor: none;
+}
+
+.post-content .yt-loading .yt-frame,
+.post-content .yt-loading iframe {
+    opacity: 0;
+}
+
+.post-content .yt-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 12px 10px;
+    background: linear-gradient(to top, hsl(0 0% 0% / 0.6), transparent);
+    color: hsl(0 0% 100%);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.post-content .yt-active .yt-bar,
+.post-content .yt-paused .yt-bar,
+.post-content .yt-bar:focus-within {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.post-content .yt-btn {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.post-content .yt-btn:hover {
+    background: hsl(0 0% 100% / 0.15);
+}
+
+.post-content .yt-seek {
+    position: relative;
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: hsl(0 0% 100% / 0.25);
+    cursor: pointer;
+    touch-action: none;
+}
+
+.post-content .yt-seek::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+}
+
+.post-content .yt-buf,
+.post-content .yt-prog {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: inherit;
+}
+
+.post-content .yt-buf {
+    background: hsl(0 0% 100% / 0.35);
+}
+
+.post-content .yt-prog {
+    background: hsl(0 0% 100%);
+}
+
+.post-content .yt-time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.post-content .yt:fullscreen {
+    border: 0;
+    border-radius: 0;
+}

@@ -8,3 +8,11 @@
 {{- else -}}
 <script defer crossorigin="anonymous" src="{{ $searchBundle.RelPermalink }}"></script>
 {{- end -}}
+
+{{- /* Lite YouTube player, only on pages using the youtube shortcode
+       (kept out of the footer, which PaperMod caches across pages) */ -}}
+{{- if and .IsPage (.HasShortcode "youtube") }}
+{{- with resources.Get "js/youtube.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
