@@ -35,8 +35,6 @@ I can say that conference room was full. There were even people sitting on the f
 You can watch this presentation on-line:
 
 
-{{< rawhtml >}}
-<iframe width="560" height="315" src="https://www.youtube.com/embed/dO3J4q9uAHg?rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-{{< /rawhtml  >}}
+{{< youtube dO3J4q9uAHg >}}
 
 [Watch video on YouTube](https://www.youtube.com/watch?v=dO3J4q9uAHg)
