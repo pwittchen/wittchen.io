@@ -250,6 +250,10 @@
     color: var(--muted-foreground);
 }
 
+.latest-title.experiments-title {
+    margin-top: 1.5rem;
+}
+
 .latest-list {
     list-style: none;
     margin: 0 -0.75rem;
