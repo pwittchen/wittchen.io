@@ -30,6 +30,9 @@
     float: none;
     flex-shrink: 0;
     margin: 0;
+    /* centred on the whole column it sits too high, as the badge at the
+       top weighs less than the paragraph: nudge it down */
+    transform: translateY(0.75rem);
 }
 
 .post-content .wwm-intro-text {
@@ -45,6 +48,10 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 1.25rem;
+    }
+
+    .post-content .wwm-intro img.about-avatar {
+        transform: none;
     }
 }
 
