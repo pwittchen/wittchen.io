@@ -44,7 +44,7 @@ software:
     icon: play
   - name: "[nodio](https://getnodio.app/)"
     own: [nodio]
-    desc: Notes, spreadsheets, todo lists and presentations
+    desc: Notes, spreadsheets, todos and presentations
     icon: list-checks
   - name: "[excalidraw](https://excalidraw.com/) + [diagrams.net](https://app.diagrams.net/)"
     desc: Diagrams and sketches
