@@ -2,7 +2,7 @@
    badge, services as the projects page's cards with the contact page's
    icon tiles, principles as a compact list and a call to action */
 
-/* Intro: badge and paragraph as a column beside the avatar */
+/* Availability badge */
 .post-content .wwm-status {
     display: flex;
     width: fit-content;
@@ -18,8 +18,34 @@
     line-height: 1.5rem;
 }
 
-.post-content img.about-avatar + .wwm-status + p {
-    overflow: hidden;
+/* Intro: the avatar centred on the badge and paragraph beside it */
+.post-content .wwm-intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.post-content .wwm-intro img.about-avatar {
+    float: none;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.post-content .wwm-intro-text {
+    min-width: 0;
+}
+
+.post-content .wwm-intro-text > p:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+    .post-content .wwm-intro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
 }
 
 .wwm-status-dot {
