@@ -7,16 +7,16 @@
 
 work:
   - { from: 2025, to: now, company: VCU, url: "https://vcu.sh", note: self-employed, role: AI-native Software Engineer, place: remote, tech: [Java, Kotlin, Rust] }
-  - { from: 2026, to: now, company: AI Forecast, role: Software Architect, place: Warsaw / remote, tech: [Kotlin] }
-  - { from: 2025, to: 2026, company: Beyond Identity, role: Senior Software Engineer, place: New York / remote, tech: [Kotlin, Rust] }
-  - { from: 2025, to: 2025, company: EPAM Systems, role: Senior Software Engineer, place: Katowice / remote, tech: [Java, Flink, Spring] }
+  - { from: 2026, to: now, company: AI Forecast, role: Software Architect, place: Warsaw · remote, tech: [Kotlin] }
+  - { from: 2025, to: 2026, company: Beyond Identity, role: Senior Software Engineer, place: New York · remote, tech: [Kotlin, Rust] }
+  - { from: 2025, to: 2025, company: EPAM Systems, role: Senior Software Engineer, place: Katowice · remote, tech: [Java, Flink, Spring] }
   - { from: 2020, to: 2025, company: Digital Fingerprints, role: Senior Software Engineer, place: Katowice, tech: [Java, Flink, Kafka, Spring, Android, Swift, iOS, Python] }
-  - { from: 2020, to: 2020, company: Koyo, role: Senior Software Engineer, place: London / remote, tech: [Kotlin, Spring Boot] }
+  - { from: 2020, to: 2020, company: Koyo, role: Senior Software Engineer, place: London · remote, tech: [Kotlin, Spring Boot] }
   - { from: 2019, to: 2020, company: Enginiety, role: Software Engineer, place: Gliwice, tech: [Java, Spring, SAP Commerce (Hybris)] }
   - { from: 2015, to: 2019, company: SAP, role: Software Engineer, place: Gliwice, tech: [Java, Spring, SAP Commerce (Hybris)] }
   - { from: 2012, to: 2015, company: Future-Processing, role: Software Engineer, place: Gliwice, tech: [Java, Android] }
   - { from: 2009, to: 2010, company: Yakamedia, role: Software Developer, place: Gliwice, tech: [PHP] }
-  - { from: 2006, to: 2012, company: Freelance, role: Software Developer, place: Gliwice / remote, tech: [PHP, MySQL, HTML, CSS, JavaScript] }
+  - { from: 2006, to: 2012, company: Freelance, role: Software Developer, place: Gliwice · remote, tech: [PHP, MySQL, HTML, CSS, JavaScript] }
   - { from: 2005, to: 2006, company: 3W Serwisy Informacyjne, role: Software Developer, place: Gliwice, tech: [PHP, HTML, CSS] }
 
 education:
