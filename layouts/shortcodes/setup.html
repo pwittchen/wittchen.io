@@ -58,7 +58,11 @@
         <span class="contact-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ $icon | safeHTML }}</svg></span>
         <div class="project-card-body">
             <div class="project-card-head">
-                <span class="project-card-name">{{ .name | markdownify }}</span>
+                {{- $name := .name | markdownify }}
+                {{- range .own }}
+                {{- $name = replace $name (printf ">%s</a>" .) (printf `>%s</a><span class="setup-own">my app</span>` .) }}
+                {{- end }}
+                <span class="project-card-name">{{ $name | safeHTML }}</span>
             </div>
             {{- with .desc }}
             <p class="project-card-desc">{{ . }}</p>

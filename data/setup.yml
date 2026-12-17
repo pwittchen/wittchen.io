@@ -1,6 +1,7 @@
 # Setup page: rendered by layouts/shortcodes/setup.html.
 # name: markdown (links allowed); desc: short label; specs: meta line;
-# icon: one of the glyphs defined in the shortcode.
+# icon: one of the glyphs defined in the shortcode;
+# own: link texts in name of tools I made, marked with a badge.
 
 software:
   - name: "[macOS](https://www.apple.com/pl/macos/)"
@@ -10,12 +11,14 @@ software:
     desc: Shell
     icon: terminal
   - name: "[nox](https://noxterminal.app)"
+    own: [nox]
     desc: Terminal
     icon: square-terminal
   - name: "[neovim](https://neovim.io/)"
     desc: Text editor
     icon: file-code
   - name: "[kayet](https://getkayet.app)"
+    own: [kayet]
     desc: Non-terminal text editor
     icon: pen
   - name: "[JetBrains IDEs](https://www.jetbrains.com/ides/) + [Zed](https://zed.dev/) + [Xcode](https://developer.apple.com/xcode/)"
@@ -40,15 +43,18 @@ software:
     desc: Videos
     icon: play
   - name: "[nodio](https://getnodio.app/)"
+    own: [nodio]
     desc: Notes, spreadsheets and todo lists
     icon: list-checks
   - name: "[excalidraw](https://excalidraw.com/) + [diagrams.net](https://app.diagrams.net/)"
     desc: Diagrams and sketches
     icon: shapes
   - name: "[Google Calendar](https://calendar.google.com) + [horin](https://horin.app)"
+    own: [horin]
     desc: Calendar
     icon: calendar
   - name: "[Gmail](http://gmail.com) + [zora](https://zoramail.app)"
+    own: [zora]
     desc: Email
     icon: mail
   - name: "[Pass](https://www.passwordstore.org)"
