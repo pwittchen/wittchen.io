@@ -69,6 +69,33 @@ params:
       - name: email
         url: "mailto:piotr@wittchen.io"
 
+  # Projects shown on the home page (full list on /projects/)
+  featuredProjects:
+    - name: zora
+      url: "https://zoramail.app"
+      icon: "/projects/zora.png"
+      description: "Fast, native email for macOS"
+    - name: aictl
+      url: "https://aictl.app"
+      icon: "/projects/aictl.png"
+      description: "Terminal & desktop AI agent"
+    - name: horin
+      url: "https://horin.app"
+      icon: "/projects/horin.png"
+      description: "Minimalistic macOS calendar"
+    - name: jrs
+      url: "https://getjrs.dev"
+      icon: "/projects/jrs.png"
+      description: "Fast JVM build system in Rust"
+    - name: nox
+      url: "https://noxterminal.app"
+      icon: "/projects/nox.png"
+      description: "Fast, native macOS terminal"
+    - name: nazarewav.es
+      url: "https://nazarewav.es"
+      icon: "/projects/nazarewaves.png"
+      description: "Nazaré waves simulator"
+
   homeInfoParams:
     Title: "Hi there \U0001F44B"
     Content: My name is **Piotr Wittchen**. I am the [**software developer**](/in) from Poland. **I create software** for mobile devices, servers, web and Linux. I graduated with MS and Engineering degree in Computer Science from the Silesian University of Technology and worked with large corporations, medium-sized software houses and small startups. I contribute to [open-source](/gh) projects and from time to time give [talks](/talks) related to software development at the conferences and meetups. Moreover, I publish technical [articles](/notes). To check my tools and work environment, visit my [setup](/setup) page. If you would like to contact me, ask me about something, start cooperation or just say hello, send me an [email](mailto:piotr@wittchen.io)!

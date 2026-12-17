@@ -49,9 +49,33 @@
             </script>
         </section>
 
+        {{- with site.Params.featuredProjects }}
+        <section class="projects reveal" style="--i: 1" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="latest-title">latest projects</h2>
+            <ul class="projects-grid">
+                {{- range . }}
+                <li>
+                    <a href="{{ .url }}" target="_blank" rel="noopener">
+                        {{- with .icon }}
+                        <img class="project-icon" src="{{ . | absURL }}" alt="" width="32" height="32" loading="lazy" draggable="false" />
+                        {{- end }}
+                        <span class="project-text">
+                            <span class="project-name">{{ .name }}</span>
+                            <span class="project-desc">{{ .description }}</span>
+                        </span>
+                    </a>
+                </li>
+                {{- end }}
+            </ul>
+            <div class="latest-footer">
+                <a class="latest-all" href="/projects/">all projects<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+        {{- end }}
+
         {{- $notes := where (where site.RegularPages "Section" "notes") "Draft" false }}
         {{- with first 5 $notes.ByDate.Reverse }}
-        <section class="latest reveal" style="--i: 1" aria-labelledby="latest-title">
+        <section class="latest reveal" style="--i: 2" aria-labelledby="latest-title">
             <h2 id="latest-title" class="latest-title">latest notes</h2>
             <ul class="latest-list">
                 {{- range . }}
