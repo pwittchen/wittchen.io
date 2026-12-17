@@ -74,7 +74,7 @@ params:
     - name: zora
       url: "https://zoramail.app"
       icon: "/projects/zora.png"
-      description: "Fast, native email for macOS"
+      description: "Calm, native macOS email client"
     - name: aictl
       url: "https://aictl.app"
       icon: "/projects/aictl.png"
