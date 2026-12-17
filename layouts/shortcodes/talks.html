@@ -1,0 +1,38 @@
+{{- /* Renders data/talks.yml as cards grouped by year, in the style of the
+       projects page (it reuses its .project-card styles): {{< talks >}} */ -}}
+{{- $year := "" }}
+{{- $talks := hugo.Data.talks }}
+{{- range $i, $t := $talks }}
+{{- $date := time.AsTime $t.date }}
+{{- $y := $date.Format "2006" }}
+{{- if ne $y $year }}
+{{- if ne $year "" }}</ul>{{ end }}
+{{- $year = $y }}
+<h3 id="{{ $y }}" class="talks-year">{{ $y }}</h3>
+<ul class="project-cards project-cards-single">
+{{- end }}
+    <li class="project-card">
+        <time class="project-card-icon talk-date" datetime="{{ $date.Format "2006-01-02" }}">
+            <span class="talk-date-month">{{ $date.Format "Jan" }}</span>
+            <span class="talk-date-day">{{ $date.Format "2" }}</span>
+        </time>
+        <div class="project-card-body">
+            <div class="project-card-head">
+                <a class="project-card-name" href="{{ $t.slides }}" target="_blank" rel="noopener">{{ $t.title }}</a>
+                {{- with $t.lang }}
+                <span class="talk-lang" title="Talk language">{{ . }}</span>
+                {{- end }}
+            </div>
+            <p class="project-card-desc">{{ $t.event }} · {{ $t.place }}</p>
+            <div class="project-card-meta">
+                <span class="project-card-links">
+                    <a href="{{ $t.slides }}" target="_blank" rel="noopener">slides</a>
+                    {{- with $t.video }}
+                    <span><a href="{{ . }}" target="_blank" rel="noopener">video</a>{{ with $t.video_lang }}<span class="talk-lang" title="Video language">{{ . }}</span>{{ end }}</span>
+                    {{- end }}
+                </span>
+            </div>
+        </div>
+    </li>
+{{- end }}
+{{- if $talks }}</ul>{{ end }}

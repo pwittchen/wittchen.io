@@ -1,0 +1,146 @@
+# Talks shown on /talks/, rendered by the `talks` shortcode, newest first.
+#
+# Fields:
+#   date, title, slides, event, place - required
+#   lang   - language of the talk when not English (e.g. PL)
+#   video  - recording, with video_lang
+
+
+- date: 2021-12-29
+  title: "Git - mini-szkolenie"
+  event: "Digital Fingerprints, internal training"
+  place: "Katowice, Poland / online"
+  slides: https://speakerdeck.com/pwittchen/git-mini-szkolenie-pl
+  lang: PL
+
+- date: 2019-01-10
+  title: "Brain-Computer Interfaces - Science Fiction or Reality?"
+  event: "Toast Meetup"
+  place: "Wrocław, Poland"
+  slides: https://speakerdeck.com/pwittchen/brain-computer-interfaces-science-fiction-or-reality
+
+- date: 2018-11-19
+  title: "Brain-Computer Interfaces - Science Fiction or Reality?"
+  event: "Øredev"
+  place: "Malmö, Sweden"
+  slides: https://speakerdeck.com/pwittchen/brain-computer-interfaces-science-fiction-or-reality
+
+- date: 2018-10-20
+  title: "Is your app really connected?"
+  event: "Mobilization"
+  place: "Łódź, Poland"
+  slides: https://speakerdeck.com/pwittchen/is-your-app-really-connected-1
+  video: https://www.youtube.com/watch?v=LDZjQ1dXgU4
+  video_lang: EN
+
+- date: 2018-09-13
+  title: "Brain-Computer Interfaces - Science Fiction or Reality?"
+  event: "SAP Poland"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/brain-computer-interfaces-science-fiction-or-reality
+
+- date: 2018-03-15
+  title: "Get ready for java.util.concurrent.Flow!"
+  event: "Hackin' Gliwice"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/get-ready-for-java-dot-util-dot-concurrent-dot-flow
+  video: https://www.youtube.com/watch?v=D546dLLFsPg
+  video_lang: PL
+
+- date: 2018-02-08
+  title: "Fixing a billion dollar mistake"
+  event: "Quality Meetup"
+  place: "Katowice, Poland"
+  slides: https://speakerdeck.com/pwittchen/fixing-a-billion-dollar-mistake
+
+- date: 2017-12-16
+  title: "Get ready for java.util.concurrent.Flow!"
+  event: "infoMEET"
+  place: "Wrocław, Poland"
+  slides: https://speakerdeck.com/pwittchen/get-ready-for-java-dot-util-dot-concurrent-dot-flow
+
+- date: 2017-12-04
+  title: "Get ready for java.util.concurrent.Flow!"
+  event: "Kraków Java Users Group"
+  place: "Kraków, Poland"
+  slides: https://speakerdeck.com/pwittchen/get-ready-for-java-dot-util-dot-concurrent-dot-flow
+
+- date: 2017-12-01
+  title: "Is your app really connected?"
+  event: "DroidCon Poland"
+  place: "Kraków, Poland"
+  slides: https://speakerdeck.com/pwittchen/is-your-app-really-connected-1
+
+- date: 2017-11-18
+  title: "How to make open-source projects, which people want to use"
+  event: "SpreadIT"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/how-to-make-open-source-projects-which-people-want-to-use
+
+- date: 2017-11-08
+  title: "Reactive Programming – efficient server applications"
+  event: "Hack Your Career"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/reactive-programming-efficient-server-applications
+
+- date: 2017-10-20
+  title: "Git - tips and tricks"
+  event: "Meet and Code"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/git-tips-and-tricks
+
+- date: 2017-10-03
+  title: "Get ready for java.util.concurrent.Flow!"
+  event: "JDD"
+  place: "Kraków, Poland"
+  slides: https://speakerdeck.com/pwittchen/get-ready-for-java-dot-util-dot-concurrent-dot-flow
+  video: https://www.youtube.com/watch?v=dO3J4q9uAHg
+  video_lang: PL
+
+- date: 2017-08-03
+  title: "How to make open-source projects, which people want to use"
+  event: "SAP Poland"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/how-to-make-open-source-projects-which-people-want-to-use
+
+- date: 2017-04-01
+  title: "How to make open-source projects, which people want to use"
+  event: "Kariera IT"
+  place: "Katowice, Poland"
+  slides: https://speakerdeck.com/pwittchen/how-to-make-open-source-projects-which-people-want-to-use
+
+- date: 2016-02-05
+  title: "Reactive Live Coding"
+  event: "Silesia Java Users Group"
+  place: "Katowice, Poland"
+  slides: https://speakerdeck.com/pwittchen/reactive-live-coding
+
+- date: 2016-01-28
+  title: "Reactive Live Coding"
+  event: "Gliwice Software Barcamp"
+  place: "Gliwice, Poland"
+  slides: https://speakerdeck.com/pwittchen/reactive-live-coding
+
+- date: 2015-11-28
+  title: "Reactive Live Coding"
+  event: "GDG DevFest"
+  place: "Warsaw, Poland"
+  slides: https://speakerdeck.com/pwittchen/reactive-live-coding
+
+- date: 2015-10-27
+  title: "Reactive Libraries for Android"
+  event: "Silesia Mobile Group"
+  place: "Katowice, Poland"
+  slides: https://speakerdeck.com/pwittchen/reactive-libraries-for-android
+
+- date: 2014-08-26
+  title: "Stuff you should know about Android"
+  event: "Future Processing, Java Show and Tell"
+  place: "Gliwice, Poland"
+  slides: http://slides.com/piotrwittchen/stuff-you-should-know-about-android
+
+- date: 2013-05-27
+  title: "Brain-Computer Interface for mobile devices"
+  event: "Silesian University of Technology"
+  place: "Gliwice, Poland"
+  slides: http://slides.com/piotrwittchen/brain-computer-interface-for-mobile-devices
