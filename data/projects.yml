@@ -1,0 +1,216 @@
+# Projects shown on /projects/, rendered by the `projects` shortcode.
+# Each group is one section of the page: {{< projects "group" >}}.
+#
+# Fields:
+#   name, description  - required
+#   repo, website, play - GitHub repository, website, Google Play page; the card
+#                        itself leads to the website, else Google Play, else the repo
+#   icon               - app icon in static/, or
+#   tech_icon          - fallback glyph from static/projects/tech/ (rust, python, ...)
+#   tech               - technologies, as a list
+#   stars              - GitHub stars, as text (e.g. "2.5k+")
+#   note               - short remark, optionally with note_url
+
+commercial:
+  - name: zora
+    icon: /projects/zora.png
+    description: Native, fast email client for macOS
+    tech: [Rust]
+    note: paid, with a 14-day free trial
+    website: https://zoramail.app
+
+ai:
+  - name: aictl
+    icon: /projects/aictl.png
+    description: Native general-purpose AI agent for the terminal and macOS desktop, and LLM proxy server
+    tech: [Rust]
+    repo: https://github.com/pwittchen/aictl
+    website: https://aictl.app
+  - name: wavo
+    repo: https://github.com/pwittchen/wavo
+    tech_icon: rust
+    description: AI agent for music processing, based on Telegram, demix and plainsong
+    tech: [Rust]
+
+desktop:
+  - name: kayet
+    icon: /projects/kayet.png
+    description: Minimalistic text editor for macOS
+    tech: [Rust]
+    repo: https://github.com/pwittchen/kayet
+    website: https://getkayet.app
+  - name: nox
+    icon: /projects/nox.png
+    description: Minimalistic, fast, native terminal for macOS built with GPUI
+    tech: [Rust]
+    repo: https://github.com/pwittchen/nox
+    website: https://noxterminal.app
+  - name: horin
+    icon: /projects/horin.png
+    description: Minimalistic desktop calendar for macOS
+    tech: [Rust]
+    note: "#5 Product of the Day"
+    note_url: https://www.producthunt.com/products/horin
+    repo: https://github.com/pwittchen/horin
+    website: https://horin.app
+  - name: nodio
+    icon: /projects/nodio.png
+    description: Minimalistic note-taking app for macOS
+    tech: [Rust]
+    repo: https://github.com/pwittchen/nodio
+    website: https://getnodio.app
+
+devtools:
+  - name: jrs
+    icon: /projects/jrs.png
+    description: Simple, fast JVM build system written in Rust
+    tech: [Rust, Java, Kotlin, JVM]
+    repo: https://github.com/pwittchen/jrs
+    website: https://getjrs.dev
+  - name: jsvs
+    repo: https://github.com/pwittchen/jsvs
+    tech_icon: rust
+    description: JavaScript vulnerability scanner
+    tech: [Rust]
+  - name: mikrus-cli
+    repo: https://github.com/pwittchen/mikrus-cli
+    tech_icon: rust
+    description: Command line interface and MCP server for mikr.us VPS
+    tech: [Rust]
+
+audio:
+  - name: spotify-cli-linux
+    repo: https://github.com/pwittchen/spotify-cli-linux
+    tech_icon: python
+    description: Command line interface to Spotify on Linux
+    tech: [Python]
+    stars: "700+"
+  - name: spotify-cli-macos
+    repo: https://github.com/pwittchen/spotify-cli-macos
+    tech_icon: shell
+    description: Command line interface to Spotify on macOS
+    tech: [Shell]
+    stars: "20+"
+  - name: demix
+    repo: https://github.com/pwittchen/demix
+    tech_icon: python
+    description: "Audio processing tool: stem separation, tempo/pitch changes, key detection and transposition"
+    tech: [Python]
+  - name: moodbeat
+    repo: https://github.com/pwittchen/moodbeat
+    icon: /projects/moodbeat.png
+    description: Music player creating custom playlists depending on your vibe
+    tech: [Rust]
+  - name: plainsong
+    repo: https://github.com/pwittchen/plainsong
+    tech_icon: rust
+    description: Self-hosted minimal web app for storing and playing music files
+    tech: [Rust, JS]
+
+web:
+  - name: varun.surf
+    icon: /projects/varun.png
+    description: Kite spots database and weather forecasts for kitesurfers
+    tech: [Java, Spring Boot, JS, Docker, Nginx]
+    repo: https://github.com/pwittchen/varun.surf
+    website: https://varun.surf
+  - name: nazarewav.es
+    icon: /projects/nazarewaves.png
+    description: Nazaré waves simulator
+    tech: [TypeScript, React, Three.js]
+    repo: https://github.com/pwittchen/nazarewav.es
+    website: https://nazarewav.es
+
+android:
+  - name: varun.surf for Android
+    icon: /projects/varun.png
+    description: Android app for varun.surf kite spots and forecasts
+    tech: [Kotlin, Android]
+    repo: https://github.com/pwittchen/varun.surf/tree/master/android
+    play: https://play.google.com/store/apps/details?id=surf.varun.app
+
+libraries:
+  - name: ReactiveNetwork
+    repo: https://github.com/pwittchen/ReactiveNetwork
+    tech_icon: android
+    description: Listens to network connection state and Internet connectivity with RxJava
+    tech: [Java, Android]
+    stars: "2.5k+"
+  - name: NetworkEvents
+    repo: https://github.com/pwittchen/NetworkEvents
+    tech_icon: android
+    description: Listens to network connection state and WiFi signal strength changes with an event bus
+    tech: [Java, Android]
+    stars: "450+"
+  - name: RxBiometric
+    repo: https://github.com/pwittchen/RxBiometric
+    tech_icon: android
+    description: RxJava and RxKotlin bindings for Biometric Prompt
+    tech: [Kotlin, Android]
+    stars: "300+"
+  - name: swipe
+    repo: https://github.com/pwittchen/swipe
+    tech_icon: android
+    description: Detects swipe events on Android
+    tech: [Java, Android]
+    stars: "300+"
+  - name: prefser
+    repo: https://github.com/pwittchen/prefser
+    tech_icon: android
+    description: SharedPreferences wrapper with object serialization and RxJava
+    tech: [Java, Android]
+    stars: "200+"
+  - name: InfiniteScroll
+    repo: https://github.com/pwittchen/InfiniteScroll
+    tech_icon: android
+    description: Infinite (endless) scrolling for RecyclerView
+    tech: [Java, Android]
+    stars: "180+"
+  - name: ReactiveWiFi
+    repo: https://github.com/pwittchen/ReactiveWiFi
+    tech_icon: android
+    description: Listens to available WiFi access points with RxJava
+    tech: [Java, Android]
+    stars: "150+"
+  - name: ReactiveSensors
+    repo: https://github.com/pwittchen/ReactiveSensors
+    tech_icon: android
+    description: Monitors device hardware sensors with RxJava
+    tech: [Java, Android]
+    stars: "150+"
+  - name: ReactiveBeacons
+    repo: https://github.com/pwittchen/ReactiveBeacons
+    tech_icon: android
+    description: Scans nearby BLE beacons with RxJava
+    tech: [Java, Android]
+    stars: "150+"
+  - name: kirai
+    repo: https://github.com/pwittchen/kirai
+    tech_icon: java
+    description: String formatting library for Java, Android, web and Unix terminal
+    tech: [Java]
+    stars: "70+"
+  - name: RxBattery
+    repo: https://github.com/pwittchen/RxBattery
+    tech_icon: android
+    description: Monitors battery state of Android devices
+    tech: [Kotlin, Android]
+    stars: "60+"
+  - name: neurosky-android-sdk
+    repo: https://github.com/pwittchen/neurosky-android-sdk
+    tech_icon: android
+    description: Android SDK for the NeuroSky MindWave Mobile brainwave headset
+    tech: [Java, Android]
+    stars: "50+"
+  - name: gesture
+    repo: https://github.com/pwittchen/gesture
+    tech_icon: android
+    description: Detects gestures on Android
+    tech: [Java, Android]
+    stars: "50+"
+  - name: ReactiveBus
+    repo: https://github.com/pwittchen/ReactiveBus
+    tech_icon: java
+    description: Reactive event bus for JVM and Android built with RxJava 2
+    tech: [Java]
+    stars: "20+"

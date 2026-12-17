@@ -1,0 +1,186 @@
+/* Projects page: cards in the style of the home page projects (icon,
+   name, one-liner, a muted background on hover), with a meta line for
+   technologies, links and GitHub stars */
+
+.post-content .project-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0 -0.75rem 1.5rem;
+    padding: 0;
+}
+
+.post-content .project-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    transition: background 0.15s ease;
+}
+
+.post-content .project-card:hover {
+    background: var(--muted);
+}
+
+/* Icon: the app icon, or a technology glyph on a muted tile of the same size */
+.post-content .project-card-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin: 0.125rem 0 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.15s ease;
+}
+
+.post-content .project-card:hover .project-card-icon {
+    transform: scale(1.06);
+}
+
+.project-card-glyph {
+    position: relative;
+    border-radius: 8px !important;
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--border) !important;
+}
+
+.project-card-glyph::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--muted-foreground);
+    -webkit-mask: var(--icon) center / 16px 16px no-repeat;
+    mask: var(--icon) center / 16px 16px no-repeat;
+}
+
+.post-content .project-card:hover .project-card-glyph {
+    background: var(--theme);
+}
+
+.project-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.project-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+/* The name is the card's link: it stretches over the whole card, and
+   the links in the meta line sit above it */
+.post-content a.project-card-name {
+    min-width: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-content a.project-card-name::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.post-content a.project-card-name:hover {
+    color: var(--primary);
+}
+
+.post-content a.project-card-name:focus-visible {
+    outline: none;
+}
+
+.post-content a.project-card-name:focus-visible::after {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.project-card-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+}
+
+.project-card-stars svg {
+    color: hsl(43 90% 50%);
+}
+
+.post-content .project-card-desc {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--muted-foreground);
+}
+
+.project-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.25rem;
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.project-card-tech {
+    color: var(--subtle);
+}
+
+.project-card-links {
+    display: inline-flex;
+    gap: 0.625rem;
+}
+
+.post-content .project-card-links a,
+.post-content a.project-card-note {
+    position: relative;
+    z-index: 1;
+    color: var(--muted-foreground);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+}
+
+.post-content .project-card-links a:hover,
+.post-content a.project-card-note:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+}
+
+.project-card-note {
+    padding: 0 0.375rem;
+    border-radius: 4px;
+    background: var(--brand-soft);
+    color: var(--brand) !important;
+    text-decoration: none !important;
+}
+
+@media (max-width: 600px) {
+    .post-content .project-cards {
+        grid-template-columns: 1fr;
+    }
+}
