@@ -1,0 +1,173 @@
+# Setup page: rendered by layouts/shortcodes/setup.html.
+# name: markdown (links allowed); desc: short label; specs: meta line;
+# icon: one of the glyphs defined in the shortcode.
+
+software:
+  - name: "[macOS](https://www.apple.com/pl/macos/)"
+    desc: Operating system
+    icon: apple
+  - name: "[zsh](https://www.zsh.org) + [oh my zsh](https://ohmyz.sh/) + [p10k](https://github.com/romkatv/powerlevel10k)"
+    desc: Shell
+    icon: terminal
+  - name: "[nox](https://noxterminal.app)"
+    desc: Terminal
+    icon: square-terminal
+  - name: "[neovim](https://neovim.io/)"
+    desc: Text editor
+    icon: file-code
+  - name: "[kayet](https://getkayet.app)"
+    desc: Non-terminal text editor
+    icon: pen
+  - name: "[JetBrains IDEs](https://www.jetbrains.com/ides/) + [Zed](https://zed.dev/) + [Xcode](https://developer.apple.com/xcode/)"
+    desc: IDE
+    icon: code
+  - name: "[Git](https://git-scm.com)"
+    desc: Version control
+    icon: git-branch
+  - name: "[GitHub](https://github.com)"
+    desc: Repository hosting
+    icon: archive
+  - name: "[Helium](https://helium.computer/)"
+    desc: Web browser
+    icon: globe
+  - name: "[mc](https://github.com/MidnightCommander/mc) + Apple Finder"
+    desc: File manager
+    icon: folder
+  - name: "[Spotify](https://www.spotify.com/)"
+    desc: Music and podcasts
+    icon: music
+  - name: "[VLC](https://www.videolan.org/vlc/) + [QuickTime](https://support.apple.com/guide/quicktime-player/welcome/mac)"
+    desc: Videos
+    icon: play
+  - name: "[nodio](https://getnodio.app/)"
+    desc: Notes, spreadsheets and todo lists
+    icon: list-checks
+  - name: "[excalidraw](https://excalidraw.com/) + [diagrams.net](https://app.diagrams.net/)"
+    desc: Diagrams and sketches
+    icon: shapes
+  - name: "[Google Calendar](https://calendar.google.com) + [horin](https://horin.app)"
+    desc: Calendar
+    icon: calendar
+  - name: "[Gmail](http://gmail.com) + [zora](https://zoramail.app)"
+    desc: Email
+    icon: mail
+  - name: "[Pass](https://www.passwordstore.org)"
+    desc: Password manager
+    icon: key
+  - name: "[Transmission](https://transmissionbt.com)"
+    desc: Torrent client
+    icon: download
+  - name: "[InFakt](https://www.infakt.pl/polecam/piotr-wittchen) + [Stripto](https://stripto.pl) + [Stripe](https://stripe.com)"
+    desc: Invoices and accounting
+    icon: receipt
+  - name: "[Claude Code](https://claude.com/product/claude-code) + [Codex](https://openai.com/codex/)"
+    desc: AI
+    icon: sparkles
+
+computers:
+  - name: MacBook Pro M4 Max
+    desc: Main laptop with macOS
+    specs: [Apple M4 Max 14-core CPU, 32-core GPU, 36 GB RAM, 1 TB SSD]
+    icon: laptop
+  - name: ThinkPad T470S
+    desc: Backup laptop with Arch Linux and i3
+    specs: [Intel i7-7600U, Intel HD Graphics 620, 16 GB RAM, 512 GB SSD]
+    icon: laptop
+
+hardware:
+  - name: Samsung C34H890WJUX
+    desc: Curved monitor
+    icon: monitor
+  - name: Logitech MX Keys Mini
+    desc: Keyboard
+    icon: keyboard
+  - name: Logitech MX Master
+    desc: Mouse
+    icon: mouse
+  - name: Apple Magic Trackpad
+    desc: Trackpad
+    icon: trackpad
+  - name: Logitech C925e
+    desc: 1080p webcam
+    icon: webcam
+  - name: Blue Yeti
+    desc: Microphone
+    icon: mic
+  - name: DJI Mic Mini
+    desc: Wireless microphone, 2 TX and 1 RX
+    icon: mic
+  - name: Sennheiser HD 599
+    desc: Cable headphones
+    icon: headphones
+  - name: Sennheiser Momentum True Wireless
+    desc: Wireless headphones
+    icon: headphones
+  - name: JBL Go 3
+    desc: Speaker
+    icon: speaker
+  - name: Anker Prime
+    desc: Docking station
+    icon: plug
+  - name: Unitek
+    desc: USB-C switch and converter
+    icon: plug
+  - name: LaCie Rugged Mini 1TB
+    desc: External USB 3.0 HDD
+    icon: hard-drive
+  - name: Samsung T5 Evo 2TB
+    desc: External SSD
+    icon: hard-drive
+  - name: BQI-03 Blavec
+    desc: MagSafe wireless phone and watch charger
+    icon: zap
+  - name: Google Pixel 8
+    desc: Phone
+    icon: smartphone
+  - name: Samsung Galaxy Watch Ultra
+    desc: Smartwatch
+    icon: watch
+
+desk:
+  - name: IKEA SKARSTA
+    desc: Desk
+    icon: table
+  - name: IKEA JÄRVFJÄLLET
+    desc: Chair
+    icon: armchair
+  - name: IKEA KOLON
+    desc: Floor protector
+    icon: square
+  - name: Xiaomi Mi LED Desk Lamp
+    desc: Lamp
+    icon: lamp
+  - name: Tsmn.cc Leather Mousepad
+    desc: Mousepad
+    icon: square
+  - name: Shelter
+    desc: Wooden double laptop stand
+    icon: layers
+  - name: Fifine BM88W
+    desc: Microphone mount
+    icon: mic
+
+configuration:
+  - name: "[dotfiles](https://github.com/pwittchen/dotfiles)"
+    desc: Shell, editor and tool configs
+    icon: sliders
+  - name: "[wallpapers](https://github.com/pwittchen/wallpapers)"
+    desc: Desktop wallpapers
+    icon: image
+
+servers:
+  - name: "[seohost.pl](https://seohost.pl)"
+    desc: Domains management
+    icon: globe
+  - name: "[cloudflare.com](https://www.cloudflare.com)"
+    desc: DNS and proxy management
+    icon: cloud
+  - name: "[cyberfolks.pl](https://cyberfolks.pl)"
+    desc: Hosting on the W1GB server and emails
+    icon: server
+  - name: "[mikr.us](https://mikr.us)"
+    desc: VPS 4.2
+    icon: cpu

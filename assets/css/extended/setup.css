@@ -1,0 +1,34 @@
+/* Setup page: the projects page's cards with the contact page's icon
+   tiles; the tool or device is the card's title and its role the line
+   below, with links inside the title instead of a whole-card link */
+
+.post-content .setup-cards .project-card {
+    align-items: center;
+}
+
+.post-content .setup-cards .project-card-name {
+    white-space: normal;
+}
+
+.post-content .setup-cards .project-card-name a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+}
+
+.post-content .setup-cards .project-card-name a:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+}
+
+.post-content .setup-cards .project-card-name a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.post-content .setup-cards .project-card:hover .contact-glyph {
+    color: var(--brand);
+}
