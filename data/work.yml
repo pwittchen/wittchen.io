@@ -13,7 +13,7 @@ services:
     desc: Modern JVM development, from backend services with Spring Boot to Android apps and libraries
   - name: Rust
     icon: terminal
-    desc: Fast, reliable CLI tools, desktop apps and libraries (see my [projects](/projects))
+    desc: Fast, reliable backend services, web apps, CLI tools, desktop apps and libraries (see my [projects](/projects))
   - name: Mobile
     icon: smartphone
     desc: Android apps and libraries, with experience in iOS as well
