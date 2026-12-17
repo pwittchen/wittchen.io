@@ -3,7 +3,7 @@
 #
 # Fields:
 #   work:      from, to ("now" while ongoing), company, url, note, role, place, tech (list)
-#   education: name, degree, place
+#   education: name, url, degree, place
 
 work:
   - { from: 2025, to: now, company: VCU, url: "https://vcu.sh", note: self-employed, role: AI-native Agentic Software Engineer, place: remote, tech: [Java, Kotlin, Rust] }
@@ -21,5 +21,6 @@ work:
 
 education:
   - name: The Silesian University of Technology
+    url: "https://www.polsl.pl"
     degree: Master's and Engineering degree in Computer Science
     place: Gliwice, Poland

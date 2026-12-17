@@ -44,7 +44,11 @@
         </span>
         <div class="project-card-body">
             <div class="project-card-head">
+                {{- if .url }}
+                <a class="project-card-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                {{- else }}
                 <span class="project-card-name">{{ .name }}</span>
+                {{- end }}
             </div>
             <p class="project-card-desc">{{ .degree }}</p>
             {{- with .place }}
