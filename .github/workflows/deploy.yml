@@ -3,6 +3,14 @@ on:
   push:
     branches:
       - master
+    # Files that are not part of the site
+    paths-ignore:
+      - 'README.md'
+      - 'CLAUDE.md'
+      - 'LICENSE'
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - 'entrypoint.sh'
   workflow_dispatch:
 # Deploys must not overlap: two concurrent FTP uploads of the same file
 # would race each other
@@ -13,16 +21,17 @@ jobs:
   build:
     name: Build and Deploy
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
     steps:
     - name: Checkout
       uses: actions/checkout@v6
-      with:
-        submodules: true
 
     - name: Setup Hugo
       uses: peaceiris/actions-hugo@v3
       with:
-        hugo-version: 'latest'
+        # Pinned: a new Hugo can change the output of every page, which
+        # would then all be uploaded again
+        hugo-version: '0.172.1'
         extended: true
 
     - name: Build
