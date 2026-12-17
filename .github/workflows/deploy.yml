@@ -4,6 +4,11 @@ on:
     branches:
       - master
   workflow_dispatch:
+# Deploys must not overlap: two concurrent FTP uploads of the same file
+# can leave stale bytes after </html> (seen on index.html)
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 jobs:
   build:
     name: Build and Deploy
