@@ -8,6 +8,7 @@
 {{- $icons := dict
     "server" `<rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/>`
     "activity" `<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>`
+    "coffee" `<path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1-1 7.83"/>`
     "terminal" `<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>`
     "smartphone" `<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>`
     "globe" `<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`
@@ -31,7 +32,7 @@
 {{- else if eq $part "services" }}
 <ul class="project-cards wwm-services">
     {{- range hugo.Data.work.services }}
-    <li class="project-card{{ if .wide }} wwm-wide{{ end }}">
+    <li class="project-card">
         <span class="contact-glyph">{{ printf $svg (index $icons .icon) | safeHTML }}</span>
         <div class="project-card-body">
             <div class="project-card-head">

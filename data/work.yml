@@ -8,6 +8,9 @@ services:
   - name: Data streaming
     icon: activity
     desc: Real-time processing pipelines with Apache Flink, Kafka and NATS
+  - name: Java and Kotlin
+    icon: coffee
+    desc: Modern JVM development, from backend services with Spring Boot to Android apps and libraries
   - name: Rust
     icon: terminal
     desc: Fast, reliable CLI tools, desktop apps and libraries (see my [projects](/projects))
@@ -35,7 +38,6 @@ services:
   - name: Your custom project or idea
     icon: lightbulb
     desc: Have something else in mind? Tell me about it and let's see how I can help turn it into working software
-    wide: true
 
 principles:
   - name: Remote-first

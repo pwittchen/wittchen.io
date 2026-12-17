@@ -67,10 +67,6 @@
     color: var(--brand);
 }
 
-.post-content .wwm-services .wwm-wide {
-    grid-column: 1 / -1;
-}
-
 /* Principles: icon, name and description in aligned columns, divided
    by hairlines */
 .post-content .wwm-principles {
