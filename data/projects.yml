@@ -37,6 +37,8 @@ desktop:
     icon: /projects/kayet.png
     description: Minimalistic text editor for macOS
     tech: [Rust]
+    note: "#15 Product of the Day"
+    note_url: https://www.producthunt.com/products/kayet
     repo: https://github.com/pwittchen/kayet
     website: https://getkayet.app
   - name: nox
