@@ -1,9 +1,0 @@
-services:
-  web:
-    build:
-      context: .
-      args:
-        BASE_URL: http://localhost:1313/
-    ports:
-      - "1313:80"
-    restart: unless-stopped

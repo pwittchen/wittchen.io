@@ -8,9 +8,6 @@ on:
       - 'README.md'
       - 'CLAUDE.md'
       - 'LICENSE'
-      - 'Dockerfile'
-      - 'docker-compose.yml'
-      - 'entrypoint.sh'
   workflow_dispatch:
 # Deploys must not overlap: two concurrent FTP uploads of the same file
 # would race each other

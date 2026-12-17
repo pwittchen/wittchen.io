@@ -23,13 +23,6 @@ hugo -D
 hugo new content/notes/my-new-note.md
 ```
 
-**Docker development:**
-```
-docker compose up -d           # Start (localhost:1313)
-docker compose up -d --build   # Rebuild and start
-docker compose down --rmi all -v  # Stop and remove everything
-```
-
 ## Architecture
 
 - `config.yml` - Hugo configuration (theme settings, menus, profile mode)
