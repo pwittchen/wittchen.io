@@ -1,0 +1,55 @@
+# Work with me page: rendered by layouts/shortcodes/work.html.
+# icon: one of the glyphs defined in the shortcode; desc: markdown.
+
+services:
+  - name: Backend systems
+    icon: server
+    desc: Services and APIs in Java and Kotlin with Spring and Spring Boot, and in Rust
+  - name: Data streaming
+    icon: activity
+    desc: Real-time processing pipelines with Apache Flink, Kafka and NATS
+  - name: Rust
+    icon: terminal
+    desc: Fast, reliable CLI tools, desktop apps and libraries (see my [projects](/projects))
+  - name: Mobile
+    icon: smartphone
+    desc: Android apps and libraries, with experience in iOS as well
+  - name: Web applications
+    icon: globe
+    desc: Modern, responsive web apps and frontends, from simple websites to full-stack applications
+  - name: 3D modelling on the web
+    icon: box
+    desc: Interactive 3D scenes and models running in the browser (e.g. [nazarewav.es](https://nazarewav.es))
+  - name: AI-native engineering
+    icon: sparkles
+    desc: Building software with coding agents and integrating LLMs into products
+  - name: Stack-agnostic solutions
+    icon: layers
+    desc: Thanks to AI-assisted development, I can quickly get productive in the languages, frameworks and tools your project already uses
+  - name: Architecture and consulting
+    icon: network
+    desc: Technical design, code reviews and modernization of existing codebases
+  - name: Trainings
+    icon: presentation
+    desc: Workshops and trainings for teams on AI and software development
+  - name: Your custom project or idea
+    icon: lightbulb
+    desc: Have something else in mind? Tell me about it and let's see how I can help turn it into working software
+    wide: true
+
+principles:
+  - name: Remote-first
+    icon: clock
+    desc: Based in Poland (CET/CEST), with overlap for European and US teams
+  - name: Task-oriented
+    icon: target
+    desc: I focus on clearly defined tasks and deliverables rather than hours spent
+  - name: Async by default
+    icon: message
+    desc: Written communication and few meetings, so I can stay focused and deliver faster
+  - name: B2B contracts
+    icon: briefcase
+    desc: Long-term engagements or well-scoped projects
+  - name: Quality
+    icon: shield
+    desc: Clear communication, pragmatic solutions and maintainable, well-tested code
