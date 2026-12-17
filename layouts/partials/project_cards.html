@@ -1,0 +1,44 @@
+{{- /* Project cards for a list of entries from data/projects.yml */ -}}
+<ul class="project-cards">
+    {{- range . }}
+    {{- $url := .website | default .play | default .repo }}
+    <li class="project-card">
+        {{- if .icon }}
+        <img class="project-card-icon" src="{{ .icon | absURL }}" alt="" width="32" height="32" loading="lazy" draggable="false" />
+        {{- else if .tech_icon }}
+        <span class="project-card-icon project-card-glyph" style="--icon:url({{ printf "/projects/tech/%s.svg" .tech_icon | absURL }})" aria-hidden="true"></span>
+        {{- end }}
+        <div class="project-card-body">
+            <div class="project-card-head">
+                <a class="project-card-name" href="{{ $url }}" target="_blank" rel="noopener">{{ .name }}</a>
+                {{- with .stars }}
+                <span class="project-card-stars" title="GitHub stars">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+                    {{ . }}
+                </span>
+                {{- end }}
+            </div>
+            <p class="project-card-desc">{{ .description }}</p>
+            <div class="project-card-meta">
+                {{- with .tech }}
+                <span class="project-card-tech">{{ delimit . " · " }}</span>
+                {{- end }}
+                {{- if or .repo .website .play }}
+                <span class="project-card-links">
+                    {{- with .repo }}<a href="{{ . }}" target="_blank" rel="noopener">github</a>{{ end }}
+                    {{- with .website }}<a href="{{ . }}" target="_blank" rel="noopener">website</a>{{ end }}
+                    {{- with .play }}<a href="{{ . }}" target="_blank" rel="noopener">google play</a>{{ end }}
+                </span>
+                {{- end }}
+                {{- if .note }}
+                {{- if .note_url }}
+                <a class="project-card-note" href="{{ .note_url }}" target="_blank" rel="noopener">{{ .note }}</a>
+                {{- else }}
+                <span class="project-card-note">{{ .note }}</span>
+                {{- end }}
+                {{- end }}
+            </div>
+        </div>
+    </li>
+    {{- end }}
+</ul>
