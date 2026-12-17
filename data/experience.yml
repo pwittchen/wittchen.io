@@ -6,7 +6,7 @@
 #   education: name, degree, place
 
 work:
-  - { from: 2025, to: now, company: VCU, url: "https://vcu.sh", note: self-employed, role: AI-native Software Engineer, place: remote, tech: [Java, Kotlin, Rust] }
+  - { from: 2025, to: now, company: VCU, url: "https://vcu.sh", note: self-employed, role: AI-native Agentic Software Engineer, place: remote, tech: [Java, Kotlin, Rust] }
   - { from: 2026, to: now, company: AI Forecast, role: Software Architect, place: Warsaw · remote, tech: [Kotlin] }
   - { from: 2025, to: 2026, company: Beyond Identity, role: Senior Software Engineer, place: New York · remote, tech: [Kotlin, Rust] }
   - { from: 2025, to: 2025, company: EPAM Systems, role: Senior Software Engineer, place: Katowice · remote, tech: [Java, Flink, Spring] }
