@@ -32,7 +32,7 @@
     margin: 0;
     /* centred on the whole column it sits too high, as the badge at the
        top weighs less than the paragraph: nudge it down */
-    transform: translateY(0.75rem);
+    transform: translateY(0.5rem);
 }
 
 .post-content .wwm-intro-text {
