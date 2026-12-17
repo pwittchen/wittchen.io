@@ -1,0 +1,64 @@
+/* Experience page: the cards of the projects and talks pages, with the
+   years as plain text in a fixed-width column in place of the icon */
+
+.post-content .card-date.exp-years {
+    flex-shrink: 0;
+    width: 6.25rem;
+    /* the name's line box (0.9375rem × 1.5), so the years sit on its line */
+    line-height: 1.40625rem;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+}
+
+.exp-now {
+    color: var(--brand);
+    font-weight: 500;
+}
+
+/* Names without a link look like the linked ones */
+.post-content span.project-card-name {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+}
+
+.project-card-head .project-card-note {
+    font-size: 0.6875rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .post-content .card-date.exp-years {
+        width: 5.5rem;
+    }
+}
+
+/* Education: an icon tile, kept in the years column so the names of
+   both sections stay aligned */
+.exp-glyph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--border);
+    color: var(--muted-foreground);
+}
+
+.post-content .project-card:hover .exp-glyph {
+    background: var(--theme);
+}
+
+/* Location in the meta line, after the tech stack */
+.exp-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--subtle);
+}

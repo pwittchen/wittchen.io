@@ -1,0 +1,62 @@
+{{- /* Renders a group of data/experience.yml ("work" or "education") as
+       cards in the style of the projects and talks pages (it reuses
+       their .project-card styles): {{< experience "work" >}} */ -}}
+{{- $group := .Get 0 }}
+{{- $items := index hugo.Data.experience $group }}
+{{- if not $items }}{{ errorf "experience shortcode: unknown group %q in %s" $group .Position }}{{ end }}
+<ul class="project-cards project-cards-single">
+    {{- range $items }}
+    <li class="project-card">
+        {{- if eq $group "work" }}
+        {{- $to := string .to }}
+        <span class="card-date exp-years">{{ .from }}{{ if ne $to (string .from) }} – {{ if eq $to "now" }}<span class="exp-now">now</span>{{ else }}{{ $to }}{{ end }}{{ end }}</span>
+        <div class="project-card-body">
+            <div class="project-card-head">
+                {{- if .url }}
+                <a class="project-card-name" href="{{ .url }}" target="_blank" rel="noopener">{{ .company }}</a>
+                {{- else }}
+                <span class="project-card-name">{{ .company }}</span>
+                {{- end }}
+                {{- with .note }}
+                <span class="project-card-note">{{ . }}</span>
+                {{- end }}
+            </div>
+            {{- with .role }}
+            <p class="project-card-desc">{{ . }}</p>
+            {{- end }}
+            <div class="project-card-meta">
+                {{- with .tech }}
+                <span class="project-card-tech">{{ delimit . " · " }}</span>
+                {{- end }}
+                {{- with .place }}
+                <span class="exp-place">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{ . }}
+                </span>
+                {{- end }}
+            </div>
+        </div>
+        {{- else }}
+        <span class="card-date exp-years" aria-hidden="true">
+            <span class="exp-glyph">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg>
+            </span>
+        </span>
+        <div class="project-card-body">
+            <div class="project-card-head">
+                <span class="project-card-name">{{ .name }}</span>
+            </div>
+            <p class="project-card-desc">{{ .degree }}</p>
+            {{- with .place }}
+            <div class="project-card-meta">
+                <span class="exp-place">
+                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    {{ . }}
+                </span>
+            </div>
+            {{- end }}
+        </div>
+        {{- end }}
+    </li>
+    {{- end }}
+</ul>
