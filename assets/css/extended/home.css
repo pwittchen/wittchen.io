@@ -180,6 +180,18 @@
     color: var(--muted-foreground);
 }
 
+/* Commercial apps */
+.home-projects-lead {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+}
+
+.home-projects ul.project-cards {
+    grid-template-columns: 1fr;
+    margin-bottom: 0;
+}
+
 .latest-list {
     list-style: none;
     margin: 0 -0.75rem;

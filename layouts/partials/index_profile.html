@@ -49,9 +49,20 @@
             </script>
         </section>
 
+        {{- with hugo.Data.projects.commercial }}
+        <section class="home-projects reveal" style="--i: 1" aria-labelledby="projects-title">
+            <h2 id="projects-title" class="latest-title">commercial apps</h2>
+            <p class="home-projects-lead">Paid apps I build and sell as an indie developer.</p>
+            {{- partial "project_cards.html" . }}
+            <div class="latest-footer">
+                <a class="latest-all" href="/projects/">all projects: commercial, free and open-source<span class="arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+        </section>
+        {{- end }}
+
         {{- $notes := where (where site.RegularPages "Section" "notes") "Draft" false }}
         {{- with first 5 $notes.ByDate.Reverse }}
-        <section class="latest reveal" style="--i: 1" aria-labelledby="latest-title">
+        <section class="latest reveal" style="--i: 2" aria-labelledby="latest-title">
             <h2 id="latest-title" class="latest-title">latest notes</h2>
             <ul class="latest-list">
                 {{- range . }}

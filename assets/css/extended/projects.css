@@ -2,7 +2,7 @@
    name, one-liner, a muted background on hover), with a meta line for
    technologies, links and GitHub stars */
 
-.post-content .project-cards {
+:is(.post-content, .home-projects) .project-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem;
@@ -11,7 +11,7 @@
     padding: 0;
 }
 
-.post-content .project-card {
+:is(.post-content, .home-projects) .project-card {
     position: relative;
     display: flex;
     align-items: flex-start;
@@ -22,12 +22,12 @@
     transition: background 0.15s ease;
 }
 
-.post-content .project-card:hover {
+:is(.post-content, .home-projects) .project-card:hover {
     background: var(--muted);
 }
 
 /* Icon: the app icon, or a technology glyph on a muted tile of the same size */
-.post-content .project-card-icon {
+:is(.post-content, .home-projects) .project-card-icon {
     flex-shrink: 0;
     width: 32px;
     height: 32px;
@@ -38,7 +38,7 @@
     transition: transform 0.15s ease;
 }
 
-.post-content .project-card:hover .project-card-icon {
+:is(.post-content, .home-projects) .project-card:hover .project-card-icon {
     transform: scale(1.06);
 }
 
@@ -58,7 +58,7 @@
     mask: var(--icon) center / 16px 16px no-repeat;
 }
 
-.post-content .project-card:hover .project-card-glyph {
+:is(.post-content, .home-projects) .project-card:hover .project-card-glyph {
     background: var(--theme);
 }
 
@@ -79,7 +79,7 @@
 
 /* The name is the card's link: it stretches over the whole card, and
    the links in the meta line sit above it */
-.post-content a.project-card-name {
+:is(.post-content, .home-projects) a.project-card-name {
     min-width: 0;
     font-size: 0.9375rem;
     font-weight: 500;
@@ -92,22 +92,22 @@
     text-overflow: ellipsis;
 }
 
-.post-content a.project-card-name::after {
+:is(.post-content, .home-projects) a.project-card-name::after {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
 }
 
-.post-content a.project-card-name:hover {
+:is(.post-content, .home-projects) a.project-card-name:hover {
     color: var(--primary);
 }
 
-.post-content a.project-card-name:focus-visible {
+:is(.post-content, .home-projects) a.project-card-name:focus-visible {
     outline: none;
 }
 
-.post-content a.project-card-name:focus-visible::after {
+:is(.post-content, .home-projects) a.project-card-name:focus-visible::after {
     outline: 2px solid var(--ring);
     outline-offset: -2px;
 }
@@ -128,7 +128,7 @@
     color: hsl(43 90% 50%);
 }
 
-.post-content .project-card-desc {
+:is(.post-content, .home-projects) .project-card-desc {
     margin: 0;
     font-size: 0.8125rem;
     line-height: 1.45;
@@ -155,8 +155,8 @@
     gap: 0.625rem;
 }
 
-.post-content .project-card-links a,
-.post-content a.project-card-note {
+:is(.post-content, .home-projects) .project-card-links a,
+:is(.post-content, .home-projects) a.project-card-note {
     position: relative;
     z-index: 1;
     color: var(--muted-foreground);
@@ -165,8 +165,8 @@
     text-underline-offset: 3px;
 }
 
-.post-content .project-card-links a:hover,
-.post-content a.project-card-note:hover {
+:is(.post-content, .home-projects) .project-card-links a:hover,
+:is(.post-content, .home-projects) a.project-card-note:hover {
     color: var(--primary);
     text-decoration-color: var(--primary);
 }
@@ -180,7 +180,7 @@
 }
 
 @media (max-width: 600px) {
-    .post-content .project-cards {
+    :is(.post-content, .home-projects) .project-cards {
         grid-template-columns: 1fr;
     }
 }
