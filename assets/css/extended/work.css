@@ -30,9 +30,9 @@
     float: none;
     flex-shrink: 0;
     margin: 0;
-    /* centred on the whole column it sits too high, as the badge at the
-       top weighs less than the paragraph: nudge it down */
-    transform: translateY(0.5rem);
+    /* centred on the paragraph rather than the whole column: down by
+       half the badge's outer height (0.25rem + 1.75rem + 0.75rem) */
+    transform: translateY(1.375rem);
 }
 
 .post-content .wwm-intro-text {
