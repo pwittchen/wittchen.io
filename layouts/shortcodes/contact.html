@@ -1,0 +1,47 @@
+{{- /* Contact cards in the style of the projects page (it reuses its
+       .project-card styles): email, the work-with-me page, then the
+       profiles of site.Params.socialIcons with the footer's icons.
+       {{< contact >}} */ -}}
+{{- $notes := dict
+    "email" (replace (index (where site.Params.socialIcons "name" "email") 0).url "mailto:" "")
+    "linkedin" "Work history and recommendations"
+    "x" "@piotr_wittchen"
+    "github" "Open-source projects"
+    "stackoverflow" "Questions and answers"
+    "googleplaystore" "Android apps"
+    "producthunt" "Product launches"
+}}
+{{- $names := dict "linkedin" "LinkedIn" "x" "X" "github" "GitHub" "stackoverflow" "Stack Overflow" }}
+<ul class="project-cards contact-cards">
+    {{- range where site.Params.socialIcons "name" "email" }}
+    {{- template "contact-card" (dict "name" "Email" "url" .url "icon" "email" "desc" (index $notes "email") "external" false) }}
+    {{- end }}
+    <li class="project-card">
+        <span class="contact-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </span>
+        <div class="project-card-body">
+            <div class="project-card-head">
+                <a class="project-card-name" href="/work-with-me/">Work with me</a>
+            </div>
+            <p class="project-card-desc">Hire me for your project</p>
+        </div>
+    </li>
+    {{- range where site.Params.socialIcons "name" "ne" "email" }}
+    {{- template "contact-card" (dict "name" (.title | default (index $names .name) | default .name) "url" .url "icon" .name "desc" (index $notes .name) "external" true) }}
+    {{- end }}
+</ul>
+
+{{- define "contact-card" }}
+    <li class="project-card">
+        <span class="contact-glyph" aria-hidden="true">{{ partial "social_icon.html" (dict "name" .icon) }}</span>
+        <div class="project-card-body">
+            <div class="project-card-head">
+                <a class="project-card-name" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener noreferrer me"{{ end }}>{{ .name }}</a>
+            </div>
+            {{- with .desc }}
+            <p class="project-card-desc">{{ . }}</p>
+            {{- end }}
+        </div>
+    </li>
+{{- end }}

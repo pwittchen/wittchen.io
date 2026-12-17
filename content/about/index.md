@@ -12,6 +12,6 @@ Hello! I'm **Piotr Wittchen**, and I’m glad you took the time to visit my pers
 
 ## Contact
 
-If you have a question or simply want to say hello, reach out at **piotr@wittchen.io**. \
-If you'd like to hire me for your project, check out the [**work with me**](/work-with-me) page. \
-You can also find me on [LinkedIn](https://www.linkedin.com/in/pwittchen/), [X](https://x.com/piotr_wittchen), [GitHub](https://github.com/pwittchen), [Stack Overflow](https://stackoverflow.com/users/pwittchen), [Google Play](https://play.google.com/store/apps/dev?id=7269544076898428056) and [Product Hunt](https://www.producthunt.com/@piotr_wittchen).
+Have a question or just want to say hello? Write to me or find me on one of the sites below.
+
+{{< contact >}}
