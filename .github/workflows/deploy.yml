@@ -5,7 +5,7 @@ on:
       - master
   workflow_dispatch:
 # Deploys must not overlap: two concurrent FTP uploads of the same file
-# can leave stale bytes after </html> (seen on index.html)
+# would race each other
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -37,3 +37,14 @@ jobs:
         local-dir: ./public/
         server-dir: ${{ secrets.FTP_REMOTE_DIR }}
         log-level: verbose
+
+    # The FTP server does not truncate a file replaced by a shorter one,
+    # so a page that shrinks keeps the tail of its old version after
+    # </html> (seen on index.html): re-upload files of the wrong size
+    - name: Repair files the server did not truncate
+      env:
+        FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+      run: python3 .github/scripts/ftp_repair.py ./public/
