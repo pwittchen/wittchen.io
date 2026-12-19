@@ -17,25 +17,25 @@
     --radius: 0.5rem;
     --header-height: 56px;
 
-    --theme: hsl(0 0% 100%);
-    --entry: hsl(0 0% 100%);
+    --theme: hsl(240 5% 96%);
+    --entry: hsl(240 5% 96%);
     --primary: hsl(240 10% 4%);
     --secondary: hsl(240 4% 46%);
-    --tertiary: hsl(240 5% 96%);
+    --tertiary: hsl(240 5% 92.5%);
     --content: hsl(240 6% 18%);
     --code-block-bg: hsl(240 6% 10%);
-    --code-bg: hsl(240 5% 96%);
-    --border: hsl(240 6% 91%);
+    --code-bg: hsl(240 5% 92.5%);
+    --border: hsl(240 6% 87.5%);
 
-    --muted: hsl(240 5% 96%);
+    --muted: hsl(240 5% 92.5%);
     --muted-foreground: hsl(240 4% 46%);
     --subtle: hsl(240 5% 65%);
-    --accent: hsl(240 5% 96%);
+    --accent: hsl(240 5% 92.5%);
     --accent-foreground: hsl(240 6% 10%);
     --ring: hsl(240 6% 10%);
-    --card: hsl(0 0% 100%);
+    --card: hsl(240 5% 96%);
     --card-foreground: hsl(240 10% 4%);
-    --header-bg: hsl(0 0% 100% / 0.8);
+    --header-bg: hsl(240 5% 96% / 0.8);
 
     --brand: hsl(158 64% 32%);
     --brand-soft: hsl(158 64% 32% / 0.1);
@@ -43,25 +43,25 @@
 
 /* Dark */
 .dark {
-    --theme: hsl(240 6% 5%);
-    --entry: hsl(240 5% 7.5%);
+    --theme: hsl(240 5% 7%);
+    --entry: hsl(240 5% 9.5%);
     --primary: hsl(0 0% 96%);
     --secondary: hsl(240 4% 62%);
-    --tertiary: hsl(240 4% 11%);
+    --tertiary: hsl(240 4% 13%);
     --content: hsl(240 5% 82%);
-    --code-block-bg: hsl(240 5% 7.5%);
-    --code-bg: hsl(240 4% 11%);
-    --border: hsl(240 4% 14%);
+    --code-block-bg: hsl(240 5% 9.5%);
+    --code-bg: hsl(240 4% 13%);
+    --border: hsl(240 4% 16%);
 
-    --muted: hsl(240 4% 10%);
+    --muted: hsl(240 4% 12%);
     --muted-foreground: hsl(240 4% 60%);
     --subtle: hsl(240 4% 40%);
-    --accent: hsl(240 4% 12%);
+    --accent: hsl(240 4% 14%);
     --accent-foreground: hsl(0 0% 96%);
     --ring: hsl(240 5% 84%);
-    --card: hsl(240 5% 7.5%);
+    --card: hsl(240 5% 9.5%);
     --card-foreground: hsl(0 0% 96%);
-    --header-bg: hsl(240 6% 5% / 0.75);
+    --header-bg: hsl(240 5% 7% / 0.75);
 
     --brand: hsl(158 55% 52%);
     --brand-soft: hsl(158 55% 52% / 0.12);
