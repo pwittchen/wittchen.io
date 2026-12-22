@@ -17,6 +17,9 @@ services:
   - name: Mobile
     icon: smartphone
     desc: Android apps and libraries, with experience in iOS as well
+  - name: Desktop applications
+    icon: monitor
+    desc: Fast, native macOS apps built with Rust (e.g. [zora](https://zoramail.app), [kayet](https://getkayet.app), [nox](https://noxterminal.app), [horin](https://horin.app) and [nodio](https://getnodio.app))
   - name: Web applications
     icon: globe
     desc: Modern, responsive web apps and frontends, from simple websites to full-stack applications
@@ -32,6 +35,9 @@ services:
   - name: Architecture and consulting
     icon: network
     desc: Technical design, code reviews and modernization of existing codebases
+  - name: Security audits
+    icon: lock
+    desc: Security reviews of apps and code, backed by experience as an IT Security Engineer and my own products passing the ADA CASA assessment
   - name: Trainings
     icon: presentation
     desc: Workshops and trainings for teams on AI and software development
