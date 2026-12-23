@@ -62,7 +62,7 @@ If you're looking for a **clean, minimalistic email app for Mac**, zora is for y
 - would rather pay once than keep paying a subscription,
 - care about where their mail and passwords go.
 
-It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windows or web version), it doesn't support Outlook or Exchange yet, and it has no team features, snooze or send later. It does fewer things, and tries to do them well.
+It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windows or web version), it doesn't support Outlook or Exchange yet, and it has no team features. It does fewer things, and tries to do them well.
 
 ## Main features
 
@@ -71,6 +71,8 @@ It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windo
 **Keyboard first.** There's a command palette on `⌘K`, `J`/`K` to move, `E` to archive, `R` to reply and `⌘F` to search with filters for sender, excluded words, dates and attachment size.
 
 <img src="/posts/2026/zora/zora-x-2-keyboard.png" alt="zora command palette on Cmd+K with keyboard shortcuts for reply, archive and other actions" style="border: none;">
+
+**Snooze and send later.** Press `B` to snooze a conversation: it leaves the inbox and comes back to the top with a notification at the time you choose. The menu next to Send schedules a message or reply for later. Both have their own list in the sidebar, where you can change your mind. They happen on your Mac, not on a server, so zora has to be running. Anything that came due while it was closed or the Mac was asleep is handled when you open zora or wake the Mac.
 
 **Configurable.** Light and dark mode and eighteen color themes, including Nord, Gruvbox, Catppuccin, Rosé Pine, Solarized and Tokyo Night. zora also shares its design language and theme files with my other Mac apps: [nodio](/notes/nodio/), [kayet](/notes/kayet/), [nox](/notes/nox/) and [horin](/notes/horin/).
 
