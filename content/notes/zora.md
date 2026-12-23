@@ -28,7 +28,7 @@ tags:
 
 Website: [zoramail.app](https://zoramail.app).
 
-<img src="/posts/2026/zora/zora-1-inbox.png" alt="zora email client for Mac: inbox with Gmail labels and a conversation in the side-peek panel" style="border: none;">
+<img src="/posts/2026/zora/zora-x-1-hero.png" alt="zora email client for Mac: inbox with labels and a conversation in the side-peek panel" style="border: none;">
 
 ## TL;DR
 
@@ -41,7 +41,7 @@ Website: [zoramail.app](https://zoramail.app).
 
 ## Watch the video
 
-{{< youtube IUwlunKgiA0 >}}
+{{< youtube w-k0p-PjDhA >}}
 
 ## Why I built zora: a better Notion Mail
 
@@ -70,17 +70,17 @@ It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windo
 
 **Keyboard first.** There's a command palette on `⌘K`, `J`/`K` to move, `E` to archive, `R` to reply and `⌘F` to search with filters for sender, excluded words, dates and attachment size.
 
-<img src="/posts/2026/zora/zora-2-keyboard.png" alt="zora command palette on Cmd+K with keyboard shortcuts for reply, archive and other actions" style="border: none;">
+<img src="/posts/2026/zora/zora-x-2-keyboard.png" alt="zora command palette on Cmd+K with keyboard shortcuts for reply, archive and other actions" style="border: none;">
 
 **Configurable.** Light and dark mode and eighteen color themes, including Nord, Gruvbox, Catppuccin, Rosé Pine, Solarized and Tokyo Night. zora also shares its design language and theme files with my other Mac apps: [nodio](/notes/nodio/), [kayet](/notes/kayet/), [nox](/notes/nox/) and [horin](/notes/horin/).
 
 **AI, only if you want it.** Thread summaries, suggested replies, help with writing and polishing a message, and translation. All of it is off by default. When you turn it on, you choose where it runs: on your Mac with Apple Intelligence or a downloaded local model (no key, mail never leaves the Mac), or with your own OpenAI, Anthropic, Google Gemini or xAI API key. There's no AI plan to buy.
 
-<img src="/posts/2026/zora/zora-3-ai.png" alt="zora AI thread summary and suggested replies, running on the Mac or with your own API key" style="border: none;">
+<img src="/posts/2026/zora/zora-x-4-ai.png" alt="zora AI writing menu in the message composer: polish, write from notes, change the tone or make it shorter" style="border: none;">
 
 **Phishing check.** An optional AI security check reads the message source for signs of an attack, like a lookalike domain or a link that goes somewhere else than it says, and explains what it found.
 
-<img src="/posts/2026/zora/zora-4-security.png" alt="zora phishing check flagging a dangerous email with a lookalike sender domain" style="border: none;">
+<img src="/posts/2026/zora/zora-x-9-security.png" alt="zora phishing check flagging a dangerous email with a lookalike sender domain" style="border: none;">
 
 **Email for AI agents.** zora has an optional local MCP server and a `zora` command line tool, so Claude Code and other MCP clients can search and read mail, label, archive and save drafts. They never send mail, and the server only listens on your Mac while zora runs.
 
