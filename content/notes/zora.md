@@ -1,5 +1,5 @@
 ---
-title: "zora: a minimal email client for Mac and a Notion Mail alternative"
+title: "zora: a minimal email client for Mac"
 date: 2026-12-10T12:00:00+01:00
 description: "zora is a calm, minimal email client for macOS for Gmail and IMAP accounts. I built it as an alternative to Notion Mail after Notion stopped developing it. It's my first paid product as an indie developer: a one-time €99 license with a free 14-day trial."
 keywords:
