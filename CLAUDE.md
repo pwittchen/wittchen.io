@@ -40,7 +40,7 @@ Do not add `Co-Authored-By` lines (or any other AI attribution) to git commit me
 
 ## Deployment
 
-Automatic via GitHub Actions on push to master (`.github/workflows/deploy.yml`): the workflow builds the site with `hugo` (without drafts) and uploads `public/` with rsync to `/var/www/wittchenio` on the mikr.us VPS, using the `VPS_*` repository secrets. The deploy key can only write to that directory.
+Automatic via GitHub Actions on push to master (`.github/workflows/deploy.yml`): the workflow builds the site with `hugo` (without drafts) and uploads `public/` with rsync to `/var/www/wittchenio` on the mikr.us VPS, using the `VPS_*` repository secrets. The deploy key has full root access and rsync runs with `--delete`, so the remote path must never be anything but that directory.
 
 On the VPS, nginx serves the site on `127.0.0.1:40027`, and a Cloudflare tunnel (`cloudflared`) connects it to `wittchen.io` and `www.wittchen.io`.
 

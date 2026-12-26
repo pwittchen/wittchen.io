@@ -33,19 +33,19 @@ jobs:
     - name: Build
       run: hugo
 
-    # The key can only write to the site's directory (rrsync in
-    # authorized_keys), so the remote path is relative to it
+    # The key has full root access and --delete removes whatever is not in the
+    # build: the remote path must always be the site's own directory
     - name: Deploy to VPS
       env:
         VPS_HOST: ${{ secrets.VPS_HOST }}
         VPS_PORT: ${{ secrets.VPS_PORT }}
         VPS_USER: ${{ secrets.VPS_USER }}
         VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-        VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        VPS_HOST_KEY: ${{ secrets.VPS_HOST_KEY }}
       run: |
         install -m 700 -d ~/.ssh
         (umask 077; printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key)
-        printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+        printf '%s\n' "$VPS_HOST_KEY" > ~/.ssh/known_hosts
         rsync -rltz --delete --stats \
           -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -p $VPS_PORT" \
-          ./public/ "$VPS_USER@$VPS_HOST:/"
+          ./public/ "$VPS_USER@$VPS_HOST:/var/www/wittchenio/"
