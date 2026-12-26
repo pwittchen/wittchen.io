@@ -71,7 +71,9 @@
 body {
     font-family: var(--font-sans);
     font-size: 15px;
-    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    /* No ss03: in San Francisco it raises every colon. calt off: it raises
+       colons next to digits and capitals (12:30, API:) */
+    font-feature-settings: 'cv11', 'ss01', 'calt' 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     letter-spacing: -0.006em;
@@ -396,6 +398,7 @@ a {
 /* Code */
 .post-content code {
     font-family: var(--font-mono);
+    font-feature-settings: 'cv11', 'ss01'; /* keep code ligatures */
     font-size: 0.85em;
     margin: 0;
     padding: 0.15em 0.35em;
