@@ -9,3 +9,4 @@ package-lock.json
 .hugo_build.lock
 public/
 .claude/settings.local.json
+.cloudflare
