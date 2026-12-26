@@ -44,3 +44,21 @@ jobs:
         FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
       run: python3 .github/scripts/ftp_deploy.py ./public/
+
+    # The site is moving to the VPS: until DNS has switched over, both copies
+    # are kept up to date. The key can only write to the site's directory
+    # (rrsync in authorized_keys), so the remote path is relative to it
+    - name: Deploy to VPS
+      env:
+        VPS_HOST: ${{ secrets.VPS_HOST }}
+        VPS_PORT: ${{ secrets.VPS_PORT }}
+        VPS_USER: ${{ secrets.VPS_USER }}
+        VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+      run: |
+        install -m 700 -d ~/.ssh
+        (umask 077; printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key)
+        printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+        rsync -rltz --delete --stats \
+          -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -p $VPS_PORT" \
+          ./public/ "$VPS_USER@$VPS_HOST:/"
