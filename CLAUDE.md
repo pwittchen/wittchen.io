@@ -40,6 +40,8 @@ Do not add `Co-Authored-By` lines (or any other AI attribution) to git commit me
 
 ## Deployment
 
-Automatic via GitHub Actions on push to master. The workflow builds the site with Hugo and deploys via FTP using repository secrets.
+Automatic via GitHub Actions on push to master (`.github/workflows/deploy.yml`): the workflow builds the site with `hugo` (without drafts) and uploads `public/` with rsync to `/var/www/wittchenio` on the mikr.us VPS, using the `VPS_*` repository secrets. The deploy key can only write to that directory.
 
-Workflow: Push to master, GitHub Actions runs `hugo -D` and deploys the generated `public/` directory.
+On the VPS, nginx serves the site on `127.0.0.1:40027`, and a Cloudflare tunnel (`cloudflared`) connects it to `wittchen.io` and `www.wittchen.io`.
+
+DNS is managed in Cloudflare. Mail stays on cyberfolks: the `mail`, `smtp` and `pop` records must stay DNS only (not proxied), and Cloudflare Email Routing must stay disabled.

@@ -9,8 +9,7 @@ on:
       - 'CLAUDE.md'
       - 'LICENSE'
   workflow_dispatch:
-# Deploys must not overlap: two concurrent FTP uploads of the same file
-# would race each other
+# Deploys must not overlap: two concurrent rsyncs would race each other
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -34,20 +33,8 @@ jobs:
     - name: Build
       run: hugo
 
-    # The FTP server does not truncate a file replaced by a shorter one,
-    # so a page that shrinks would keep the tail of its old version after
-    # </html>: the script deletes every changed file before uploading it
-    - name: Deploy
-      env:
-        FTP_SERVER: ${{ secrets.FTP_SERVER }}
-        FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
-      run: python3 .github/scripts/ftp_deploy.py ./public/
-
-    # The site is moving to the VPS: until DNS has switched over, both copies
-    # are kept up to date. The key can only write to the site's directory
-    # (rrsync in authorized_keys), so the remote path is relative to it
+    # The key can only write to the site's directory (rrsync in
+    # authorized_keys), so the remote path is relative to it
     - name: Deploy to VPS
       env:
         VPS_HOST: ${{ secrets.VPS_HOST }}
