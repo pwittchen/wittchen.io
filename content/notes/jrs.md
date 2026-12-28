@@ -14,7 +14,7 @@ tags:
 
 What I wanted is the ergonomics of Cargo: a small manifest, a committed lockfile, one binary and no build script to write. Anyone who has written Rust for a while and then comes back to a Java project knows the feeling - you just want to type `run`, and instead you're reading a `build.gradle.kts` full of plugin blocks, or an XML file that is mostly boilerplate.
 
-Website with docs: [getjrs.dev](https://getjrs.dev).
+Website with docs: [wittchen.io/p/jrs](/p/jrs/).
 
 ## What it looks like
 
@@ -131,7 +131,7 @@ jrs is **experimental**. It's single-module only and not a replacement for Maven
 jrs needs JDK 17 or newer. On macOS or Linux:
 
 ```
-curl -fsSL https://getjrs.dev/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/pwittchen/jrs/master/website/install.sh | sh
 ```
 
 or from source, with a Rust toolchain:
@@ -142,7 +142,7 @@ cargo install --git https://github.com/pwittchen/jrs.git
 
 ## Links
 
-- website and docs: [getjrs.dev](https://getjrs.dev)
+- website and docs: [wittchen.io/p/jrs](/p/jrs/)
 - source code: [github.com/pwittchen/jrs](https://github.com/pwittchen/jrs)
 - design: [SPEC.md](https://github.com/pwittchen/jrs/blob/master/SPEC.md) and [ARCH.md](https://github.com/pwittchen/jrs/blob/master/ARCH.md)
 

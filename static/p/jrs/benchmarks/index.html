@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jrs benchmarks</title>
+    <meta
+      name="description"
+      content="jrs against Maven and Gradle on the same projects: no-op builds in tens of milliseconds, where jrs is faster, and where Gradle's daemon still wins."
+    />
+    <meta name="theme-color" content="#16110d" />
+    <link rel="canonical" href="https://wittchen.io/p/jrs/benchmarks/" />
+    <link rel="apple-touch-icon" href="../logo-35k6afep.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="jrs" />
+    <meta property="og:title" content="jrs benchmarks" />
+    <meta property="og:description" content="jrs against Maven and Gradle on the same projects: no-op builds in tens of milliseconds, where jrs is faster, and where Gradle's daemon still wins." />
+    <meta property="og:url" content="https://wittchen.io/p/jrs/benchmarks/" />
+    <meta property="og:image" content="https://wittchen.io/p/jrs/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="jrs: a JVM build system, written in Rust" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="jrs benchmarks" />
+    <meta name="twitter:description" content="jrs against Maven and Gradle on the same projects: no-op builds in tens of milliseconds, where jrs is faster, and where Gradle's daemon still wins." />
+    <meta name="twitter:image" content="https://wittchen.io/p/jrs/og.png" />
+    <link rel="icon" type="image/png" href="../logo-35k6afep.png" />
+    
+    
+  <link rel="stylesheet" crossorigin href="../index-dfmk6j41.css"><script type="module" crossorigin src="../index-s2f6b4hz.js"></script><script defer data-website-id="dfid_D4sN47CVgrrCRR7KCciN3" data-domain="wittchen.io" src="https://datafa.st/js/script.js"></script>
+</head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="topbar-side">
+          <a class="brand" href="../"><img src="../logo-35k6afep.png" alt="" width="32" height="32" />jrs</a>
+          <span class="brand-page">benchmarks</span>
+        </div>
+        <nav class="topnav" aria-label="Site">
+          <a href="../" aria-label="Home">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5" /></svg>
+            <span class="label">Home</span>
+          </a>
+          <a href="../why/" aria-label="Why jrs">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01" /></svg>
+            <span class="label">Why jrs</span>
+          </a>
+          <a href="./" aria-current="page" aria-label="Benchmarks">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 20v-6M11.5 20V6M16.5 20v-9" /></svg>
+            <span class="label">Benchmarks</span>
+          </a>
+          <a href="../docs/" aria-label="Docs">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /></svg>
+            <span class="label">Docs</span>
+          </a>
+          <a href="../#install" aria-label="Install">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+            <span class="label">Install</span>
+          </a>
+          <a href="https://github.com/pwittchen/jrs/releases" aria-label="Releases">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01" /></svg>
+            <span class="label">Releases</span>
+          </a>
+          <a href="https://github.com/pwittchen/jrs" aria-label="GitHub">
+            <svg class="icon filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+            <span class="label">GitHub</span>
+          </a>
+          <a class="version" data-version href="https://github.com/pwittchen/jrs/releases" title="Release notes"></a>
+        </nav>
+      </div>
+    </header>
+
+        <main>
+      <section class="wrap intro">
+        <p class="eyebrow">Benchmarks</p>
+        <h1>The build is done before the daemon answers.</h1>
+        <p class="lede">
+          jrs is one native binary that starts in milliseconds and keeps nothing running between
+          builds. On the same projects, built the same way, it finishes a no-op build in about
+          60&nbsp;ms, five times faster than a warm Gradle daemon and more than ten times faster
+          than Maven. It is slower where a warm compiler pays off: a clean build in a large project or a
+          workspace, and the tests after an edit in a large project, where a warm Gradle daemon
+          is up to an eighth faster. Here are all the numbers, the losses included.
+        </p>
+        <p class="caveat">
+          <strong>The twelfth pass, not the final report.</strong> These numbers are from jrs
+          0.16.0, built from its tag <code>v0.16.0</code> (<code>013bcad</code>), on 2026-10-31; the eleven earlier passes, from 2026-10-14,
+          2026-10-15, 2026-10-16, four times on 2026-10-17 and four times on 2026-10-18,
+          are kept beside them in
+          <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md">specs/BENCHMARKS_SUMMARY.md</a>.
+          Every cell below is a single run with no warm-up, on one machine. The harness that
+          produced it runs seven measured runs and two warm-ups per cell by default; those
+          numbers, with their spread, replace these once they are published. Expect individual
+          cells to move; the pattern held across all five projects, and across all twelve passes.
+        </p>
+      </section>
+
+      <section class="wrap section" aria-labelledby="headline">
+        <h2 id="headline">Where you wait the most</h2>
+        <p class="section-lede">
+          Most builds in a working day change nothing, or one file. That is where start-up
+          dominates, and where a tool with nothing to warm up pays off most.
+        </p>
+        <h3>Where jrs is faster</h3>
+        <dl class="stats wins">
+          <div>
+            <dt>No-op build</dt>
+            <dd><span class="value">61 ms</span><span class="versus">Gradle daemon 346&nbsp;ms</span><span class="versus">Maven 1.06&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>Run, to first output</dt>
+            <dd><span class="value">126 ms</span><span class="versus">Gradle daemon 395&nbsp;ms</span><span class="versus">Maven 992&nbsp;ms</span></dd>
+          </div>
+          <div>
+            <dt>Spring Boot fat jar</dt>
+            <dd><span class="value">155 ms</span><span class="versus">Gradle daemon 504&nbsp;ms</span><span class="versus">Maven 1.98&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>Edit, 2000 classes</dt>
+            <dd><span class="value">347 ms</span><span class="versus">Gradle daemon 589&nbsp;ms</span><span class="versus">Maven 5.16&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>API change, 2000 classes</dt>
+            <dd><span class="value">333 ms</span><span class="versus">Gradle daemon 658&nbsp;ms</span><span class="versus">Maven 2.84&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>Cold build, Spring Boot</dt>
+            <dd><span class="value">1.00 s</span><span class="versus">Maven 3.05&nbsp;s</span><span class="versus">Gradle 16.4&nbsp;s</span></dd>
+          </div>
+        </dl>
+        <h3>Where jrs is slower</h3>
+        <dl class="stats slower">
+          <div>
+            <dt>Tests after an edit, 2000 classes</dt>
+            <dd><span class="value">1.19 s</span><span class="versus">Gradle daemon 1.06&nbsp;s</span><span class="versus">Maven 3.74&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>Clean build, 6 modules</dt>
+            <dd><span class="value">715 ms</span><span class="versus">Gradle CC 686&nbsp;ms</span><span class="versus">Maven 1.74&nbsp;s</span></dd>
+          </div>
+          <div>
+            <dt>Clean build, 2000 classes</dt>
+            <dd><span class="value">1.55 s</span><span class="versus">Gradle daemon 1.46&nbsp;s</span><span class="versus">Maven 3.57&nbsp;s</span></dd>
+          </div>
+        </dl>
+        <p class="note">
+          From <code>wordstats</code>, <code>gen-2000</code>, <code>gen-ws</code> and
+          <code>bookmarks</code> below; the cold build reads every dependency from a local mirror,
+          so the network is not in it. Why jrs is slower in these, and what would fix it, is
+          <a href="#verdict">further down</a>.
+        </p>
+      </section>
+
+      <section class="wrap section" aria-labelledby="bars">
+        <h2 id="bars">Five ways to build the same project</h2>
+        <p class="section-lede">
+          Gradle is measured three ways: with a daemon kept warm from the warm-up runs, the same
+          with the configuration cache, and with <code>--no-daemon</code>, which is what a CI job
+          or the first command of the day sees. On the workspace a fourth,
+          <code>--parallel</code>, builds its modules at once, as jrs does.
+        </p>
+        <h3>Where jrs is faster</h3>
+        <div class="charts pairs">
+          <figure class="chart">
+            <figcaption><strong>No-op build</strong><code>wordstats</code>, nothing changed</figcaption>
+            <div data-bars data-project="wordstats" data-scenario="noop"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>Package Spring Boot</strong><code>bookmarks</code>, the fat jar</figcaption>
+            <div data-bars data-project="bookmarks" data-scenario="package"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>Start a Spring Boot app</strong><code>bookmarks</code>, to its first HTTP 200</figcaption>
+            <div data-bars data-project="bookmarks" data-scenario="run"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>One method body changed</strong><code>gen-2000</code>, 2000 classes</figcaption>
+            <div data-bars data-project="gen-2000" data-scenario="incremental"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>A public method added</strong><code>gen-2000</code>, to a widely used class</figcaption>
+            <div data-bars data-project="gen-2000" data-scenario="abi"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>The whole test suite</strong><code>gen-2000</code>, 400 tests</figcaption>
+            <div data-bars data-project="gen-2000" data-scenario="test"></div>
+          </figure>
+        </div>
+        <h3>Where Gradle's daemon is faster</h3>
+        <div class="charts">
+          <figure class="chart">
+            <figcaption><strong>Tests after an edit</strong><code>gen-2000</code>, one method body changed</figcaption>
+            <div data-bars data-best data-project="gen-2000" data-scenario="test-edit"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>Clean build of a workspace</strong><code>gen-ws</code>, six modules</figcaption>
+            <div data-bars data-best data-project="gen-ws" data-scenario="clean"></div>
+          </figure>
+          <figure class="chart">
+            <figcaption><strong>Clean build</strong><code>gen-2000</code>, 2000 classes</figcaption>
+            <div data-bars data-best data-project="gen-2000" data-scenario="clean"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="verdict">
+        <h2 id="verdict">Where jrs wins, and where it does not yet</h2>
+        <div class="verdicts">
+          <article class="wins">
+            <h3>Faster</h3>
+            <ul>
+              <li><strong>Anything start-up bound.</strong> No-op builds in 61–81&nbsp;ms on every project: 4.0–7.3× a warm Gradle daemon, 14–20× Maven, 28–38× Gradle without a daemon.</li>
+              <li><strong>An API change, on every project.</strong> 192–333&nbsp;ms, 1.6–2.0× ahead of a warm daemon. A new method compiles its class and its subclasses, and of the other sources only those that use its name: 333&nbsp;ms against 0.64–0.66&nbsp;s on 2000 classes, and 274&nbsp;ms against 430–499&nbsp;ms in a workspace.</li>
+              <li><strong>One-file edits.</strong> 207–347&nbsp;ms on every project, 1.6–1.8× ahead of a warm daemon and 3.9–15× ahead of Maven.</li>
+              <li><strong>Tests and test selection.</strong> Faster than a warm daemon on every project, with the test JVM mapping the JDK's and JUnit's classes: 325&nbsp;ms against 0.66–0.68&nbsp;s on 300 classes, 730&nbsp;ms against 0.86–0.87&nbsp;s on 2000; in a workspace 435&nbsp;ms, ahead of the configuration cache's 690&nbsp;ms, <code>--parallel</code>'s 763&nbsp;ms and the plain daemon's 1.86&nbsp;s. <code>jrs test</code> runs only the tests a change reaches, ahead on four of the five: 449&nbsp;ms against 2.92&nbsp;s for Maven in the workspace.</li>
+              <li><strong>Clean builds of the small projects.</strong> 256–606&nbsp;ms, ahead of the daemon: 282&nbsp;ms against 0.57–0.61&nbsp;s on Spring Boot, and 606&nbsp;ms against 736–778&nbsp;ms on 300 classes.</li>
+              <li><strong>Fat jars, Spring Boot's included.</strong> 6.1–8.6× faster than <code>shadowJar</code> on a warm daemon, and 155&nbsp;ms against <code>bootJar</code>'s 504&nbsp;ms.</li>
+              <li><strong>Cold builds.</strong> 1.0–1.7&nbsp;s with empty caches, against 13–18&nbsp;s for Gradle, which sets up its whole home first, and Maven's 1.9–3.5&nbsp;s.</li>
+              <li><strong>On CI.</strong> Against Gradle without a daemon and against Maven jrs is faster in every cell.</li>
+            </ul>
+          </article>
+          <article class="gaps">
+            <h3>Slower</h3>
+            <ul>
+              <li><strong>Clean builds of a big project or a workspace.</strong> 1.55&nbsp;s against the plain daemon's 1.46&nbsp;s on 2000 classes, nearly all of it <code>javac</code>, and ahead of the configuration cache's 1.60&nbsp;s. Six members build at once in 715&nbsp;ms, each on a warm worker and 79&nbsp;ms above their critical path, behind the configuration cache's 686&nbsp;ms, ahead of <code>--parallel</code>'s 756&nbsp;ms and the plain daemon's 795&nbsp;ms (<a href="https://github.com/pwittchen/jrs/blob/master/specs/GRADLE_GAPS.md">GRADLE_GAPS</a>).</li>
+              <li><strong>The tests after an edit in a big project.</strong> 1.19&nbsp;s against the daemon's 1.06–1.16&nbsp;s on 2000 classes, 715&nbsp;ms of it the test JVM. The whole suite went the other way in this pass, so a full run has to say which side either is on.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="releases">
+        <h2 id="releases">Release by release</h2>
+        <p class="section-lede">
+          jrs's time in every scenario across the twelve recorded passes, from 0.11.0 to 0.16.0,
+          on the same machine and the same Gradle. The warm Gradle daemon did not
+          change between them, so its line shows how much the machine moved; what jrs's line
+          does beyond that is jrs's.
+        </p>
+        <p class="legend"><span class="key jrs"></span>jrs · <span class="key ref"></span>Gradle (daemon), for reference</p>
+        <div data-trends></div>
+        <noscript>
+          <p class="note">
+            The charts need JavaScript; every pass is in
+            <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md">specs/BENCHMARKS_SUMMARY.md</a>.
+          </p>
+        </noscript>
+        <p class="note">
+          Each point is one run with no warm-up, so a one-off lands on a single release: the
+          <code>incremental</code> spike in 0.13.0 and the <code>clean</code> one in 0.14.0 are
+          <code>javac</code>'s AOT cache being written in that cell, and <code>cold</code> in
+          0.14.2 waits for the <code>javac</code> worker's cache to be trained, which is what
+          makes <code>abi</code> faster in the same release. <code>package</code> on
+          <code>wordstats</code> in 0.14.2 is a one-off too, with no change to packaging behind
+          it, and so is <code>test</code> on <code>gen-2000</code> in 0.14.3, back in 0.14.4 with
+          no change to testing between them. <code>cold</code> in 0.14.5 is the price of
+          training that cache on 300 generated classes as well, which 0.14.6 reverts; in 0.14.7
+          <code>javac</code> and its worker train one cache, not two, and <code>cold</code> on the
+          three small projects waits the less for it. <code>test</code> on <code>gen-2000</code> is
+          up again in 0.14.7, with no change to testing behind it, and back in 0.16.0. <code>abi</code>
+          in 0.16.0 compiles the sources that use a new method's name, not every user of its class.
+          What each release changed, and why,
+          is in <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md">specs/BENCHMARKS_SUMMARY.md</a>.
+        </p>
+      </section>
+
+      <section class="wrap section" aria-labelledby="all">
+        <h2 id="all">Every number</h2>
+        <p class="section-lede">
+          Five projects, nine scenarios each. Under every other tool's time is how it compares:
+          <code>4.4×</code> means jrs was 4.4 times faster; where the other tool won, it says by
+          how much.
+        </p>
+        <p class="legend"><span class="swatch"></span>jrs's column · <span class="best">yellow</span>: the fastest tool in the row · <strong>bold, marked “faster”</strong>: beat jrs</p>
+        <div data-tables></div>
+        <noscript>
+          <p class="note">
+            The tables need JavaScript; the same numbers are in
+            <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md">specs/BENCHMARKS_SUMMARY.md</a>.
+          </p>
+        </noscript>
+        <h3>Where Gradle Daemon was faster</h3>
+        <p class="section-lede">
+          Every cell above where a Gradle mode beat jrs, and by how much: the gap in milliseconds,
+          and as a share of jrs's time.
+        </p>
+        <div data-losses></div>
+        <p class="caveat losses-note">
+          <strong>Small gaps, against a warm daemon.</strong> <strong class="figure">29 to 130&nbsp;ms, under a fifth of a second in every case</strong>, from
+          single runs with no warm-up, where a cell can move by tens of milliseconds between
+          passes. All of them are on the two largest projects, and every one is against a Gradle
+          daemon already warm from earlier builds. jrs keeps nothing running between builds, and
+          in these same cells Gradle without a daemon took 2.7–4.3× as long as jrs. In the other
+          cells on this page, jrs was faster than every Gradle mode.
+        </p>
+        <h3>Where jrs was faster</h3>
+        <div data-tally></div>
+        <dl class="phases">
+          <div><dt>cold</dt><dd><code>build</code> with empty caches and no lockfile: resolution and every download, from a local mirror.</dd></div>
+          <div><dt>clean</dt><dd><code>build</code> with warm caches and a clean tree.</dd></div>
+          <div><dt>noop</dt><dd>The same <code>build</code> again, nothing changed.</dd></div>
+          <div><dt>incremental</dt><dd><code>build</code> after a change no other class can see: a method body, or a private method.</dd></div>
+          <div><dt>abi</dt><dd><code>build</code> after a public method is added to the class most others use.</dd></div>
+          <div><dt>test</dt><dd>The whole suite, every class already compiled.</dd></div>
+          <div><dt>test-edit</dt><dd><code>test</code> after one edit: jrs runs the tests the change reaches, Maven and Gradle the whole suite.</dd></div>
+          <div><dt>run</dt><dd>From the command to the program's first expected line, or a service's first HTTP answer.</dd></div>
+          <div><dt>package</dt><dd>The jar the project ships: a fat jar, or Spring Boot's.</dd></div>
+        </dl>
+      </section>
+
+      <section class="wrap section" aria-labelledby="method">
+        <h2 id="method">How it was measured</h2>
+        <ol class="method">
+          <li><strong>The same build, three times.</strong> Each project has a <code>jrs.toml</code>, a <code>pom.xml</code> and a <code>build.gradle.kts</code> for the same sources, dependencies, <code>--release</code>, JUnit 5 tests and fat jar. The generated projects get all three from one description.</li>
+          <li><strong>Checked before timed.</strong> No project is timed until every tool resolves the same runtime classpath, runs the same tests with no failures, prints the same output and builds a jar that starts.</li>
+          <li><strong>No network, no build cache.</strong> Every tool reads one local mirror of Maven Central and the Gradle Plugin Portal; jrs, Maven and Gradle all run with their build caches off.</li>
+          <li><strong>Default configuration.</strong> No tuning flag jrs has no counterpart for. Output goes to a file, never a terminal. Runs go round-robin over the tools.</li>
+          <li><strong>The setup.</strong> jrs 0.16.0, at the tag <code>v0.16.0</code>, Maven 3.10.0 and Gradle 9.1.0 on Corretto 25.0.2, the machine below, on 2026-10-31. The eleven earlier passes, jrs 0.11.0 on 2026-10-14, jrs 0.12.0 on 2026-10-15, jrs 0.13.0 on 2026-10-16, jrs 0.14.0, 0.14.1, 0.14.2 and 0.14.3 on 2026-10-17, and jrs 0.14.4, 0.14.5, 0.14.6 and 0.14.7 on 2026-10-18, used the same machine and tool versions, but for Maven 3.9.16.</li>
+        </ol>
+        <h3>The machine</h3>
+        <dl class="phases">
+          <div><dt>Computer</dt><dd>MacBook Pro, 14-inch, 2024 (<code>Mac16,6</code>)</dd></div>
+          <div><dt>Chip</dt><dd>Apple M4 Max, 14 cores: 10 performance and 4 efficiency</dd></div>
+          <div><dt>Memory</dt><dd>36&nbsp;GB unified memory</dd></div>
+          <div><dt>Storage</dt><dd>Internal SSD; the mirror, the caches and every project on it</dd></div>
+          <div><dt>OS</dt><dd>macOS 27.0.1 (26A434)</dd></div>
+          <div><dt>JDK</dt><dd>Amazon Corretto 25.0.2 (25.0.2+10-LTS)</dd></div>
+        </dl>
+        <p class="note">
+          The rules, the scenarios and the harness are in
+          <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS.md">specs/BENCHMARKS.md</a>;
+          the numbers and their reading in
+          <a href="https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md">specs/BENCHMARKS_SUMMARY.md</a>.
+          Run it on your own machine:
+        </p>
+        <div class="shell">
+<pre><code>git clone https://github.com/pwittchen/jrs && cd jrs
+JRS_BENCH_RECORD=1 cargo bench --bench compare   <span class="c"># fill the local mirror, once</span>
+cargo bench --bench compare                      <span class="c"># writes benchmarks/REPORT.md</span></code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="try">
+        <h2 id="try">Time it on your own project</h2>
+        <p class="section-lede">
+          <code>jrs migrate</code> writes a <code>jrs.toml</code> beside your <code>pom.xml</code>
+          or Gradle build and leaves them in place, so the comparison costs one command.
+        </p>
+        <div class="shell">
+<pre><code>cd my-project
+jrs migrate
+time jrs build     <span class="c"># then once more, with nothing changed</span></code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <div class="cta">
+          <a class="button primary" href="../#install">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+            Install jrs
+          </a>
+          <a class="button" href="../why/">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01" /></svg>
+            Why jrs
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>Apache License 2.0 · Contact: <a href="mailto:piotr@wittchen.io">piotr@wittchen.io</a></span>
+      <span><a href="../">Home</a> · <a href="../why/">Why jrs</a> · <a href="../docs/">Documentation</a> · <a href="https://github.com/pwittchen/jrs/releases">Releases</a> · <a href="https://github.com/pwittchen/jrs/issues">Issues</a> · <a class="foot-github" href="https://github.com/pwittchen/jrs" aria-label="jrs on GitHub" title="jrs on GitHub"><svg class="icon filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg></a></span>
+    </footer>
+  </body>
+</html>

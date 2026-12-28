@@ -1,12 +1,450 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>jrs</title>
-  <link rel="canonical" href="https://getjrs.dev">
-  <meta http-equiv="refresh" content="0; url=https://getjrs.dev">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jrs, a simple, fast JVM build system written in Rust</title>
+    <meta
+      name="description"
+      content="jrs builds, tests, runs and packages a Java, Kotlin, Scala or Groovy project from one jrs.toml manifest, resolving dependencies from Maven Central."
+    />
+    <meta name="theme-color" content="#16110d" />
+    <link rel="canonical" href="https://wittchen.io/p/jrs/" />
+    <link rel="apple-touch-icon" href="./logo-35k6afep.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="jrs" />
+    <meta property="og:title" content="jrs, a simple, fast JVM build system written in Rust" />
+    <meta property="og:description" content="jrs builds, tests, runs and packages a Java, Kotlin, Scala or Groovy project from one jrs.toml manifest, resolving dependencies from Maven Central." />
+    <meta property="og:url" content="https://wittchen.io/p/jrs/" />
+    <meta property="og:image" content="https://wittchen.io/p/jrs/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="jrs: a JVM build system, written in Rust" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="jrs, a simple, fast JVM build system written in Rust" />
+    <meta name="twitter:description" content="jrs builds, tests, runs and packages a Java, Kotlin, Scala or Groovy project from one jrs.toml manifest, resolving dependencies from Maven Central." />
+    <meta name="twitter:image" content="https://wittchen.io/p/jrs/og.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "jrs",
+        "url": "https://wittchen.io/p/jrs/",
+        "description": "A simple, fast JVM build system written in Rust: builds, tests, runs and packages a Java, Kotlin, Scala or Groovy project from one jrs.toml manifest, resolving dependencies from Maven Central.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "downloadUrl": "https://github.com/pwittchen/jrs/releases/latest",
+        "codeRepository": "https://github.com/pwittchen/jrs",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "image": "https://wittchen.io/p/jrs/og.png",
+        "author": { "@type": "Person", "name": "Piotr Wittchen", "url": "https://github.com/pwittchen" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <link rel="icon" type="image/png" href="./logo-35k6afep.png" />
+    
+    
+  <link rel="stylesheet" crossorigin href="./index-pqbyrhqp.css"><script type="module" crossorigin src="./index-cav0zhyc.js"></script><script defer data-website-id="dfid_D4sN47CVgrrCRR7KCciN3" data-domain="wittchen.io" src="https://datafa.st/js/script.js"></script>
 </head>
-<body>
-  <p>Redirecting to <a href="https://getjrs.dev">getjrs.dev</a></p>
-</body>
+  <body>
+    <main id="top">
+      <section class="hero wrap">
+        <img class="hero-logo" src="./logo-35k6afep.png" alt="The jrs logo: a crab sitting in a cup of coffee" width="260" height="260" />
+        <div class="hero-text">
+          <h1>A simple, fast JVM build system, written&nbsp;in&nbsp;Rust.</h1>
+          <p class="lede">
+            jrs builds, tests, runs and packages a Java project from one <code>jrs.toml</code>.
+            Kotlin, Scala and Groovy compile alongside. A small manifest, a committed lockfile,
+            one binary, and no build script to write.
+          </p>
+        </div>
+        <div class="cta">
+          <div class="cta-main">
+            <a class="button primary" href="#install">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+              Install jrs
+            </a>
+            <a class="button" href="docs/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" /></svg>
+              Read the docs
+            </a>
+          </div>
+          <nav class="cta-links" aria-label="More about jrs">
+            <a href="why/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5h.01" /></svg>
+              Why jrs
+            </a>
+            <a href="benchmarks/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 20v-6M11.5 20V6M16.5 20v-9" /></svg>
+              Benchmarks
+            </a>
+            <a href="https://github.com/pwittchen/jrs">
+              <svg class="icon filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg>
+              GitHub
+            </a>
+            <a href="#contact">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+              Contact
+            </a>
+          </nav>
+        </div>
+        <a class="version" data-version href="https://github.com/pwittchen/jrs/releases" title="Release notes"></a>
+      </section>
+
+      <section class="wrap demo" aria-label="A jrs build, replayed">
+        <div class="term">
+          <div class="term-bar">
+            <span class="term-path">~/wordstats</span>
+            <button class="term-replay" type="button" data-replay>Replay</button>
+          </div>
+          <pre class="term-body" data-term aria-live="off"></pre>
+        </div>
+      </section>
+
+      <section class="wrap section status">
+        <h2>Status <span class="pill">experimental</span></h2>
+        <p>
+          jrs is experimental, and it is not a replacement for Maven or Gradle. It builds
+          single projects and multi-module workspaces, and implements a deliberately narrow subset
+          of what those tools do: no plugin system, no build DSL, no reactor — modules are declared,
+          not configured. Evaluate it against your own requirements before adopting it for
+          production builds.
+        </p>
+        <p>
+          The <a href="https://github.com/pwittchen/jrs/blob/master/SPEC.md">spec</a> explains the
+          design behind it.
+        </p>
+      </section>
+
+      <section class="wrap section">
+        <h2>One manifest, no build script</h2>
+        <p class="section-lede">
+          A project is a <code>jrs.toml</code> and a source tree. Resolution writes
+          <code>jrs.lock</code>, which you commit. Everything under <code>target/</code> can be
+          thrown away and rebuilt.
+        </p>
+        <div class="split">
+          <figure class="code">
+            <figcaption>jrs.toml</figcaption>
+<pre data-lang="toml">[project]
+name = "my-app"
+version = "1.0.0"
+main-class = "com.example.Main"
+
+[java]
+source = 21                    # javac --release 21
+javac-args = ["-Xlint:all"]
+
+[kotlin]                       # optional: Kotlin beside Java
+version = "2.4.20"
+
+[dependencies]
+"com.google.guava:guava" = "33.0.0-jre"
+
+[dev-dependencies]             # test classpath only
+"org.junit.jupiter:junit-jupiter" = "5.10.2"</pre>
+          </figure>
+          <figure class="code">
+            <figcaption>my-app/</figcaption>
+<pre data-lang="tree">my-app/
+├── jrs.toml
+├── jrs.lock               # commit it
+├── src/
+│   ├── main/java/
+│   ├── main/kotlin/
+│   ├── main/resources/
+│   └── test/java/
+└── target/                # disposable</pre>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap section">
+        <h2>What it does</h2>
+        <dl class="phases">
+          <div>
+            <dt>Resolving</dt>
+            <dd>
+              Dependencies from Maven Central and your own repositories: transitive graphs,
+              nearest-wins mediation, exclusions, classifiers, compile-only deps and SNAPSHOTs.
+            </dd>
+          </div>
+          <div>
+            <dt>Pinning</dt>
+            <dd>
+              Every version and checksum in a committed <code>jrs.lock</code>. Downloads are
+              verified into a shared cache, and <code>--offline</code> builds use only that cache.
+            </dd>
+          </div>
+          <div>
+            <dt>Compiling</dt>
+            <dd>
+              Java, with Kotlin, Scala or Groovy beside it, calling each other both ways. Each
+              compiler is fetched from Maven Central, pinned, and run on your JDK.
+            </dd>
+          </div>
+          <div>
+            <dt>Testing</dt>
+            <dd>
+              JUnit 5 and 6, JUnit 4, Spock, Kotest, ScalaTest and MUnit. Only the test classes a
+              change reaches run, split across JVMs; filter by class, tag or method, shard a suite
+              across CI machines, get JUnit XML reports and JaCoCo coverage.
+            </dd>
+          </div>
+          <div>
+            <dt>Packaging</dt>
+            <dd>
+              A plain, portable or fat jar with byte-identical output on every build, a trimmed
+              <code>jlink</code> runtime, a native installer via <code>jpackage</code>, a GraalVM
+              native executable, and a CycloneDX SBOM.
+            </dd>
+          </div>
+          <div>
+            <dt>Running</dt>
+            <dd>Your main class, directly. Add <code>--watch</code> to rebuild and restart it on every change.</dd>
+          </div>
+          <div>
+            <dt>Caching</dt>
+            <dd>
+              Compiled classes and passing test runs restored from a build cache across branches,
+              checkouts and <code>jrs clean</code>, locally or from a remote shared with CI.
+            </dd>
+          </div>
+          <div>
+            <dt>Workspaces</dt>
+            <dd>
+              Several modules from one root: members that depend on each other by path, shared
+              settings, one lockfile for all of them, and every command over the whole workspace
+              or, with <code>-p</code>, one member and what it needs.
+            </dd>
+          </div>
+          <div>
+            <dt>Tasks</dt>
+            <dd>
+              Code generators, checksums and chores declared in <code>jrs.toml</code>, run as
+              subprocesses at fixed hooks, Java tools from Maven Central included. They can extend the build but never reorder it.
+            </dd>
+          </div>
+          <div>
+            <dt>Migrating</dt>
+            <dd>
+              A one-shot <code>jrs.toml</code> from <code>pom.xml</code>, <code>build.gradle</code>
+              or <code>build.gradle.kts</code>, Spring Boot and multi-module builds included, with a
+              report of what needs review.
+            </dd>
+          </div>
+          <div>
+            <dt>Inspecting</dt>
+            <dd>
+              <code>jrs tree --why</code>, <code>jrs outdated</code>, <code>jrs audit</code> for known
+              vulnerabilities, <code>jrs licenses</code>, <code>jrs classpath</code>, and
+              <code>jrs add</code> / <code>remove</code> that keep your comments intact.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="wrap section" id="install">
+        <h2>Install</h2>
+        <p class="section-lede">
+          jrs is one binary. It needs a JDK 17 or newer on <code>PATH</code> or at
+          <code>JAVA_HOME</code>, and fetches the Kotlin, Scala and Groovy compilers itself.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Installation method">
+          <button role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="true">
+            <svg class="icon filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+            macOS
+          </button>
+          <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">
+            <svg class="icon filled" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2c-3 0-4.5 2.4-4.5 5.5 0 1.6-.6 2.8-1.6 4.3C4.7 13.6 4 15.5 4 17.3 4 20 6.5 21.5 12 21.5s8-1.5 8-4.2c0-1.8-.7-3.7-1.9-5.5-1-1.5-1.6-2.7-1.6-4.3C16.5 4.4 15 2 12 2zm0 8.5c-2 0-3.6 2.3-3.6 5.2 0 2.6 1.6 4.3 3.6 4.3s3.6-1.7 3.6-4.3c0-2.9-1.6-5.2-3.6-5.2zM10.4 5.4a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm3.2 0a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zM10.8 8.2h2.4L12 9.5z" /><ellipse cx="8.2" cy="21.2" rx="2.8" ry="1.3" /><ellipse cx="15.8" cy="21.2" rx="2.8" ry="1.3" /></svg>
+            Linux
+          </button>
+          <button role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">
+            <svg class="icon filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.4 10.4 4.4v7.1H3zM11.4 4.2 21 3v8.5h-9.6zM3 12.5h7.4v7.1L3 18.6zM11.4 12.5H21V21l-9.6-1.3z" /></svg>
+            Windows
+          </button>
+          <button role="tab" id="tab-homebrew" aria-controls="panel-homebrew" aria-selected="false" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M5 8c0-2 1.5-3 3-3 .5-1.5 2-2 3-2s2.5.5 3 2c1.5 0 2 1 2 3M9 12v5M12 12v5" /></svg>
+            Homebrew
+          </button>
+          <button role="tab" id="tab-cargo" aria-controls="panel-cargo" aria-selected="false" tabindex="-1">
+            <svg class="icon" viewBox="-53 -53 106 106" aria-hidden="true"><defs><mask id="rust-holes"><rect x="-60" y="-60" width="120" height="120" fill="#fff" /><circle id="rust-hole" cy="-40" r="3" fill="#000" /><use href="#rust-hole" transform="rotate(72)" /><use href="#rust-hole" transform="rotate(144)" /><use href="#rust-hole" transform="rotate(216)" /><use href="#rust-hole" transform="rotate(288)" /></mask></defs><path transform="translate(0.5 0.5)" fill="currentColor" stroke="currentColor" stroke-width="1" d="M-9-15H4C12-15 12-7 4-7H-9ZM-40 22H0V11H-9V3H1C12 3 6 22 15 22H40V3H34V5C34 13 25 12 24 7 23 2 19-2 18-2 33-10 24-26 12-26H-35V-15H-25V11H-40Z" /><g mask="url(#rust-holes)"><circle r="43" fill="none" stroke="currentColor" stroke-width="9" /><polygon id="rust-cog" fill="currentColor" stroke="currentColor" stroke-width="3" points="46,3 51,0 46,-3" /><use href="#rust-cog" transform="rotate(11.25)" /><use href="#rust-cog" transform="rotate(22.5)" /><use href="#rust-cog" transform="rotate(33.75)" /><use href="#rust-cog" transform="rotate(45)" /><use href="#rust-cog" transform="rotate(56.25)" /><use href="#rust-cog" transform="rotate(67.5)" /><use href="#rust-cog" transform="rotate(78.75)" /><use href="#rust-cog" transform="rotate(90)" /><use href="#rust-cog" transform="rotate(101.25)" /><use href="#rust-cog" transform="rotate(112.5)" /><use href="#rust-cog" transform="rotate(123.75)" /><use href="#rust-cog" transform="rotate(135)" /><use href="#rust-cog" transform="rotate(146.25)" /><use href="#rust-cog" transform="rotate(157.5)" /><use href="#rust-cog" transform="rotate(168.75)" /><use href="#rust-cog" transform="rotate(180)" /><use href="#rust-cog" transform="rotate(191.25)" /><use href="#rust-cog" transform="rotate(202.5)" /><use href="#rust-cog" transform="rotate(213.75)" /><use href="#rust-cog" transform="rotate(225)" /><use href="#rust-cog" transform="rotate(236.25)" /><use href="#rust-cog" transform="rotate(247.5)" /><use href="#rust-cog" transform="rotate(258.75)" /><use href="#rust-cog" transform="rotate(270)" /><use href="#rust-cog" transform="rotate(281.25)" /><use href="#rust-cog" transform="rotate(292.5)" /><use href="#rust-cog" transform="rotate(303.75)" /><use href="#rust-cog" transform="rotate(315)" /><use href="#rust-cog" transform="rotate(326.25)" /><use href="#rust-cog" transform="rotate(337.5)" /><use href="#rust-cog" transform="rotate(348.75)" /><polygon id="rust-mount" fill="currentColor" stroke="currentColor" stroke-width="6" points="-7,-42 0,-35 7,-42" /><use href="#rust-mount" transform="rotate(72)" /><use href="#rust-mount" transform="rotate(144)" /><use href="#rust-mount" transform="rotate(216)" /><use href="#rust-mount" transform="rotate(288)" /></g></svg>
+            Cargo
+          </button>
+          <button role="tab" id="tab-source" aria-controls="panel-source" aria-selected="false" tabindex="-1">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" /></svg>
+            Source
+          </button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos">
+          <div class="shell">
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/pwittchen/jrs/master/website/install.sh | sh</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">Picks the Apple Silicon or Intel build and installs it into <code>~/.local/bin</code>. Add <code>-s -- --to &lt;dir&gt;</code> after <code>sh</code> to install elsewhere.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+          <div class="shell">
+            <pre><code>curl -fsSL https://raw.githubusercontent.com/pwittchen/jrs/master/website/install.sh | sh</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">Picks the x86_64 or ARM64 build and installs it into <code>~/.local/bin</code>. The binaries are static and run on any distribution.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+          <div class="shell">
+            <pre><code>curl.exe -fsSLO https://github.com/pwittchen/jrs/releases/latest/download/jrs-x86_64-pc-windows-msvc.zip
+tar -xf jrs-x86_64-pc-windows-msvc.zip jrs.exe</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">Run in PowerShell, then move <code>jrs.exe</code> to a directory on your <code>PATH</code>. On ARM64, download <code>jrs-aarch64-pc-windows-msvc.zip</code> instead.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-homebrew" aria-labelledby="tab-homebrew" hidden>
+          <div class="shell">
+            <pre><code>brew install pwittchen/tap/jrs</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">On macOS or Linux, from the <a href="https://github.com/pwittchen/homebrew-tap">pwittchen/tap</a> tap: the same prebuilt binaries, plus the shell completions. <code>brew upgrade jrs</code> takes the next release.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-cargo" aria-labelledby="tab-cargo" hidden>
+          <div class="shell">
+            <pre><code>cargo install --git https://github.com/pwittchen/jrs.git</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">On any platform with a Rust toolchain that supports edition 2024: builds the latest <code>master</code> and puts the binary in <code>~/.cargo/bin</code>. To build a release instead, add <code style="white-space: nowrap">--tag v&lt;version&gt;</code>.</p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-source" aria-labelledby="tab-source" hidden>
+          <div class="shell">
+            <pre><code>git clone https://github.com/pwittchen/jrs.git
+cd jrs
+cargo install --path .</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p class="note">Needs a Rust toolchain with edition 2024 support. The binary lands in <code>~/.cargo/bin</code>.</p>
+        </div>
+
+        <p class="note">Each <a href="https://github.com/pwittchen/jrs/releases">release</a> also ships a <code>SHA256SUMS</code> file for verifying the downloads, which <a href="https://raw.githubusercontent.com/pwittchen/jrs/master/website/install.sh">the install script</a> checks for you. From then on, <code>jrs self check</code> tells you whether a newer release is out and <code>jrs self update</code> installs it in place, checksum verified.</p>
+
+        <h3>Then</h3>
+        <div class="shell">
+<pre><code>jrs init            <span class="c"># scaffold jrs.toml, a main class and its test</span>
+jrs run
+jrs test
+jrs migrate         <span class="c"># or start from an existing pom.xml / build.gradle</span></code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+
+        <h3>Shell completions</h3>
+        <div class="shell">
+<pre><code>source &lt;(jrs completions bash)   <span class="c"># bash: in ~/.bashrc</span>
+source &lt;(jrs completions zsh)    <span class="c"># zsh: in ~/.zshrc, after compinit</span></code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p class="note">Tab completion for every command and flag. In zsh you can instead save the script as <code>_jrs</code> on your <code>$fpath</code>; that and fish are in <a href="docs/#cmd-completions">the docs</a>.</p>
+      </section>
+
+      <section class="wrap section" id="intellij">
+        <div class="section-head">
+          <div>
+            <h2>IntelliJ IDEA</h2>
+            <p class="section-lede">
+              The jrs plugin imports a <code>jrs.toml</code> project the way the IDE imports a Maven or
+              Gradle one, from <code>jrs metadata</code>: source roots, the JDK and every library.
+              Build Project runs <code>jrs build</code>, so the IDE and the terminal share one
+              <code>target/</code>.
+            </p>
+          </div>
+          <svg class="section-logo" viewBox="0 0 24 24" role="img" aria-label="IntelliJ IDEA logo"><path d="M0 0v24h24V0zm3.723 3.111h5v1.834h-1.39v6.277h1.39v1.834h-5v-1.834h1.444V4.945H3.723zm11.055 0H17v6.5c0 .612-.055 1.111-.222 1.556-.167.444-.39.777-.723 1.11-.277.279-.666.557-1.11.668a3.933 3.933 0 0 1-1.445.278c-.778 0-1.444-.167-1.944-.445a4.81 4.81 0 0 1-1.279-1.056l1.39-1.555c.277.334.555.555.833.722.277.167.611.278.945.278.389 0 .721-.111 1-.389.221-.278.333-.667.333-1.278zM2.222 19.5h9V21h-9z" /></svg>
+        </div>
+        <ul class="ide-features">
+          <li>A workspace imported as one module per member, depending on each other</li>
+          <li>Run configurations for <code>jrs run</code>, <code>jrs test</code> and <code>jrs task</code>, with the debugger and the test runner tree</li>
+          <li><strong>jrs test</strong> on any test class or method, from the gutter</li>
+          <li>A jrs tool window with the project's tasks and dependencies</li>
+          <li>Completion and unknown-key warnings in <code>jrs.toml</code>; <code>jrs add</code> / <code>remove</code> from the menu</li>
+          <li>A reload banner when <code>jrs.toml</code> or <code>jrs.lock</code> changes</li>
+        </ul>
+        <div class="marketplace" id="jetbrains-plugin"></div>
+        <script src="https://plugins.jetbrains.com/assets/scripts/mp-widget.js"></script>
+        <script>
+          MarketplaceWidget.setupMarketplaceWidget("install", 35092, "#jetbrains-plugin");
+        </script>
+        <p class="note">
+          The plugin is on the
+          <a href="https://plugins.jetbrains.com/plugin/35092-jrs">JetBrains Marketplace</a>: install it
+          with the button above, or from <strong>Settings | Plugins | Marketplace</strong> in the
+          IDE. Each <a href="https://github.com/pwittchen/jrs/releases/latest">release</a> also
+          ships it as <code>jrs-intellij.zip</code>, for <strong>Install Plugin from Disk…</strong>
+          in the same dialog's gear menu. Needs IntelliJ IDEA 2026.2 or newer. More in
+          <a href="docs/#editors">the docs</a>.
+        </p>
+      </section>
+
+      <section class="wrap section" id="github-actions">
+        <div class="section-head">
+          <div>
+            <h2>GitHub Actions</h2>
+            <p class="section-lede">
+              The <code>setup-jrs</code> action installs jrs on Linux, macOS and Windows runners,
+              checksum verified, and can cache its dependencies and compiled classes between runs.
+            </p>
+          </div>
+          <svg class="section-logo" viewBox="0 0 24 24" role="img" aria-label="GitHub Actions logo"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z" /></svg>
+        </div>
+        <div class="shell">
+<pre><code>- uses: actions/setup-java@v6
+  with: { distribution: temurin, java-version: '21' }
+- uses: pwittchen/setup-jrs@v1
+  with: { cache: true }
+- run: jrs test</code></pre>
+          <button class="copy" type="button">Copy</button>
+        </div>
+        <p class="note">
+          It is on the
+          <a href="https://github.com/marketplace/actions/set-up-jrs">GitHub Marketplace</a>, with
+          its source in <a href="https://github.com/pwittchen/setup-jrs">pwittchen/setup-jrs</a>.
+          <code>version: manifest</code> installs the release your <code>jrs.toml</code> asks for.
+          More in <a href="docs/#installation-in-github-actions">the docs</a>.
+        </p>
+      </section>
+
+      <section class="wrap section" id="contact">
+        <h2>Contact, support &amp; consulting</h2>
+        <p class="section-lede">
+          jrs is free and open source under the Apache License 2.0, commercial use included:
+          no paid tiers, no feature gating, no telemetry.
+        </p>
+        <div class="contact">
+          <img class="contact-avatar" src="./avatar-esgfx32k.jpg" alt="Piotr Wittchen" width="120" height="120" loading="lazy" />
+          <div class="contact-body">
+            <h3 class="contact-name">Piotr Wittchen</h3>
+            <p class="contact-role">developer · creator of jrs</p>
+            <p class="contact-note">Available for contracts, project development and consulting.</p>
+            <div class="contact-actions">
+              <a class="button primary" href="mailto:piotr@wittchen.io">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg>
+                Email piotr@wittchen.io
+              </a>
+              <p class="contact-links">
+                <a href="https://wittchen.io" target="_blank" rel="noopener">wittchen.io</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://github.com/pwittchen" target="_blank" rel="noopener">github.com/pwittchen</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <span>Apache License 2.0 · Contact: <a href="mailto:piotr@wittchen.io">piotr@wittchen.io</a></span>
+      <span><a href="why/">Why jrs</a> · <a href="benchmarks/">Benchmarks</a> · <a href="docs/">Documentation</a> · <a href="https://github.com/pwittchen/jrs/releases">Releases</a> · <a href="https://github.com/pwittchen/jrs/issues">Issues</a> · <a class="foot-github" href="https://github.com/pwittchen/jrs" aria-label="jrs on GitHub" title="jrs on GitHub"><svg class="icon filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" /></svg></a></span>
+    </footer>
+  </body>
 </html>

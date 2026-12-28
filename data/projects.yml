@@ -68,7 +68,7 @@ devtools:
     description: Simple, fast JVM build system written in Rust
     tech: [Rust, Java, Kotlin, JVM]
     repo: https://github.com/pwittchen/jrs
-    website: https://getjrs.dev
+    website: /p/jrs/
   - name: jsvs
     repo: https://github.com/pwittchen/jsvs
     tech_icon: rust

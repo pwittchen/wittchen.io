@@ -15,7 +15,7 @@ tags:
 <img src="/posts/2026/jrs-benchmarks/jrs_beats_gradle_daemon.png" alt="jrs beats the Gradle daemon: benchmark results of jrs" style="border: none;">
 {{< /rawhtml >}}
 
-A few months ago I wrote about [jrs](/notes/jrs/), a build system for the JVM written in Rust. Since then it got a [benchmarks page](https://getjrs.dev/benchmarks/), where jrs is compared with Maven and Gradle on the same projects. The short version: in the builds you run most often, jrs is faster than a warm Gradle daemon.
+A few months ago I wrote about [jrs](/notes/jrs/), a build system for the JVM written in Rust. Since then it got a [benchmarks page](/p/jrs/benchmarks/), where jrs is compared with Maven and Gradle on the same projects. The short version: in the builds you run most often, jrs is faster than a warm Gradle daemon.
 
 That's not obvious. The Gradle daemon exists exactly to make builds fast: it keeps a warm JVM, the loaded build model and the JIT-compiled code around between builds, so the next build doesn't pay for start-up. jrs does the opposite. It's one native binary that starts in milliseconds and keeps nothing running between builds. It turns out that when there's nothing to warm up, there's nothing to wait for either.
 
@@ -89,7 +89,7 @@ jrs is still experimental and it's not a replacement for Maven or Gradle: it doe
 
 ## Links
 
-- benchmarks: [getjrs.dev/benchmarks](https://getjrs.dev/benchmarks/)
-- website and docs: [getjrs.dev](https://getjrs.dev)
+- benchmarks: [wittchen.io/p/jrs/benchmarks](/p/jrs/benchmarks/)
+- website and docs: [wittchen.io/p/jrs](/p/jrs/)
 - source code: [github.com/pwittchen/jrs](https://github.com/pwittchen/jrs)
 - all benchmark passes: [specs/BENCHMARKS_SUMMARY.md](https://github.com/pwittchen/jrs/blob/master/specs/BENCHMARKS_SUMMARY.md)
