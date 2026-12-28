@@ -16,7 +16,7 @@ tags:
 
 These days a lot of my terminal tabs aren't shells, they're Claude Code sessions. One refactors the backend, another reviews it, a third runs the tests. A regular terminal has no idea about any of that - it doesn't know which tab is waiting for me, it can't let one agent tell another that it's done, and after a reboot all those conversations are gone. I wanted a terminal that stays quiet and fast like a terminal should, but knows what's running in it.
 
-Website: [noxterminal.app](https://noxterminal.app).
+Website: [wittchen.io/p/nox](/p/nox/).
 
 <img src="/posts/2026/nox/nox_promo.png" alt="nox" style="border: none;">
 
@@ -156,7 +156,7 @@ The [roadmap](https://github.com/pwittchen/nox/blob/master/ROADMAP.md) has a few
 
 ## Links
 
-- website: [noxterminal.app](https://noxterminal.app)
+- website: [wittchen.io/p/nox](/p/nox/)
 - source code: [github.com/pwittchen/nox](https://github.com/pwittchen/nox)
 - design: [SPEC.md](https://github.com/pwittchen/nox/blob/master/SPEC.md) and [ARCH.md](https://github.com/pwittchen/nox/blob/master/ARCH.md)
 

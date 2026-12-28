@@ -15,7 +15,7 @@ tags:
 
 I write a lot of notes and drafts in Markdown - including the posts on this blog - and I wanted a place for that which is quiet. Most editors are built around code: gutters, tabs, status bars, panels, minimaps. Even the "distraction-free" modes usually feel like a mode bolted onto a busy app. I wanted the opposite: an app that is empty by default and adds things only when asked.
 
-Website: [getkayet.app](https://getkayet.app).
+Website: [wittchen.io/p/kayet](/p/kayet/).
 
 <img src="/posts/2026/kayet/kayet_screenshot.png" alt="kayet screenshot" style="border: none;">
 
@@ -102,7 +102,7 @@ The non-goals are as important as the goals here. kayet has no plugins, no langu
 
 ## Links
 
-- website: [getkayet.app](https://getkayet.app)
+- website: [wittchen.io/p/kayet](/p/kayet/)
 - source code: [github.com/pwittchen/kayet](https://github.com/pwittchen/kayet)
 - design: [SPEC.md](https://github.com/pwittchen/kayet/blob/master/SPEC.md) and [ARCH.md](https://github.com/pwittchen/kayet/blob/master/ARCH.md)
 

@@ -25,7 +25,7 @@ ai:
     description: Native general-purpose AI agent for the terminal and macOS desktop, and LLM proxy server
     tech: [Rust]
     repo: https://github.com/pwittchen/aictl
-    website: https://aictl.app
+    website: /p/aictl/
   - name: wavo
     repo: https://github.com/pwittchen/wavo
     tech_icon: rust
@@ -40,13 +40,13 @@ desktop:
     note: "#15 Product of the Day"
     note_url: https://www.producthunt.com/products/kayet
     repo: https://github.com/pwittchen/kayet
-    website: https://getkayet.app
+    website: /p/kayet/
   - name: nox
     icon: /projects/nox.png
     description: Minimalistic, fast, native terminal for macOS built with GPUI
     tech: [Rust]
     repo: https://github.com/pwittchen/nox
-    website: https://noxterminal.app
+    website: /p/nox/
   - name: horin
     icon: /projects/horin.png
     description: Minimalistic desktop calendar for macOS
@@ -54,13 +54,13 @@ desktop:
     note: "#5 Product of the Day"
     note_url: https://www.producthunt.com/products/horin
     repo: https://github.com/pwittchen/horin
-    website: https://horin.app
+    website: /p/horin/
   - name: nodio
     icon: /projects/nodio.png
     description: Minimalistic note-taking app for macOS
     tech: [Rust]
     repo: https://github.com/pwittchen/nodio
-    website: https://getnodio.app
+    website: /p/nodio/
 
 devtools:
   - name: jrs

@@ -18,7 +18,7 @@ tags:
 
 The main idea is that every note is a plain `.md` file in a folder you choose, and folders are the only structure. There's no database, no proprietary format and no lock-in. Notes stay readable in any editor, diffable in git and renderable on GitHub. On top of that, nodio adds a few things that make notes useful day to day: a live preview, clickable task lists and **tables that compute** - sums, averages and formulas like in a spreadsheet, plus charts drawn from those tables.
 
-Website: [getnodio.app](https://getnodio.app).
+Website: [wittchen.io/p/nodio](/p/nodio/).
 
 <img src="/posts/2026/nodio/nodio_promo.png" alt="nodio" style="border: none;">
 
@@ -140,7 +140,7 @@ There are a few ideas for later versions: git actions (commit, pull, push and no
 
 ## Links
 
-- website: [getnodio.app](https://getnodio.app)
+- website: [wittchen.io/p/nodio](/p/nodio/)
 - source code: [github.com/pwittchen/nodio](https://github.com/pwittchen/nodio)
 - design: [SPEC.md](https://github.com/pwittchen/nodio/blob/master/SPEC.md)
 - docs: [CLI](https://github.com/pwittchen/nodio/blob/master/docs/cli.md), [formulas and charts](https://github.com/pwittchen/nodio/blob/master/docs/formulas-and-charts.md)

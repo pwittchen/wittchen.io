@@ -8,7 +8,7 @@ tags:
 - open-source
 ---
 
-For the last month and a half I've been working on a new project called [AICTL](https://aictl.app). It's a native AI agent for the terminal and macOS desktop, written in Rust. Source code is available on [GitHub](https://github.com/pwittchen/aictl).
+For the last month and a half I've been working on a new project called [AICTL](/p/aictl/). It's a native AI agent for the terminal and macOS desktop, written in Rust. Source code is available on [GitHub](https://github.com/pwittchen/aictl).
 
 It started mostly out of curiosity. I wanted to see how far I can push agentic software engineering on a real greenfield project - not a toy example or a weekend script, but a complete piece of software with a CLI, a desktop app, a server, documentation, CI, releases and the boring stuff around it. So I picked a domain I actually use every day (AI tooling), set a few constraints (Rust, native, one config, multiple frontends) and started experimenting.
 
@@ -55,10 +55,10 @@ The same config, the same providers, the same tools and agents everywhere. You s
 One-liner:
 
 ```bash
-curl -sSf https://aictl.app/install.sh | sh
+curl -sSf https://raw.githubusercontent.com/pwittchen/aictl/master/install.sh | sh
 ```
 
-For the desktop app, there's a `.dmg` on [aictl.app/desktop.html](https://aictl.app/desktop.html) for both Apple Silicon and Intel.
+For the desktop app, there's a `.dmg` on [wittchen.io/p/aictl](/p/aictl/docs/#desktop) for both Apple Silicon and Intel.
 
 ## Basic usage
 
@@ -173,4 +173,4 @@ The desktop app uses `tauri-plugin-updater`, so an already-installed instance ca
 
 I built AICTL mostly to test what's possible with agentic development today, but the result turned out to be genuinely useful, so it's open-source from day one. If you give it a try, feedback and bug reports are very welcome on the [issue tracker](https://github.com/pwittchen/aictl/issues). Documentation is in the [`docs/`](https://github.com/pwittchen/aictl/tree/master/docs) directory in the repo - install instructions, config keys, supported providers with per-token pricing, built-in tools, extensions and architecture diagrams.
 
-Project website: [aictl.app](https://aictl.app).
+Project website: [wittchen.io/p/aictl](/p/aictl/).

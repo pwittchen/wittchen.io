@@ -16,7 +16,7 @@ tags:
 
 The main idea behind it is simple: no sign-in. Google, iCloud, Exchange and CalDAV accounts are added once in **System Settings → Internet Accounts**, and horin reads and writes them through Apple's EventKit. There's no OAuth screen, no API keys and no server of its own. macOS syncs the accounts, and horin just shows them. Google accounts work without horin ever talking to Google.
 
-Website: [horin.app](https://horin.app).
+Website: [wittchen.io/p/horin](/p/horin/).
 
 <img src="/posts/2026/horin/horin_promo.png" alt="horin" style="border: none;">
 
@@ -119,7 +119,7 @@ There are a few ideas for later versions: natural-language quick add ("Lunch wit
 
 ## Links
 
-- website: [horin.app](https://horin.app)
+- website: [wittchen.io/p/horin](/p/horin/)
 - source code: [github.com/pwittchen/horin](https://github.com/pwittchen/horin)
 - design: [SPEC.md](https://github.com/pwittchen/horin/blob/master/SPEC.md)
 

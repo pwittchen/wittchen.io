@@ -116,11 +116,11 @@ The parts which don't need a GPU or a real model are covered by unit tests: toke
 
 I like that this feature fits nodio's rules. The result is a plain Markdown file in your folder, nothing is sent to any server, and the app state, including the model, lives in `~/.nodio/` and can be deleted at any time. A few years ago local transcription of this quality on a laptop would be hard to imagine. Today it's a 1.6 GB download and a few thousand lines of Rust.
 
-Details of the behaviour are described in section 4.9 of [SPEC.md](https://github.com/pwittchen/nodio/blob/master/SPEC.md), and the usage is in the [docs](https://getnodio.app/docs/#transcription).
+Details of the behaviour are described in section 4.9 of [SPEC.md](https://github.com/pwittchen/nodio/blob/master/SPEC.md), and the usage is in the [docs](/p/nodio/docs/#transcription).
 
 ## Links
 
-- website: [getnodio.app](https://getnodio.app)
+- website: [wittchen.io/p/nodio](/p/nodio/)
 - source code: [github.com/pwittchen/nodio](https://github.com/pwittchen/nodio)
 - the Whisper crate: [crates/nodio-whisper](https://github.com/pwittchen/nodio/tree/master/crates/nodio-whisper)
 - model: [mlx-community/whisper-large-v3-turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo)

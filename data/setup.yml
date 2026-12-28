@@ -10,14 +10,14 @@ software:
   - name: "[zsh](https://www.zsh.org) + [oh my zsh](https://ohmyz.sh/) + [p10k](https://github.com/romkatv/powerlevel10k)"
     desc: Shell
     icon: terminal
-  - name: "[nox](https://noxterminal.app)"
+  - name: "[nox](/p/nox/)"
     own: [nox]
     desc: Terminal
     icon: square-terminal
   - name: "[neovim](https://neovim.io/)"
     desc: Text editor
     icon: file-code
-  - name: "[kayet](https://getkayet.app)"
+  - name: "[kayet](/p/kayet/)"
     own: [kayet]
     desc: Non-terminal text editor
     icon: pen
@@ -42,14 +42,14 @@ software:
   - name: "[VLC](https://www.videolan.org/vlc/) + [QuickTime](https://support.apple.com/guide/quicktime-player/welcome/mac)"
     desc: Videos
     icon: play
-  - name: "[nodio](https://getnodio.app/)"
+  - name: "[nodio](/p/nodio/)"
     own: [nodio]
     desc: Notes, spreadsheets, todos and presentations
     icon: list-checks
   - name: "[excalidraw](https://excalidraw.com/) + [diagrams.net](https://app.diagrams.net/)"
     desc: Diagrams and sketches
     icon: shapes
-  - name: "[Google Calendar](https://calendar.google.com) + [horin](https://horin.app)"
+  - name: "[Google Calendar](https://calendar.google.com) + [horin](/p/horin/)"
     own: [horin]
     desc: Calendar
     icon: calendar

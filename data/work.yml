@@ -19,7 +19,7 @@ services:
     desc: Android apps and libraries, with experience in iOS as well
   - name: Desktop applications
     icon: monitor
-    desc: Fast, native macOS apps built with Rust (e.g. [zora](https://zoramail.app), [kayet](https://getkayet.app), [nox](https://noxterminal.app), [horin](https://horin.app) and [nodio](https://getnodio.app))
+    desc: Fast, native macOS apps built with Rust (e.g. [zora](https://zoramail.app), [kayet](/p/kayet/), [nox](/p/nox/), [horin](/p/horin/) and [nodio](/p/nodio/))
   - name: Web applications
     icon: globe
     desc: Modern, responsive web apps and frontends, from simple websites to full-stack applications
