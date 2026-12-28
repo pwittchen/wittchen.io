@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nox docs — features, shortcuts, agent CLI and configuration</title>
+  <meta name="description" content="Documentation for nox, the native macOS terminal: tabs, splits, workspaces, session restore, coding agents, the nox CLI and MCP server, keyboard shortcuts, themes and config.toml.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nox">
+  <meta property="og:title" content="nox docs">
+  <meta property="og:description" content="Features, keyboard shortcuts, the agent CLI and configuration of nox, a minimalistic, fast, native terminal for macOS.">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../favicon-f9cj65af.png">
+  <link rel="apple-touch-icon" href="../icon-rehfk1ak.png">
+  <link rel="alternate" type="text/markdown" href="/p/nox/llms-full.txt" title="llms-full.txt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("nox-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  
+  
+  <script
+    defer
+    data-website-id="dfid_qJ03uxpvrxtG2wfjeAbFb"
+    data-domain="noxterminal.app"
+    src="https://datafa.st/js/script.cookieless.js">
+  </script>
+<link rel="stylesheet" crossorigin href="../docs-t63bmh81.css"><script type="module" crossorigin src="../docs-4tw428rp.js"></script></head>
+<body class="docs-page">
+  <header class="nav">
+    <a class="nav-brand" href="/p/nox/">
+      <img src="../icon-rehfk1ak.png" alt="" width="22" height="22">
+      <span>nox</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/p/nox/#features">features</a>
+      <a class="nav-docs" href="/p/nox/docs/" aria-current="page">docs</a>
+      <a class="nav-cta" href="/p/nox/#download">install</a>
+      <a href="https://github.com/pwittchen/nox" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+        <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="docs">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span class="docs-menu-label">contents</span><span class="docs-menu-current"></span></button>
+
+    <aside class="docs-side" id="docs-side" aria-label="Documentation contents">
+      <label class="docs-filter">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="M10.25 10.25 13.5 13.5"/></svg>
+        <input type="search" placeholder="Filter…" aria-label="Filter the contents" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <nav class="docs-toc">
+        <p class="docs-group">getting started</p>
+        <ul>
+          <li><a href="#install">Install &amp; update</a></li>
+          <li><a href="#first-launch">First launch</a></li>
+          <li><a href="#window">The window</a></li>
+        </ul>
+        <p class="docs-group">tabs, panes, workspaces</p>
+        <ul>
+          <li><a href="#tabs">Tabs</a></li>
+          <li><a href="#panes">Panes &amp; splits</a></li>
+          <li><a href="#workspaces">Workspaces</a></li>
+          <li><a href="#project-file">Project file</a></li>
+          <li><a href="#session">Session restore</a></li>
+          <li><a href="#palette">Command palette</a></li>
+        </ul>
+        <p class="docs-group">terminal</p>
+        <ul>
+          <li><a href="#shell">Shell &amp; integration</a></li>
+          <li><a href="#scrolling">Scrolling</a></li>
+          <li><a href="#selection">Selection &amp; clipboard</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#find">Find</a></li>
+          <li><a href="#keyboard">Keyboard &amp; Option key</a></li>
+          <li><a href="#attention">Sounds &amp; notifications</a></li>
+        </ul>
+        <p class="docs-group">coding agents</p>
+        <ul>
+          <li><a href="#agents">Agent panes</a></li>
+          <li><a href="#agent-hooks">Agent hooks</a></li>
+          <li><a href="#agents-panel">Agents panel</a></li>
+          <li><a href="#launching-agents">Launching &amp; worktrees</a></li>
+          <li><a href="#resuming">Resuming agents</a></li>
+          <li><a href="#agent-context">Feeding context</a></li>
+        </ul>
+        <p class="docs-group">agent cooperation</p>
+        <ul>
+          <li><a href="#cooperation">How it works</a></li>
+          <li><a href="#cli">The nox CLI</a></li>
+          <li><a href="#messages">Messages</a></li>
+          <li><a href="#claims">File claims</a></li>
+          <li><a href="#mcp">MCP server</a></li>
+          <li><a href="#safety">Safety</a></li>
+        </ul>
+        <p class="docs-group">customize</p>
+        <ul>
+          <li><a href="#settings">Settings window</a></li>
+          <li><a href="#config">config.toml</a></li>
+          <li><a href="#themes">Themes</a></li>
+          <li><a href="#fonts">Fonts</a></li>
+          <li><a href="#key-bindings">Key bindings</a></li>
+          <li><a href="#icons">Process icons</a></li>
+        </ul>
+        <p class="docs-group">reference</p>
+        <ul>
+          <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#env">Environment variables</a></li>
+          <li><a href="#files">Files &amp; folders</a></li>
+          <li><a href="#updates">Updates &amp; privacy</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="top">
+      <header class="docs-head">
+        <h1>Documentation</h1>
+        <p class="docs-lead">Everything you need to use nox day to day: tabs, splits and workspaces, the terminal itself, coding agents and how they cooperate, every shortcut and every setting.</p>
+      </header>
+
+      <!-- ============================================================ getting started -->
+      <section class="doc" id="install">
+        <h2><a class="anchor" href="#install">Install &amp; update</a></h2>
+        <p>nox runs on <strong>macOS 13 or newer on Apple Silicon</strong>. It is free and open source (Apache License 2.0).</p>
+        <h3>Homebrew</h3>
+        <pre class="code" data-lang="sh"><code>brew install --cask pwittchen/tap/nox</code></pre>
+        <p>This installs <code>nox.app</code> and the <code>nox</code> agent CLI. Update with <code>brew upgrade --cask nox</code> — or let nox update itself (see <a href="#updates">Updates</a>).</p>
+        <h3>Disk image</h3>
+        <p>Download <a href="https://github.com/pwittchen/nox/releases/latest/download/nox-macos-aarch64.dmg"><code>nox-macos-aarch64.dmg</code></a> from the latest release and drag nox into Applications. Releases are signed with a Developer ID and notarized by Apple. To update by hand, download the newest release and replace the app.</p>
+        <h3>The <code>nox</code> command outside nox</h3>
+        <p>Inside nox every pane already has <code>nox</code> on its <code>PATH</code>. To use it in other terminals or scripts, run <strong>Install Command Line Tool…</strong> from the command palette (<kbd>⌘K</kbd>); it symlinks the CLI into <code>/usr/local/bin</code>.</p>
+      </section>
+
+      <section class="doc" id="first-launch">
+        <h2><a class="anchor" href="#first-launch">First launch</a></h2>
+        <p>On first launch nox creates <code>~/.nox/</code> with a commented <code>config.toml</code>, opens a workspace called <code>default</code> and starts your login shell (<code>$SHELL</code>, as a login shell) in your home directory. A usable prompt appears in well under 150&nbsp;ms.</p>
+        <p>A few things worth doing right away:</p>
+        <ul class="docs-list">
+          <li>Press <kbd>⌘K</kbd> and look around: every command is listed with its shortcut, so the palette doubles as a cheat sheet.</li>
+          <li>Open a project with <kbd>⌘O</kbd> (or <code>nox .</code> in a pane) to get a <a href="#workspaces">workspace</a> rooted in it.</li>
+          <li>If you use Claude Code, Codex or Gemini CLI, run <strong>Install Agent Hooks…</strong> from the palette so nox knows exactly what your agents are doing (see <a href="#agent-hooks">Agent hooks</a>).</li>
+          <li>Pick a theme with <strong>Switch Theme…</strong> in the palette or open Settings with <kbd>⌘,</kbd>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="window">
+        <h2><a class="anchor" href="#window">The window</a></h2>
+        <p>nox has a single window that shows one <a href="#workspaces">workspace</a> at a time. Its title bar holds, from left to right: the traffic lights, the sidebar toggle, the <strong>workspace chip</strong> (name and color; click it for the workspace menu), the <strong>tabs</strong>, and buttons for Settings, the command palette and a new tab.</p>
+        <p>Below it sits the <strong>pane card</strong> with the tab's panes. Each pane has a thin header with the process icon, its title, the git branch of its working directory and, for agents, their state (<code>working · 2m</code>), plus split / maximize / close buttons that show on hover. Unfocused panes are dimmed slightly (<code>ui.dim_inactive_panes</code>).</p>
+        <p>Tabs can sit on <strong>top</strong> (default), at the <strong>bottom</strong> or in a <strong>left sidebar</strong> (<code>tabs.position</code>, or <strong>Tabs Position</strong> in the palette). <kbd>⌘\</kbd> toggles the sidebar; with tabs on top or bottom it swaps the tab bar for the sidebar. The sidebar can list every workspace as a group (<code>tabs.sidebar_workspaces = "all"</code>) and the running agents of all workspaces at the bottom.</p>
+        <p>The close button hides nox (like <kbd>⌘H</kbd>) instead of quitting; click the Dock icon to bring it back. <kbd>⌘Q</kbd> asks before quitting and tells you whether the session will be restored (<code>app.confirm_quit</code>).</p>
+      </section>
+
+      <!-- ============================================================ tabs, panes, workspaces -->
+      <section class="doc" id="tabs">
+        <h2><a class="anchor" href="#tabs">Tabs</a></h2>
+        <p>A tab holds a layout of one or more panes. Its title is the title of its focused pane, prefixed by its index (<code>1 ~</code>, <code>2 ~/dev/nox</code>, <code>3 vim</code>). A pane's title is, in order: a name you gave it, the title the program set, the foreground process (<code>vim</code>, <code>ssh</code>), or <code>user@host:cwd</code>.</p>
+        <h3>Status dots</h3>
+        <p>A small dot on the tab's icon tells you what its panes are doing:</p>
+        <dl class="docs-dots">
+          <div><dt><i class="dot y"></i>running</dt><dd>A command is executing (or an agent is working).</dd></div>
+          <div><dt><i class="dot g"></i>done</dt><dd>A command finished while you weren't looking. Cleared when you visit the tab.</dd></div>
+          <div><dt><i class="dot r"></i>failed</dt><dd>Like done, but it exited with a non-zero status (needs <a href="#shell">shell integration</a>).</dd></div>
+          <div><dt><i class="dot b"></i>waiting</dt><dd>Something needs you: an agent is blocked on a prompt, or a bell rang in a background tab.</dd></div>
+        </dl>
+        <p>When several apply, waiting wins over running, running over failed, failed over done. Workspaces show the same aggregate dot in the switcher and the sidebar, so a background workspace with an agent waiting for you is visible from anywhere.</p>
+        <h3>Working with tabs</h3>
+        <ul class="docs-list">
+          <li><kbd>⌘T</kbd> opens a tab after the current one, <kbd>⌘⇧W</kbd> closes it. <kbd>⌘1</kbd>…<kbd>⌘8</kbd> go to a tab, <kbd>⌘9</kbd> to the last one; <kbd>⌘⇧[</kbd> / <kbd>⌘⇧]</kbd> (or <kbd>⌃⇧⇥</kbd> / <kbd>⌃⇥</kbd>) cycle.</li>
+          <li><kbd>⌘⇧←</kbd> / <kbd>⌘⇧→</kbd> move the tab. Drag a tab onto another workspace in the sidebar, or use <strong>Move to Workspace</strong> in its context menu.</li>
+          <li><strong>Rename</strong> with a double-click, <kbd>⌘⇧I</kbd> or the context menu. An empty name brings the automatic title back. Names survive moves and restarts.</li>
+          <li>Right-click a tab for New Tab, Rename, Set Icon…, Duplicate Tab, Move to New Window, Move, Close Tab and Close Other Tabs.</li>
+          <li>Drag a tab out of the window to give it a window of its own; its panes keep running. The main window greys it out; its <strong>↩</strong> button, <strong>Bring Back</strong> or closing that window puts it back.</li>
+          <li>Titles that don't fit can show in full on hover (<code>tabs.title_tooltip = true</code>).</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="panes">
+        <h2><a class="anchor" href="#panes">Panes &amp; splits</a></h2>
+        <p>Splits work like iTerm: <kbd>⌘D</kbd> splits the focused pane <strong>vertically</strong> (new pane on the right), <kbd>⌘⇧D</kbd> <strong>horizontally</strong> (new pane below). Splits nest without limit, down to 20 columns × 5 rows per pane.</p>
+        <table class="docs-table">
+          <thead><tr><th>Action</th><th>How</th></tr></thead>
+          <tbody>
+            <tr><td>Focus a pane</td><td>Click it, <kbd>⌘⌥←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> by direction, <kbd>⌘[</kbd> / <kbd>⌘]</kbd> in order</td></tr>
+            <tr><td>Resize</td><td>Drag the divider, or <kbd>⌘⌃←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> one cell at a time</td></tr>
+            <tr><td>Equalize</td><td>Double-click a divider (its two sides) or <kbd>⌘⌃=</kbd> (the whole tab)</td></tr>
+            <tr><td>Maximize / restore</td><td><kbd>⌘⇧↵</kbd> or the header's ⤢ button; other panes keep running</td></tr>
+            <tr><td>Close</td><td><kbd>⌘W</kbd>; the last pane closes the tab</td></tr>
+            <tr><td>Restart an exited pane</td><td><kbd>⌘R</kbd></td></tr>
+          </tbody>
+        </table>
+        <p>When a shell exits cleanly its pane closes; after a non-zero exit the output stays with a short line offering <kbd>↵</kbd> to close or <kbd>⌘R</kbd> to restart (<code>terminal.close_on_exit</code>). Closing a pane, tab or workspace with something other than a shell running in it asks first (<code>app.confirm_close</code>).</p>
+        <p>Right-click inside a pane for Copy, Copy Last Output, Send Selection to…, Paste, Clear Buffer, the split commands, Maximize, Rename Pane… and Close Pane — plus Open / Copy Link / Reveal in Finder over a link or path.</p>
+        <p class="docs-note">Prefer hover-to-focus? Set <code>ui.focus_follows_mouse = true</code>.</p>
+      </section>
+
+      <section class="doc" id="workspaces">
+        <h2><a class="anchor" href="#workspaces">Workspaces</a></h2>
+        <p>A workspace is a named group of tabs — usually one project or one task — with its own tabs, splits, agents, messages and environment. The window shows one at a time; the others keep running in the background, and their dots, sounds and notifications stay live.</p>
+        <h3>Create</h3>
+        <ul class="docs-list">
+          <li><kbd>⌘O</kbd> <strong>Open Folder as Workspace…</strong> roots a workspace in a folder and names it after it. If one already exists for that folder, nox switches to it (hold <kbd>⌥</kbd> to force a new one).</li>
+          <li><code>nox .</code> or <code>nox open ~/dev/blog</code> from any pane does the same; so does dropping a folder on the Dock icon or the workspace chip.</li>
+          <li><kbd>⌘⇧N</kbd> <strong>New Workspace</strong> asks for a name and an optional root folder.</li>
+        </ul>
+        <h3>Switch</h3>
+        <ul class="docs-list">
+          <li><kbd>⌘P</kbd> lists workspaces with their color, root, status and agents, fuzzy filtered.</li>
+          <li><kbd>⌃⌘1</kbd>…<kbd>⌃⌘9</kbd> go to workspace N, <kbd>⌃⌘[</kbd> / <kbd>⌃⌘]</kbd> cycle, <kbd>⌃⌘\</kbd> toggles between the last two.</li>
+          <li>Clicking a notification or an agent in the <a href="#agents-panel">agents panel</a> switches too.</li>
+        </ul>
+        <p>Each workspace remembers its active tab, focused pane, maximized pane and scroll positions. Rename it, give it a color or change its root from the chip menu or the palette; reorder workspaces by dragging them in the sidebar. <kbd>⌃⌘W</kbd> closes a workspace, asking first (turn the question off for idle workspaces with <code>app.confirm_close_workspace</code>; it still asks if anything is running); closing its last tab closes it too (<code>workspaces.close_when_empty</code>).</p>
+        <p>The first tab starts in the workspace root. Later tabs start in the focused pane's directory, or always in the root with <code>workspaces.new_tab_cwd = "root"</code>.</p>
+      </section>
+
+      <section class="doc" id="project-file">
+        <h2><a class="anchor" href="#project-file">Project file</a></h2>
+        <p>A folder can describe its own workspace in <code>.nox/workspace.toml</code>: name, color, environment variables and startup tabs with a command per pane. It is used when a workspace is created from that folder.</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">.nox/workspace.toml</span></div>
+<pre class="cli-code" data-lang="toml"><code>name = "nox"
+color = "cyan"               # one of the theme's ANSI color names
+
+[env]
+RUST_LOG = "debug"
+
+[[tabs]]
+title = "agent"
+command = "claude"
+
+[[tabs]]
+title = "dev"
+layout = "vertical"          # two panes side by side
+panes = [{ command = "cargo watch -x check" }, { command = "git log --oneline -20" }]</code></pre>
+        </div>
+        <p>Commands from a project file run only after you trust it: nox lists them in a sheet first, remembers your answer by path and content hash (<code>~/.nox/trusted.toml</code>) and asks again whenever the file changes — like <code>direnv</code>. Untrusted, the tabs open with plain shells.</p>
+      </section>
+
+      <section class="doc" id="session">
+        <h2><a class="anchor" href="#session">Session restore</a></h2>
+        <p>Quit, crash, force quit or reboot: on the next launch every workspace comes back with its tabs, splits, names, colors and working directories, and every coding agent <a href="#resuming">resumes its conversation</a> in the pane it ran in. The session is saved on every change, not only on a clean <kbd>⌘Q</kbd>.</p>
+        <ul class="docs-list">
+          <li><strong>Not restored:</strong> scrollback, and processes other than agents (a <code>vim</code>, a dev server). Startup commands from a <a href="#project-file">project file</a> can be re-run with <code>workspaces.rerun_startup_commands = true</code>.</li>
+          <li>Background workspaces start their shells when you first open them (<code>workspaces.lazy_restore</code>); agents resume right away.</li>
+          <li>Hold <kbd>⇧</kbd> while launching, or run <code>nox --no-restore</code>, to skip restoring once. The session is kept for next time.</li>
+          <li>Turn it off entirely with <code>app.restore_session = false</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="palette">
+        <h2><a class="anchor" href="#palette">Command palette</a></h2>
+        <p><kbd>⌘K</kbd> (or the <kbd>⌘</kbd> icon in the title bar) opens the palette: type a few letters, <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>↵</kbd> to run, <kbd>Esc</kbd> to close. It lists every command with its shortcut, plus some that only live here:</p>
+        <ul class="docs-cols">
+          <li>Switch Theme…</li><li>Switch Appearance…</li><li>Switch Tab…</li><li>Switch Workspace…</li>
+          <li>Rename Workspace…</li><li>Set Workspace Color…</li><li>New Agent in Worktree…</li><li>Resume All Agents</li>
+          <li>Install Agent Hooks…</li><li>Copy MCP Setup Command</li><li>Skills…</li><li>Subagents…</li><li>Install Command Line Tool…</li><li>Tabs Position: Top / Bottom / Left</li>
+          <li>Check for Updates</li><li>Set Icon…</li>
+        </ul>
+        <p>Theme and appearance pickers preview the highlighted choice live; <kbd>Esc</kbd> restores the old one. <strong>Switch Tab…</strong> searches all tabs of all workspaces by title, directory and workspace.</p>
+      </section>
+
+      <!-- ============================================================ terminal -->
+      <section class="doc" id="shell">
+        <h2><a class="anchor" href="#shell">Shell &amp; integration</a></h2>
+        <p>Panes run your login shell (<code>$SHELL</code> with <code>-l</code>) unless you set <code>shell.program</code> / <code>shell.args</code>. New tabs and panes start in the focused pane's directory (<code>shell.inherit_cwd</code>), otherwise in <code>shell.working_directory</code>. Extra variables go in <code>[shell.env]</code>. Shell settings apply to new panes.</p>
+        <p>nox sets <code>TERM=xterm-256color</code>, <code>COLORTERM=truecolor</code>, <code>TERM_PROGRAM=nox</code> and <code>TERM_PROGRAM_VERSION</code>, plus the <a href="#env">nox variables</a>.</p>
+        <h3>Shell integration</h3>
+        <p>For <strong>zsh, bash and fish</strong> nox injects a small snippet (no changes to your dotfiles) that reports the working directory (OSC 7) and where prompts and commands start and end (OSC 133). It powers:</p>
+        <ul class="docs-list">
+          <li>jumping between prompts with <kbd>⌘↑</kbd> / <kbd>⌘↓</kbd>,</li>
+          <li><strong>Copy Last Output</strong> (<kbd>⌥⌘C</kbd>) and the red <em>failed</em> dot with the exit code,</li>
+          <li>exact command names and durations in "finished" notifications.</li>
+        </ul>
+        <p>Everything else works without it. Turn it off with <code>shell.integration = false</code>.</p>
+      </section>
+
+      <section class="doc" id="scrolling">
+        <h2><a class="anchor" href="#scrolling">Scrolling</a></h2>
+        <p>Trackpad scrolling is pixel-precise with native momentum; mouse wheels scroll <code>terminal.scroll_multiplier</code> lines per notch, smoothly animated (<code>terminal.smooth_scroll_duration</code>, 0 turns it off). Each pane keeps <code>terminal.scrollback</code> lines (10&nbsp;000 by default, up to 100&nbsp;000).</p>
+        <ul class="docs-list">
+          <li>Output arriving while you're scrolled up doesn't yank you down: a <strong>↓ New output</strong> pill appears instead. Click it or press <kbd>⌘End</kbd>. Typing jumps to the bottom (<code>terminal.scroll_on_input</code>).</li>
+          <li><kbd>⇧PgUp</kbd> / <kbd>⇧PgDn</kbd> page, <kbd>⌘Home</kbd> / <kbd>⌘End</kbd> go to the top / bottom, <kbd>⌘↑</kbd> / <kbd>⌘↓</kbd> jump between prompts.</li>
+          <li>The overlay scrollbar appears while scrolling; hover the right edge of a pane to grab it, or keep it visible with <code>terminal.always_show_scrollbar</code>.</li>
+          <li>In full-screen programs (vim, less, htop) the wheel sends mouse reports or arrow keys, as the program expects.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="selection">
+        <h2><a class="anchor" href="#selection">Selection &amp; clipboard</a></h2>
+        <ul class="docs-list">
+          <li>Drag to select, double-click a word, triple-click a line, <kbd>⌥</kbd>-drag a rectangular block, <kbd>⇧</kbd>-click to extend. Dragging past the edge auto-scrolls.</li>
+          <li>With <code>terminal.copy_on_select</code> (on by default) a finished selection is copied right away; <kbd>⌘C</kbd> copies too. Trailing whitespace is trimmed.</li>
+          <li>A band of light sweeps over the selection when it is copied, and over pasted text when it appears. Turn these off with <code>terminal.copy_animation</code> and <code>terminal.paste_animation</code>.</li>
+          <li><kbd>⌘V</kbd> pastes. Pasting several lines into a shell asks first (<code>terminal.confirm_multiline_paste</code>).</li>
+          <li><kbd>⌘A</kbd> selects the whole scrollback, <kbd>⌘⇧K</kbd> clears it.</li>
+          <li>When a program captures the mouse, hold <kbd>⇧</kbd> to select anyway.</li>
+          <li>Drop files from Finder onto a pane to paste their escaped paths.</li>
+          <li>Programs may write to the clipboard with OSC 52; reading is off unless <code>terminal.osc52 = "read-write"</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="links">
+        <h2><a class="anchor" href="#links">Links</a></h2>
+        <p>Hold <kbd>⌘</kbd> (or <kbd>⌃</kbd>) and hover: URLs, OSC 8 hyperlinks and file paths relative to the pane's directory are underlined. A click asks <em>Open link?</em> (or <em>Open file?</em>) before anything opens; add <kbd>⌥</kbd> to reveal a path in Finder. The context menu over a link offers Open, Copy Link and Reveal in Finder.</p>
+      </section>
+
+      <section class="doc" id="find">
+        <h2><a class="anchor" href="#find">Find</a></h2>
+        <p><kbd>⌘F</kbd> opens a find bar at the top right of the pane. It searches the whole scrollback and shows the match count (<code>3/17</code>). <kbd>↵</kbd> / <kbd>⇧↵</kbd> or <kbd>⌘G</kbd> / <kbd>⌘⇧G</kbd> go to the next / previous match; toggles turn on case sensitivity and regular expressions. <kbd>Esc</kbd> closes it.</p>
+      </section>
+
+      <section class="doc" id="keyboard">
+        <h2><a class="anchor" href="#keyboard">Keyboard &amp; Option key</a></h2>
+        <p>Text editing follows iTerm's "Natural Text Editing": <kbd>⌥←</kbd> / <kbd>⌥→</kbd> move by word, <kbd>⌘←</kbd> / <kbd>⌘→</kbd> go to the start / end of the line, <kbd>⌥⌫</kbd> deletes a word and <kbd>⌘⌫</kbd> the whole line. <kbd>⇧↵</kbd> inserts a newline in Claude Code, Codex and other agents instead of submitting.</p>
+        <p><code>terminal.option_as_meta</code> decides which Option key acts as Meta (sends <code>ESC</code>-prefixed keys) and which types special characters. The default <code>"auto"</code> uses the left Option key as Meta on US / ABC layouts and none on other layouts, whose Option layer holds letters (<kbd>⌥A</kbd> → <code>ą</code> on Polish Pro). Set <code>"left"</code>, <code>"right"</code>, <code>"both"</code> or <code>"none"</code> to choose.</p>
+        <p>IME, dead keys and the emoji picker (<kbd>⌃⌘Space</kbd>) work as in any Mac app. The Kitty keyboard protocol is available with <code>terminal.kitty_keyboard = true</code>.</p>
+      </section>
+
+      <section class="doc" id="attention">
+        <h2><a class="anchor" href="#attention">Sounds &amp; notifications</a></h2>
+        <p>When something happens in a pane you aren't looking at, nox plays a soft chime and posts a macOS notification — so you can look away while a job runs. It fires when:</p>
+        <ul class="docs-list">
+          <li>a command that ran at least <code>terminal.attention_min_duration</code> seconds (10 by default) finishes — quick commands stay quiet;</li>
+          <li>a program asks for it with an OSC 9 / OSC 777 notification (or <code>nox notify</code>);</li>
+          <li>an agent needs input, or finishes a long turn.</li>
+        </ul>
+        <p>Nothing fires for the pane in front of you. Several triggers within 3&nbsp;s play one chime, and a pane chimes at most once until you visit it. Clicking a notification brings you straight to the pane.</p>
+        <p>Turn the chime off with <code>terminal.attention_sound = false</code> (pick another tone with <code>terminal.attention_sound_name</code>, set its volume with <code>terminal.attention_sound_volume</code>) and notifications with <code>terminal.notifications = false</code>, or in Settings → Terminal. Notifications follow your Focus / Do Not Disturb settings; macOS asks for permission the first time one is posted.</p>
+        <p>The terminal bell is separate: <code>terminal.bell = "visual"</code> flashes the pane header, <code>"sound"</code> beeps, <code>"none"</code> ignores it. A bell in a background tab marks it with a blue dot.</p>
+      </section>
+
+      <!-- ============================================================ agents -->
+      <section class="doc" id="agents">
+        <h2><a class="anchor" href="#agents">Agent panes</a></h2>
+        <p>nox recognizes panes running a coding agent — <strong>Claude Code, Codex, Gemini CLI</strong>, GitHub Copilot CLI, Aider, Cursor Agent, opencode, Amp, Goose, Junie, Grok CLI and others, plus anything you add under <a href="#config"><code>[agents.&lt;name&gt;]</code></a>. No setup needed. nox runs no model itself; it hosts agents, it isn't one.</p>
+        <p>Each agent has a <strong>name</strong> (the pane's name, set by renaming the pane or with <code>nox name</code>; otherwise its kind, e.g. <code>claude</code>, <code>claude-2</code>) and a <strong>state</strong>:</p>
+        <dl class="docs-dots">
+          <div><dt><i class="dot y"></i>working</dt><dd>Busy on a turn. The dot pulses gently; the header shows how long (<code>working · 4m 12s</code>).</dd></div>
+          <div><dt><i class="dot b"></i>needs input</dt><dd>Blocked on you: a permission prompt or a question.</dd></div>
+          <div><dt><i class="dot g"></i>idle</dt><dd>Its turn is over, waiting for the next prompt.</dd></div>
+          <div><dt><i class="dot m"></i>exited</dt><dd>Back at the shell.</dd></div>
+        </dl>
+        <p>nox learns the state from, in order of preference: reports from the agent's hooks (<code>nox status</code>), OSC 9 / 777 notifications, the agent's terminal title, and finally output activity. Installing the <a href="#agent-hooks">hooks</a> makes it exact.</p>
+        <p>While any agent is working, nox keeps the Mac from going to sleep (the display may still sleep), so long runs aren't cut short. Turn it off with <code>agents.keep_awake = false</code>.</p>
+      </section>
+
+      <section class="doc" id="agent-hooks">
+        <h2><a class="anchor" href="#agent-hooks">Agent hooks</a></h2>
+        <p><strong>Install Agent Hooks…</strong> (command palette, or Settings → Agents) adds hooks to Claude Code, Codex or Gemini CLI that report state changes and the agent's session id to nox. For Claude Code: a submitted prompt reports <em>working</em>, a notification reports <em>needs input</em>, the end of a turn reports <em>idle</em>.</p>
+        <p>It shows the exact change to the agent's settings file (user or project level) as a diff and writes it only after you confirm. Nothing is ever installed silently. The session id is what lets nox <a href="#resuming">resume the right conversation</a> later.</p>
+      </section>
+
+      <section class="doc" id="agents-panel">
+        <h2><a class="anchor" href="#agents-panel">Agents panel</a></h2>
+        <p><kbd>⌘⇧A</kbd> opens a panel listing every agent of every workspace, grouped by workspace: name, tab, state and its duration, last message, directory, git branch, unread messages and held claims. Agents that need you come first, then idle ones you haven't seen, then working ones. Type to filter, <kbd>↵</kbd> to jump to the agent.</p>
+        <p>The <strong>Activity</strong> tab (<kbd>⇥</kbd>) shows the cooperation log of the current workspace: messages, sends, spawns and claims, newest first.</p>
+        <p><kbd>⌘J</kbd> is the "what needs me now" key: it jumps to the agent that has waited longest for you — needs input first, then idle and unseen — across all workspaces. Press it again to cycle.</p>
+      </section>
+
+      <section class="doc" id="launching-agents">
+        <h2><a class="anchor" href="#launching-agents">Launching &amp; worktrees</a></h2>
+        <p><kbd>⌥⌘T</kbd> <strong>New Agent Tab</strong> picks one of your configured agents and starts it in a new tab in the workspace root, through your shell (so your <code>PATH</code> and aliases apply).</p>
+        <p><strong>New Agent in Worktree…</strong> (palette or workspace chip menu) asks for a branch name and an agent, runs <code>git worktree add</code> next to the workspace root and starts the agent there — in a new tab or a new workspace (<code>workspaces.worktree_opens</code>; location in <code>workspaces.worktree_dir</code>). Perfect for running several agents in parallel without stepping on each other. When the tab or workspace closes and the worktree is clean, nox offers to remove it; it never removes a dirty worktree or deletes a branch.</p>
+      </section>
+
+      <section class="doc" id="resuming">
+        <h2><a class="anchor" href="#resuming">Resuming agents</a></h2>
+        <p>After a restart, every pane that ran an agent relaunches it so the conversation continues, using the agent's own resume feature (nox stores no conversation content). With the session id known — from the <a href="#agent-hooks">hooks</a> or from a <code>--resume &lt;id&gt;</code> on the command line — nox resumes exactly that conversation (<code>resume</code> in <code>[agents.&lt;name&gt;]</code>); otherwise it continues the latest one in that directory (<code>resume_last</code>).</p>
+        <ul class="docs-list">
+          <li><code>agents.restore = "resume"</code> (default) relaunches all agents right away, <code>"ask"</code> shows a sheet with checkboxes, <code>"off"</code> restores plain shells. A per-pane override is in the pane's context menu.</li>
+          <li>If a resume fails (e.g. the session was deleted), the pane offers <kbd>↵</kbd> to start a new session or <kbd>⌘R</kbd> to retry.</li>
+          <li><strong>Resume All Agents</strong> (palette) does it by hand, e.g. after <code>--no-restore</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="agent-context">
+        <h2><a class="anchor" href="#agent-context">Feeding context to agents</a></h2>
+        <ul class="docs-list">
+          <li><kbd>⌥⌘C</kbd> <strong>Copy Last Output</strong> copies the output of the last finished command, without the prompt.</li>
+          <li><kbd>⌘⇧S</kbd> <strong>Send Selection to…</strong> picks a pane (agents first) and pastes the selection there — or the last command's output when nothing is selected — without pressing <kbd>↵</kbd>, so you can wrap it in a prompt.</li>
+          <li>Drop files from Finder onto an agent pane to paste their paths.</li>
+          <li><kbd>⇧↵</kbd> adds a newline inside an agent's prompt.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================ cooperation -->
+      <section class="doc" id="cooperation">
+        <h2><a class="anchor" href="#cooperation">How cooperation works</a></h2>
+        <p>Agents in different panes, tabs and workspaces can see each other, exchange messages, wait for each other, start helpers and avoid editing the same files — without you copying text between them. Everything goes through nox and stays visible to you: every agent runs in a pane you can look at, type into or close, and every action shows up in the Activity log.</p>
+        <ul class="docs-list">
+          <li>nox listens on a local Unix socket, <code>~/.nox/run/nox.sock</code>, readable by your user only. <strong>Never a network port.</strong></li>
+          <li>Every pane gets <code>nox</code> on its <code>PATH</code> and its own identity (a per-pane token in its environment). Child processes inherit it, so an agent's tools act as the agent's pane.</li>
+          <li><strong>A workspace is a team</strong>: by default a pane only sees panes of its own workspace (<code>agents.scope = "workspace"</code>; <code>"all"</code> opens it up).</li>
+          <li>Panes are addressed by id or by name; names are unique within a workspace.</li>
+          <li><code>agents.cooperation = false</code> turns the socket, the CLI and the MCP server off.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="cli">
+        <h2><a class="anchor" href="#cli">The <code>nox</code> CLI</a></h2>
+        <table class="docs-table docs-cli">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>nox ls [--all]</code></td><td>Workspaces, tabs and panes: id, name, program, agent state, cwd, branch.</td></tr>
+            <tr><td><code>nox name &lt;name&gt;</code></td><td>Name the calling pane (<code>backend</code>, <code>reviewer</code>).</td></tr>
+            <tr><td><code>nox status &lt;state&gt; [-m msg] [--session id]</code></td><td>Report the calling agent's state — <code>working</code>, <code>needs-input</code> or <code>idle</code> — and its session id. Usually called from hooks.</td></tr>
+            <tr><td><code>nox read &lt;pane&gt; [--lines N | --scrollback | --last-output]</code></td><td>Plain text of another pane: the visible screen by default.</td></tr>
+            <tr><td><code>nox send &lt;pane&gt; &lt;text&gt; [--submit]</code></td><td>Type text into another agent pane as a paste; <code>--submit</code> also presses <kbd>↵</kbd>.</td></tr>
+            <tr><td><code>nox msg &lt;to&gt; &lt;text&gt;</code></td><td>Post a message to a pane, or to <code>all</code> in the workspace.</td></tr>
+            <tr><td><code>nox inbox [--wait] [--from &lt;pane&gt;] [--peek]</code></td><td>Read (and mark read) the calling pane's messages; <code>--wait</code> blocks until one arrives.</td></tr>
+            <tr><td><code>nox wait &lt;pane&gt; [--state idle|needs-input|exited] [--timeout s]</code></td><td>Block until the pane reaches that state (default <code>idle</code>).</td></tr>
+            <tr><td><code>nox claim &lt;path…&gt; [-m reason] [--wait]</code></td><td>Take advisory claims on files or folders.</td></tr>
+            <tr><td><code>nox release [&lt;path…&gt;]</code></td><td>Release your claims (all by default).</td></tr>
+            <tr><td><code>nox claims</code></td><td>List the claims in the workspace.</td></tr>
+            <tr><td><code>nox spawn [--tab | --split right|below] [--name n] [--cwd dir] -- &lt;cmd&gt;</code></td><td>Open a pane running a command in the caller's workspace; prints its id.</td></tr>
+            <tr><td><code>nox notify &lt;title&gt; [body]</code></td><td>Chime and notification, like OSC 777.</td></tr>
+            <tr><td><code>nox open [path]</code>, <code>nox .</code></td><td>Open or switch to the workspace for a folder.</td></tr>
+            <tr><td><code>nox mcp</code></td><td>Run the <a href="#mcp">MCP server</a> over stdio.</td></tr>
+          </tbody>
+        </table>
+        <p>Every command accepts <code>--json</code>. Exit codes: <code>0</code> ok, <code>1</code> error, <code>2</code> usage, <code>3</code> conflict, <code>4</code> timeout.</p>
+        <h3>Example: implementer and reviewer</h3>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">two agents, one workspace</span></div>
+<pre class="cli-code" data-lang="sh"><code># in the implementer's pane
+$ nox name backend
+$ nox claim src/parser/ -m "rewriting the lexer"
+$ nox spawn --split below -- cargo test
+$ nox msg reviewer "feat/lexer is ready, please review"
+
+# in the reviewer's pane
+$ nox name reviewer
+$ nox wait backend              # sleeps until backend's turn ends
+$ nox inbox
+[backend] feat/lexer is ready, please review
+$ nox read backend --last-output</code></pre>
+        </div>
+      </section>
+
+      <section class="doc" id="messages">
+        <h2><a class="anchor" href="#messages">Messages</a></h2>
+        <p>Each workspace has a message bus. <code>nox msg reviewer "…"</code> queues a message; the recipient reads it with <code>nox inbox</code> (or the MCP tool) — the default delivery, which never interferes with the agent's interface. The pane header shows unread messages (<code>✉ 2</code>).</p>
+        <p>With <code>agents.deliver = "type"</code>, nox also types messages into <em>idle</em> agents' prompts as <code>[from backend] …</code> and submits them, for agents that don't check their inbox. Messages to a working agent wait until it is idle.</p>
+        <p>The last 1000 messages per workspace are kept on disk, so a resumed agent can still read what was sent to it.</p>
+      </section>
+
+      <section class="doc" id="claims">
+        <h2><a class="anchor" href="#claims">File claims</a></h2>
+        <p>A claim is an <strong>advisory</strong> lock on a file or folder, held by a pane, with an optional reason. Overlapping claims conflict: if another pane holds <code>src/parser/lexer.rs</code>, <code>nox claim src/parser/</code> fails with exit code <code>3</code> and the holder's name and reason — the agent can pick other work, or <code>--wait</code>.</p>
+        <p>Claims end when released, when the pane closes or its program exits, when the tab moves to another workspace, or after <code>agents.claim_ttl</code> seconds (30 minutes) without renewal. They aren't enforced on the filesystem; they're a convention your agent instructions can rely on:</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">CLAUDE.md / AGENTS.md</span></div>
+<pre class="cli-code"><code>Before editing files, claim them with `nox claim &lt;path&gt; -m "&lt;why&gt;"`.
+If the claim fails (exit code 3), pick other work or wait with `--wait`.
+Release your claims with `nox release` when you're done.</code></pre>
+        </div>
+        <p>Held claims show as a lock in the pane header (hover to list them) and in the agents panel; you can release any claim from there or from the pane's context menu.</p>
+      </section>
+
+      <section class="doc" id="mcp">
+        <h2><a class="anchor" href="#mcp">MCP server</a></h2>
+        <p><code>nox mcp</code> exposes the same operations as MCP tools over stdio, with the same identity and scope as the pane it runs in. Setup is one command per agent; <strong>Copy MCP Setup Command</strong> (palette, Settings → Agents) puts the right one on your clipboard.</p>
+        <pre class="code" data-lang="sh"><code>claude mcp add nox -- nox mcp</code></pre>
+        <p>Tools: <code>list_panes</code>, <code>read_pane</code>, <code>send_to_pane</code>, <code>send_message</code>, <code>read_inbox</code>, <code>wait_for_pane</code>, <code>claim_paths</code>, <code>release_paths</code>, <code>list_claims</code>, <code>spawn_pane</code> and <code>set_status</code>.</p>
+      </section>
+
+      <section class="doc" id="safety">
+        <h2><a class="anchor" href="#safety">Safety</a></h2>
+        <ul class="docs-list">
+          <li><code>send</code> and typed message delivery only target <strong>agent panes</strong> — typing into a plain shell would run commands. <code>agents.allow_send_to_shell = true</code> lifts that.</li>
+          <li>Typed-in text is never hidden: the target's header shows <code>⇠ from backend</code>, and every send, spawn, message and claim is in the Activity log.</li>
+          <li>If you typed in the target pane in the last 2&nbsp;s, a send waits, so it never interleaves with your typing.</li>
+          <li>Loop guard: a pane may send at most 20 messages / sends per 10&nbsp;s; you get a notice naming a pane that goes over.</li>
+          <li><code>read</code> is limited to the caller's scope; <code>spawn</code> runs as you, like any new tab, in the caller's workspace only.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================ customize -->
+      <section class="doc" id="settings">
+        <h2><a class="anchor" href="#settings">Settings window</a></h2>
+        <p><kbd>⌘,</kbd> opens Settings: General, Appearance, Tabs, Font, Terminal, Shell, Workspaces, Agents, Icons and Keys, with a search field that filters across all of them. It is a view over <code>config.toml</code>, not a separate store — every setting shows its config key (<code>tabs.position</code>) so the UI teaches the file.</p>
+        <ul class="docs-list">
+          <li>Changes apply and save immediately; there's no Save button. Your comments in the file survive.</li>
+          <li>A changed setting shows a <strong>reset</strong> control, which removes the key so the default applies again.</li>
+          <li>Edits made in your editor show up in the open window right away.</li>
+          <li>The Keys section records shortcuts (click, press the combination) and flags conflicts; <strong>Reset All to Defaults…</strong> removes every override.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="config">
+        <h2><a class="anchor" href="#config">config.toml</a></h2>
+        <p>All settings live in <code>~/.nox/config.toml</code>. Every key is optional; a missing key uses its default. Changes apply live on save — font, theme, padding, tabs, cursor, keys, sounds — except shell settings, which apply to new panes. <kbd>⌥⌘,</kbd> opens the file in <code>$VISUAL</code> / <code>$EDITOR</code> (or your default text editor).</p>
+        <p>If the file fails to parse, nox keeps the last good config and shows the line and error; an invalid value falls back to its default with a notice. nox never overwrites a file it couldn't parse.</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">~/.nox/config.toml — all keys with defaults</span></div>
+<pre class="cli-code" data-lang="toml"><code>[ui]
+theme = "nox"                # "nox", a bundled theme or one from ~/.nox/themes/
+mode = "system"              # "system" | "light" | "dark"
+font_family = "system"       # interface font: "system" (SF Pro) or a family name
+title_bar = true             # false: the top bar shows only while the pointer is at the top edge
+pane_header = true           # title + split / maximize / close controls above each pane
+dim_inactive_panes = 0.15    # 0.0 disables
+focus_follows_mouse = false
+focus_click_through = false  # focusing click also reaches mouse-aware programs
+window_padding = 6           # px between the window edge and the pane card
+show_git_branch = true       # branch of the pane's cwd in pane headers and sidebar rows
+transparency = false         # blurred desktop behind the title bar, tab bar and sidebar
+tab_borders = false          # outline every tab in the tab bar, not only the current one
+
+[tabs]
+position = "top"             # "top" | "bottom" | "left"
+sidebar_visible = true       # left mode only
+sidebar_replaces_tabs = false # top / bottom: sidebar shown instead of the tab bar (⌘\)
+sidebar_width = 220          # left mode only
+show_index = true            # "1 ~" vs "~"
+title = "auto"               # "auto" | "cwd" | "process"
+title_tooltip = false        # whole title below a truncated tab on hover
+icons = true                 # process icons in tabs and pane headers
+sidebar_workspaces = "all"   # "active" | "all"
+sidebar_agents = true        # running agents of all workspaces at the bottom of the sidebar
+
+[workspaces]
+new_tab_cwd = "inherit"      # "inherit" (focused pane's cwd) | "root" (workspace root)
+close_when_empty = true      # closing a workspace's last tab closes the workspace
+worktree_dir = ""            # empty: next to the workspace root
+worktree_opens = "tab"       # "tab" | "workspace"
+lazy_restore = true          # start background workspaces' shells when first shown
+rerun_startup_commands = false # re-run project file commands on session restore
+
+[agents]
+keep_awake = true            # prevent system sleep while an agent is working
+restore = "resume"           # "resume" | "ask" | "off"
+cooperation = true           # control socket, `nox` CLI and MCP server
+scope = "workspace"          # which panes an agent can see and reach: "workspace" | "all"
+deliver = "inbox"            # messages: "inbox" | "type" (also typed into idle agents)
+allow_send_to_shell = false  # allow `nox send` into panes that aren't agents
+claim_ttl = 1800             # s; unrenewed claims expire
+
+# Agents for New Agent Tab, worktrees and resume. The key is also the executable
+# matched for detection; extra executables go in `match`.
+[agents.claude]
+command = "claude"
+resume = "claude --resume {session}" # when the session id is known
+resume_last = "claude --continue"    # otherwise: latest session in that directory
+
+[agents.codex]
+command = "codex"
+resume = "codex resume {session}"
+resume_last = "codex resume --last"
+
+# [agents.my-agent]
+# command = "my-agent --fast"
+# match = ["my-agent", "my-agent-dev"]
+# icon = "~/.nox/icons/my-agent.svg"
+
+[icons]
+# executable = built-in icon name, or a path to an SVG in ~/.nox/icons/
+# "jbang" = "java"
+
+[font]
+family = "JetBrains Mono"    # a bundled font, "SF Mono", "Menlo" or any installed family / list
+size = 14
+line_height = 1.0            # × the font's natural line height (1.0 = 100 %)
+letter_spacing = 0
+weight = "normal"
+weight_bold = "bold"
+size_applies_to = "all"      # ⌘+ / ⌘- change "all" panes or one "pane"
+
+[terminal]
+scrollback = 10000
+scroll_multiplier = 3
+smooth_scroll_duration = 100 # ms, mouse wheels only; 0 disables
+scroll_on_input = true
+always_show_scrollbar = false
+cursor_style = "block"       # "block" | "bar" | "underline"
+cursor_blink = false
+padding = [8, 6]             # [horizontal, vertical] px
+copy_on_select = true
+copy_animation = true        # sweep of light over the selection when it is copied
+paste_animation = true       # sweep of light over pasted text when it appears
+confirm_multiline_paste = true
+word_separators = " ()[]{}',\"`│"
+option_as_meta = "auto"      # "auto" | "left" | "right" | "both" | "none"
+bold_is_bright = false
+bell = "visual"              # "visual" | "sound" | "none"
+attention_sound = true       # soft chime when a job finishes or waits for you unseen
+attention_sound_name = "chime" # "chime" | "marimba" | "drop" | "duet" | "glow" | "bass" | "wood"
+attention_sound_volume = 0.4 # 0.0–1.0
+notifications = true         # macOS notification for the same events
+attention_min_duration = 10  # s; shorter commands finish quietly
+close_on_exit = "clean"      # "always" | "clean" | "never"
+osc52 = "write"              # "write" | "read-write" | "off"
+grapheme_width = "unicode"   # "unicode": emoji sequences are one cell | "legacy"
+kitty_keyboard = false
+minimum_contrast = 1.0       # e.g. 4.5 to lift low-contrast text
+
+[shell]
+program = ""                 # empty: login shell from $SHELL
+args = ["-l"]
+working_directory = "~"
+inherit_cwd = true
+integration = true           # OSC 7 / OSC 133 snippets for zsh, bash, fish
+
+[shell.env]
+# EXAMPLE = "value"
+
+[app]
+restore_session = true
+confirm_close = true          # ask before closing running processes
+confirm_quit = true           # ask before quitting, even when nothing runs
+confirm_close_workspace = true  # ask before closing a workspace, even when idle
+quit_when_last_tab_closed = true
+dock_bounce_on_bell = true
+check_for_updates = true      # daily check against GitHub Releases
+auto_install_updates = false  # true: download in the background, install on quit
+
+[keys]
+# action = "shortcut"; "" unbinds and passes the key to the program
+# split_vertical = "cmd-d"
+# "alt-left" = { send = "\u001bb" }</code></pre>
+        </div>
+      </section>
+
+      <section class="doc" id="themes">
+        <h2><a class="anchor" href="#themes">Themes</a></h2>
+        <p><code>ui.theme</code> picks the palette and <code>ui.mode</code> picks light or dark: <code>"system"</code> follows macOS live, <code>"light"</code> / <code>"dark"</code> pin a variant. <kbd>⌘⇧L</kbd> switches appearance; <strong>Switch Theme…</strong> in the palette previews themes live.</p>
+        <p>Besides the built-in <code>nox</code> palette, 17 themes are bundled, in light and dark where available:</p>
+        <ul class="docs-tags">
+          <li>1984</li><li>ayu</li><li>bluloco</li><li>catppuccin</li><li>everforest</li><li>flexoki</li><li>github</li><li>gruvbox</li><li>kanagawa</li><li>modus</li><li>nord <span>dark only</span></li><li>rose-pine</li><li>solarized</li><li>tokyo-night</li><li>vitesse</li><li>white</li><li>zenwritten</li>
+        </ul>
+        <h3>Your own theme</h3>
+        <p>Drop a TOML file into <code>~/.nox/themes/</code> and set <code>theme</code> to its name. A file with a bundled theme's name overrides it. Missing keys fall back to the <code>nox</code> palette, so a theme can be as small as a few colors. Theme files from kayet work too.</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">~/.nox/themes/my-theme.toml</span></div>
+<pre class="cli-code" data-lang="toml"><code>[dark]
+bg = "#1e1e2e"            # terminal background and pane card
+bg-sidebar = "#181825"    # sidebar, title bar
+bg-elevated = "#313244"   # active tab pill, floating panels (optional)
+text = "#cdd6f4"          # terminal foreground and UI text
+text-muted = "#9399b2"
+border = "#313244"
+accent = "#cba6f7"
+selection = "#9399b240"
+caret = "#f5e0dc"         # terminal cursor
+caret-text = "#1e1e2e"    # text under a block cursor (optional)
+
+[dark.ansi]
+black = "#45475a"
+red = "#f38ba8"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+blue = "#89b4fa"
+magenta = "#f5c2e7"
+cyan = "#94e2d5"
+white = "#bac2de"
+bright-black = "#585b70"
+# … bright-red to bright-white
+
+[light]
+# same keys
+[light.ansi]
+# same keys</code></pre>
+        </div>
+        <p>Low-contrast output from programs can be lifted with <code>terminal.minimum_contrast</code> (e.g. <code>4.5</code>).</p>
+      </section>
+
+      <section class="doc" id="fonts">
+        <h2><a class="anchor" href="#fonts">Fonts</a></h2>
+        <p>The terminal font (<code>font.family</code>) and the interface font (<code>ui.font_family</code>) are set separately. Bundled fonts ship inside the app and aren't installed system-wide.</p>
+        <table class="docs-table">
+          <thead><tr><th></th><th>Default</th><th>Bundled alternatives</th></tr></thead>
+          <tbody>
+            <tr><td>Terminal</td><td>JetBrains Mono, 14&nbsp;pt</td><td>Cascadia Code, Commit Mono, Fira Code, Geist Mono, Hack, IBM Plex Mono, Iosevka, MesloLGS NF, OpenMono, Source Code Pro — plus SF Mono and Menlo from macOS</td></tr>
+            <tr><td>Interface</td><td>system (SF Pro)</td><td>Geist, Inter, IBM Plex Sans</td></tr>
+          </tbody>
+        </table>
+        <ul class="docs-list">
+          <li>Any installed family works too, by name or in the pickers in Settings → Font. A list (<code>"Iosevka, Sarasa Mono J"</code>) is tried in order.</li>
+          <li>Nerd Font / Powerline icons (Oh My Zsh, Powerlevel10k, Starship) render with any font: MesloLGS NF is always the last fallback.</li>
+          <li><code>font.line_height</code> is a multiple of the font's natural line height: <code>1.0</code> is 100&nbsp;%, like iTerm.</li>
+          <li><kbd>⌘+</kbd> / <kbd>⌘-</kbd> / <kbd>⌘0</kbd> change the size of all panes, or only the focused one with <code>font.size_applies_to = "pane"</code>.</li>
+          <li>Ligatures are always off.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="key-bindings">
+        <h2><a class="anchor" href="#key-bindings">Key bindings</a></h2>
+        <p>Every shortcut can be changed in Settings → Keys or in <code>[keys]</code>: the action name (see the <a href="#shortcuts">shortcut table</a>) mapped to a keystroke. An empty string unbinds it and passes the key to the program. A key can also send raw bytes to the terminal.</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">~/.nox/config.toml</span></div>
+<pre class="cli-code" data-lang="toml"><code>[keys]
+split_vertical = "cmd-alt-d"      # rebind
+command_palette = "cmd-shift-p"
+next_agent = ""                   # unbind: ⌘J goes to the program
+"alt-left" = { send = "\u001bb" } # send bytes (ESC b: word left)</code></pre>
+        </div>
+        <p>Keystrokes are written like <code>cmd-shift-d</code>, <code>ctrl-tab</code>, <code>alt-left</code>. Modifiers: <code>cmd</code>, <code>ctrl</code>, <code>alt</code>, <code>shift</code>. A shortcut that doesn't parse falls back to the default, with a notice.</p>
+      </section>
+
+      <section class="doc" id="icons">
+        <h2><a class="anchor" href="#icons">Process icons</a></h2>
+        <p>Tabs and pane headers show an icon of what runs in them — and it changes live, from <code>&gt;_</code> to the Claude mark when <code>claude</code> starts and back when it exits. nox knows coding agents, languages and runtimes (Python, Node.js, Rust, Go, Java, …), build tools, git, Docker and Kubernetes, editors (Vim, Emacs, Helix), databases, SSH and more. Interpreters are matched by their script, so <code>node …/claude</code> shows Claude.</p>
+        <ul class="docs-list">
+          <li><strong>Set Icon…</strong> (tab context menu or palette) overrides the icon of a tab.</li>
+          <li><code>[icons]</code> maps more executables to a built-in icon (<code>"jbang" = "java"</code>) or to your own SVG in <code>~/.nox/icons/</code>.</li>
+          <li><code>tabs.icons = false</code> shows a plain <code>&gt;_</code> everywhere.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================ reference -->
+      <section class="doc" id="shortcuts">
+        <h2><a class="anchor" href="#shortcuts">Keyboard shortcuts</a></h2>
+        <p>All of them are also in the menu bar (and in macOS's Help search). Each shortcut's action name (<code>split_vertical</code>) is what <a href="#key-bindings"><code>[keys]</code></a> uses to rebind it.</p>
+
+        <h3>Tabs</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>New tab</td><td><kbd>⌘T</kbd></td><td><code>new_tab</code></td></tr>
+            <tr><td>Close pane (or tab if last)</td><td><kbd>⌘W</kbd></td><td><code>close_pane</code></td></tr>
+            <tr><td>Close tab</td><td><kbd>⌘⇧W</kbd></td><td><code>close_tab</code></td></tr>
+            <tr><td>Go to tab 1–8 / last</td><td><kbd>⌘1</kbd>…<kbd>⌘8</kbd> / <kbd>⌘9</kbd></td><td><code>tab_1</code>…<code>tab_8</code>, <code>last_tab</code></td></tr>
+            <tr><td>Previous / next tab</td><td><kbd>⌘⇧[</kbd> / <kbd>⌘⇧]</kbd>, <kbd>⌃⇧⇥</kbd> / <kbd>⌃⇥</kbd></td><td><code>previous_tab</code>, <code>next_tab</code></td></tr>
+            <tr><td>Move tab left / right</td><td><kbd>⌘⇧←</kbd> / <kbd>⌘⇧→</kbd></td><td><code>move_tab_left</code>, <code>move_tab_right</code></td></tr>
+            <tr><td>Rename tab</td><td><kbd>⌘⇧I</kbd></td><td><code>rename_tab</code></td></tr>
+            <tr><td>Toggle sidebar / tab bar</td><td><kbd>⌘\</kbd></td><td><code>toggle_sidebar</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Panes</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Split vertically (right)</td><td><kbd>⌘D</kbd></td><td><code>split_vertical</code></td></tr>
+            <tr><td>Split horizontally (below)</td><td><kbd>⌘⇧D</kbd></td><td><code>split_horizontal</code></td></tr>
+            <tr><td>Focus pane in direction</td><td><kbd>⌘⌥←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><code>focus_pane_left</code>, …</td></tr>
+            <tr><td>Previous / next pane</td><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td><td><code>previous_pane</code>, <code>next_pane</code></td></tr>
+            <tr><td>Resize pane</td><td><kbd>⌘⌃←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td><code>resize_pane_left</code>, …</td></tr>
+            <tr><td>Equalize panes</td><td><kbd>⌘⌃=</kbd></td><td><code>equalize_panes</code></td></tr>
+            <tr><td>Maximize / restore pane</td><td><kbd>⌘⇧↵</kbd></td><td><code>maximize_pane</code></td></tr>
+            <tr><td>Restart exited pane</td><td><kbd>⌘R</kbd></td><td><code>restart</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Workspaces</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>New workspace</td><td><kbd>⌘⇧N</kbd></td><td><code>new_workspace</code></td></tr>
+            <tr><td>Open folder as workspace</td><td><kbd>⌘O</kbd></td><td><code>open_folder</code></td></tr>
+            <tr><td>Switch workspace…</td><td><kbd>⌘P</kbd></td><td><code>switch_workspace</code></td></tr>
+            <tr><td>Go to workspace 1–9</td><td><kbd>⌃⌘1</kbd>…<kbd>⌃⌘9</kbd></td><td><code>workspace_1</code>…<code>workspace_9</code></td></tr>
+            <tr><td>Previous / next workspace</td><td><kbd>⌃⌘[</kbd> / <kbd>⌃⌘]</kbd></td><td><code>previous_workspace</code>, <code>next_workspace</code></td></tr>
+            <tr><td>Last used workspace</td><td><kbd>⌃⌘\</kbd></td><td><code>last_workspace</code></td></tr>
+            <tr><td>Close workspace</td><td><kbd>⌃⌘W</kbd></td><td><code>close_workspace</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Agents</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>New agent tab</td><td><kbd>⌥⌘T</kbd></td><td><code>new_agent_tab</code></td></tr>
+            <tr><td>Agents panel</td><td><kbd>⌘⇧A</kbd></td><td><code>agents_panel</code></td></tr>
+            <tr><td>Next agent needing attention</td><td><kbd>⌘J</kbd></td><td><code>next_agent</code></td></tr>
+            <tr><td>Copy last command output</td><td><kbd>⌥⌘C</kbd></td><td><code>copy_last_output</code></td></tr>
+            <tr><td>Send selection to pane…</td><td><kbd>⌘⇧S</kbd></td><td><code>send_selection</code></td></tr>
+            <tr><td>Newline in an agent's prompt</td><td><kbd>⇧↵</kbd></td><td><code>shift-enter</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Terminal</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Command palette</td><td><kbd>⌘K</kbd></td><td><code>command_palette</code></td></tr>
+            <tr><td>Find / next / previous</td><td><kbd>⌘F</kbd>, <kbd>⌘G</kbd> / <kbd>⌘⇧G</kbd></td><td><code>find</code>, <code>find_next</code>, <code>find_previous</code></td></tr>
+            <tr><td>Copy / paste / select all</td><td><kbd>⌘C</kbd> / <kbd>⌘V</kbd> / <kbd>⌘A</kbd></td><td><code>copy</code>, <code>paste</code>, <code>select_all</code></td></tr>
+            <tr><td>Clear buffer</td><td><kbd>⌘⇧K</kbd></td><td><code>clear_buffer</code></td></tr>
+            <tr><td>Previous / next prompt</td><td><kbd>⌘↑</kbd> / <kbd>⌘↓</kbd></td><td><code>previous_prompt</code>, <code>next_prompt</code></td></tr>
+            <tr><td>Page up / down</td><td><kbd>⇧PgUp</kbd> / <kbd>⇧PgDn</kbd></td><td><code>page_up</code>, <code>page_down</code></td></tr>
+            <tr><td>Scroll to top / bottom</td><td><kbd>⌘Home</kbd> / <kbd>⌘End</kbd></td><td><code>scroll_top</code>, <code>scroll_bottom</code></td></tr>
+            <tr><td>Font bigger / smaller / reset</td><td><kbd>⌘+</kbd> / <kbd>⌘-</kbd> / <kbd>⌘0</kbd></td><td><code>font_bigger</code>, <code>font_smaller</code>, <code>font_reset</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>App</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Switch appearance</td><td><kbd>⌘⇧L</kbd></td><td><code>switch_appearance</code></td></tr>
+            <tr><td>Settings</td><td><kbd>⌘,</kbd></td><td><code>settings</code></td></tr>
+            <tr><td>Open config.toml in editor</td><td><kbd>⌥⌘,</kbd></td><td><code>open_config</code></td></tr>
+            <tr><td>Full screen</td><td><kbd>⌃⌘F</kbd></td><td><code>full_screen</code></td></tr>
+            <tr><td>Hide / hide others / minimize</td><td><kbd>⌘H</kbd> / <kbd>⌥⌘H</kbd> / <kbd>⌘M</kbd></td><td><code>hide</code>, <code>hide_others</code>, <code>minimize</code></td></tr>
+            <tr><td>Quit</td><td><kbd>⌘Q</kbd></td><td><code>quit</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="env">
+        <h2><a class="anchor" href="#env">Environment variables</a></h2>
+        <p>Set in every pane, so scripts and agents know where they run:</p>
+        <table class="docs-table">
+          <tbody>
+            <tr><td><code>TERM_PROGRAM</code></td><td><code>nox</code> (and <code>TERM_PROGRAM_VERSION</code>)</td></tr>
+            <tr><td><code>NOX_WORKSPACE</code></td><td>Name of the pane's workspace</td></tr>
+            <tr><td><code>NOX_WORKSPACE_ROOT</code></td><td>The workspace root, if it has one</td></tr>
+            <tr><td><code>NOX_WORKSPACE_ID</code>, <code>NOX_TAB_ID</code>, <code>NOX_PANE_ID</code></td><td>Ids of the workspace, tab and pane</td></tr>
+            <tr><td><code>NOX_SOCKET</code>, <code>NOX_TOKEN</code></td><td>The control socket and the pane's identity for the <a href="#cli">CLI</a> (only with <code>agents.cooperation</code>)</td></tr>
+          </tbody>
+        </table>
+        <p>Read by nox at launch:</p>
+        <table class="docs-table">
+          <tbody>
+            <tr><td><code>NOX_HOME</code></td><td>Use another folder instead of <code>~/.nox</code> for config, session and socket — handy for trying settings without touching your own.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="files">
+        <h2><a class="anchor" href="#files">Files &amp; folders</a></h2>
+        <table class="docs-table">
+          <tbody>
+            <tr><td><code>~/.nox/config.toml</code></td><td>Your settings</td></tr>
+            <tr><td><code>~/.nox/themes/</code></td><td>Your themes (<code>&lt;name&gt;.toml</code>)</td></tr>
+            <tr><td><code>~/.nox/icons/</code></td><td>Your SVG icons for <code>[icons]</code> and agents</td></tr>
+            <tr><td><code>~/.nox/session.toml</code></td><td>The saved session: workspaces, tabs, splits, agent sessions</td></tr>
+            <tr><td><code>~/.nox/trusted.toml</code></td><td>Project files you trusted</td></tr>
+            <tr><td><code>~/.nox/workspaces/&lt;id&gt;/messages.jsonl</code></td><td>Agent messages per workspace</td></tr>
+            <tr><td><code>~/.nox/run/nox.sock</code></td><td>The control socket (your user only)</td></tr>
+            <tr><td><code>&lt;project&gt;/.nox/workspace.toml</code></td><td>A <a href="#project-file">project file</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="updates">
+        <h2><a class="anchor" href="#updates">Updates &amp; privacy</a></h2>
+        <p>nox checks GitHub Releases once a day (<code>app.check_for_updates</code>) and offers new versions in a sheet: <strong>Later</strong>, <strong>Release Notes</strong> or <strong>Install and Relaunch</strong>. Updates are verified (checksum, code signature, same developer) before anything is replaced, and your session comes back after the relaunch. With <code>app.auto_install_updates = true</code> they download quietly and install the next time you quit. <strong>Check for Updates…</strong> in the nox menu checks at any time. Homebrew installs update the same way.</p>
+        <p>That daily check is the <strong>only</strong> network request nox makes. No account, no telemetry, no built-in AI: nox runs no model, holds no API keys and sends nothing to any AI service.</p>
+      </section>
+
+      <section class="doc" id="limits">
+        <h2><a class="anchor" href="#limits">Limits</a></h2>
+        <ul class="docs-list">
+          <li>macOS 13+ on Apple Silicon only; Intel Macs, Linux and Windows aren't built or tested.</li>
+          <li>One main window; organize work with workspaces, tabs and panes (a single tab can move to its own window).</li>
+          <li>Not supported: plugins, tmux control mode, inline images (Sixel, Kitty graphics, iTerm <code>imgcat</code>) and font ligatures.</li>
+          <li>Planned work is listed in the <a href="https://github.com/pwittchen/nox/blob/master/ROADMAP.md">roadmap</a>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="troubleshooting">
+        <h2><a class="anchor" href="#troubleshooting">Troubleshooting</a></h2>
+        <dl class="docs-faq">
+          <dt>My Option key types characters instead of moving by word.</dt>
+          <dd>On non-US layouts the default <code>option_as_meta = "auto"</code> keeps Option for typing. Set <code>terminal.option_as_meta = "left"</code> (or <code>"right"</code>) to use one Option key as Meta.</dd>
+          <dt>Prompt jumps, Copy Last Output or the red dot don't work.</dt>
+          <dd>They need <a href="#shell">shell integration</a>, which covers zsh, bash and fish. Check <code>shell.integration = true</code> and that <code>shell.program</code> is one of those.</dd>
+          <dt>An agent's state is wrong or lags.</dt>
+          <dd>Run <strong>Install Agent Hooks…</strong> from the palette; without hooks nox infers the state from titles and output.</dd>
+          <dt>An agent didn't resume the right conversation.</dt>
+          <dd>nox needs the session id, which the hooks report. Without it, it uses <code>resume_last</code> (the latest session in the directory).</dd>
+          <dt>No notifications show up.</dt>
+          <dd>Check System Settings → Notifications → nox, and Focus modes. Settings → Terminal shows when permission was denied, with a button to fix it.</dd>
+          <dt>I want to start without restoring the session.</dt>
+          <dd>Hold <kbd>⇧</kbd> while launching nox, or run <code>nox --no-restore</code>.</dd>
+          <dt>My config change didn't apply.</dt>
+          <dd>A parse error keeps the last good config and shows a notice with the line. Shell settings only apply to new panes.</dd>
+          <dt>Something else?</dt>
+          <dd>Open an issue on <a href="https://github.com/pwittchen/nox/issues">GitHub</a>. The complete behaviour is in the <a href="https://github.com/pwittchen/nox/blob/master/SPEC.md">specification</a>.</dd>
+        </dl>
+      </section>
+
+      <nav class="docs-end">
+        <a href="#top">↑ back to top</a>
+        <a href="https://github.com/pwittchen/nox/edit/master/website/docs.html">edit this page on GitHub</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="nav-brand" href="/p/nox/"><img src="../icon-rehfk1ak.png" alt="" width="22" height="22"><span>nox</span></a>
+        <p>A minimalistic, fast, native terminal for macOS. Free and open source.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="/p/nox/#download">Download</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/ROADMAP.md">Roadmap</a></li>
+          <li><a href="https://github.com/pwittchen/nox">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Docs</p>
+        <ul>
+          <li><a href="/p/nox/docs/">Documentation</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/SPEC.md">Specification</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/ARCH.md">Architecture</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/LICENSE">License</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="/p/horin/" target="_blank" rel="noopener">horin — calendar</a></li>
+          <li><a href="/p/nodio/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="/p/kayet/" target="_blank" rel="noopener">kayet — text editor</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+          <li><a href="/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+        </ul>
+        <p class="footer-title">For AI Agents</p>
+        <ul>
+          <li><a href="/p/nox/llms.txt">llms.txt</a></li>
+          <li><a href="/p/nox/llms-full.txt">llms-full.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <a href="https://wittchen.io" target="_blank" rel="noopener">Piotr Wittchen</a> · <a href="https://vcu.sh/" target="_blank" rel="noopener">VCU</a></span>
+      <span>made in Poland, Europe 🇵🇱 🇪🇺</span>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

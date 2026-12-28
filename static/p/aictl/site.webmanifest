@@ -1,0 +1,13 @@
+{
+  "name": "aictl",
+  "short_name": "aictl",
+  "description": "A native AI agent for your Mac and your terminal.",
+  "start_url": "/p/aictl/",
+  "display": "browser",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [
+    { "src": "/p/aictl/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/p/aictl/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

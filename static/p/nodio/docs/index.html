@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nodio docs — Markdown, formulas, charts, CLI, MCP and shortcuts</title>
+  <meta name="description" content="Documentation for nodio, the minimalistic note taking app for macOS: Markdown formatting, tasks, computed tables and formulas, charts, the nodio command line tool, the MCP server for AI agents, keyboard shortcuts and configuration.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nodio">
+  <meta property="og:title" content="nodio docs">
+  <meta property="og:description" content="Markdown formatting, formulas, charts, the nodio CLI, the MCP server and keyboard shortcuts of nodio, the minimalistic note taking app for macOS.">
+  <meta property="og:image" content="/p/nodio/og.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../favicon-m831mk6t.png">
+  <script
+    defer
+    data-website-id="dfid_0fthaHfn4V19GbJK9DPl7"
+    data-domain="getnodio.app"
+    src="https://datafa.st/js/script.cookieless.js">
+  </script>
+  <link rel="apple-touch-icon" href="../icon-ce6820gw.png">
+  <link rel="alternate" type="text/markdown" href="/p/nodio/llms-full.txt" title="llms-full.txt">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("nodio-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  
+  
+<link rel="stylesheet" crossorigin href="../docs-j77e4w7s.css"><script type="module" crossorigin src="../docs-kafwaadg.js"></script></head>
+<body class="docs-page">
+  <header class="nav">
+    <a class="nav-brand" href="/p/nodio/">
+      <img src="../icon-ce6820gw.png" alt="" width="22" height="22">
+      <span>nodio</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/p/nodio/#features">features</a>
+      <a class="nav-docs" href="/p/nodio/docs/" aria-current="page">docs</a>
+      <a href="/p/nodio/#download">download</a>
+      <a href="https://github.com/pwittchen/nodio" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+        <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="docs">
+    <button class="docs-menu" type="button" aria-expanded="false" aria-controls="docs-side"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg><span class="docs-menu-label">contents</span><span class="docs-menu-current"></span></button>
+
+    <aside class="docs-side" id="docs-side" aria-label="Documentation contents">
+      <label class="docs-filter">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.25"/><path d="M10.25 10.25 13.5 13.5"/></svg>
+        <input type="search" placeholder="Filter…" aria-label="Filter the contents" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <nav class="docs-toc">
+        <p class="docs-group">getting started</p>
+        <ul>
+          <li><a href="#install">Install &amp; update</a></li>
+          <li><a href="#workspace">Your workspace</a></li>
+          <li><a href="#window">The window</a></li>
+          <li><a href="#notes">Notes &amp; folders</a></li>
+          <li><a href="#links">Links between notes</a></li>
+          <li><a href="#daily">Daily notes &amp; templates</a></li>
+          <li><a href="#images">Images</a></li>
+        </ul>
+        <p class="docs-group">writing</p>
+        <ul>
+          <li><a href="#markdown">Markdown formatting</a></li>
+          <li><a href="#callouts">Callouts, footnotes &amp; more</a></li>
+          <li><a href="#front-matter">Title &amp; tags</a></li>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#editor">The editor</a></li>
+          <li><a href="#edit-in-preview">Editing in the preview</a></li>
+        </ul>
+        <p class="docs-group">tables &amp; formulas</p>
+        <ul>
+          <li><a href="#tables">Computed tables</a></li>
+          <li><a href="#directive">The table directive</a></li>
+          <li><a href="#values">Cell values</a></li>
+          <li><a href="#references">References</a></li>
+          <li><a href="#summary-rows">Summary rows</a></li>
+          <li><a href="#operators">Operators</a></li>
+          <li><a href="#functions">Functions</a></li>
+          <li><a href="#formats">Display formats</a></li>
+          <li><a href="#dropdowns">Dropdown columns</a></li>
+          <li><a href="#sparklines">Sparklines</a></li>
+          <li><a href="#inline-formulas">Inline formulas</a></li>
+          <li><a href="#table-preview">Tables in the preview</a></li>
+          <li><a href="#errors">Errors</a></li>
+        </ul>
+        <p class="docs-group">charts</p>
+        <ul>
+          <li><a href="#charts">Chart blocks</a></li>
+          <li><a href="#chart-keys">Chart keys</a></li>
+          <li><a href="#chart-types">Chart types</a></li>
+          <li><a href="#chart-examples">Examples</a></li>
+        </ul>
+        <p class="docs-group">presentations</p>
+        <ul>
+          <li><a href="#presentation">Presenting a note</a></li>
+          <li><a href="#presentation-slides">Slides &amp; steps</a></li>
+        </ul>
+        <p class="docs-group">transcription</p>
+        <ul>
+          <li><a href="#transcription">Recording a meeting</a></li>
+          <li><a href="#transcription-setup">Setting it up</a></li>
+          <li><a href="#transcripts">Transcripts</a></li>
+        </ul>
+        <p class="docs-group">finding things</p>
+        <ul>
+          <li><a href="#palette">Command palette</a></li>
+          <li><a href="#search">Search</a></li>
+          <li><a href="#home">Home &amp; library</a></li>
+          <li><a href="#git">Git</a></li>
+        </ul>
+        <p class="docs-group">command line</p>
+        <ul>
+          <li><a href="#cli">The nodio command</a></li>
+          <li><a href="#cli-commands">Commands</a></li>
+          <li><a href="#cli-examples">Examples</a></li>
+        </ul>
+        <p class="docs-group">ai agents</p>
+        <ul>
+          <li><a href="#mcp">MCP server</a></li>
+          <li><a href="#mcp-connect">Connecting a client</a></li>
+          <li><a href="#mcp-tools">Tools</a></li>
+          <li><a href="#mcp-safety">Safety</a></li>
+        </ul>
+        <p class="docs-group">reference</p>
+        <ul>
+          <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#config">config.toml</a></li>
+          <li><a href="#themes">Themes</a></li>
+          <li><a href="#files">Files &amp; privacy</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="docs-main" id="top">
+      <header class="docs-head">
+        <h1>Documentation</h1>
+        <p class="docs-lead">How to use nodio day to day: Markdown and tasks, tables that compute, charts, presentations, meeting transcripts, the <code>nodio</code> command, the MCP server for AI agents, and every shortcut. All examples can be pasted into a note as they are.</p>
+      </header>
+
+      <!-- ============================================================ getting started -->
+      <section class="doc" id="install">
+        <h2><a class="anchor" href="#install">Install &amp; update</a></h2>
+        <p>nodio runs on <strong>macOS 14 Sonoma or newer on Apple Silicon</strong>. It is free and open source (Apache License 2.0).</p>
+        <h3>Homebrew</h3>
+        <pre class="code" data-lang="sh"><code>brew install --cask pwittchen/tap/nodio</code></pre>
+        <p>This installs <code>nodio.app</code> and links the <a href="#cli"><code>nodio</code> command</a>.</p>
+        <h3>Disk image</h3>
+        <p>Download <a href="https://github.com/pwittchen/nodio/releases/latest/download/nodio-macos-aarch64.dmg" data-fast-goal="download_dmg" data-fast-goal-location="docs"><code>nodio-macos-aarch64.dmg</code></a> from the latest release and drag nodio into Applications. Releases are signed with a Developer ID and notarized by Apple. To get the command line tool, choose <strong>nodio → Install Command Line Tool…</strong>.</p>
+        <h3>Updates</h3>
+        <p>nodio looks for a new release on GitHub about 10 seconds after launch and once a day. A newer version is offered in a dialog: <strong>Update</strong> downloads it, checks its signature, replaces the app and restarts (the open note is saved first), <strong>Skip This Version</strong> stops offering it, <strong>Later</strong> asks again next time. <strong>nodio → Check for Updates…</strong> checks right away. Automatic checks can be turned off in Settings → General. With Homebrew, <code>brew upgrade --greedy</code> works too.</p>
+      </section>
+
+      <section class="doc" id="workspace">
+        <h2><a class="anchor" href="#workspace">Your workspace</a></h2>
+        <p>The <strong>workspace</strong> is the folder your notes live in. Everything nodio shows is a file under it. On first launch a welcome sheet offers <strong>Choose Folder…</strong>, or <strong>Create <code>~/.nodio/workspace</code></strong> with a <code>Welcome.md</code> note that demonstrates checkboxes, computed tables and every chart type: a good place to start.</p>
+        <p>Switch workspaces any time with <kbd>⌘⇧O</kbd>, Settings → General, or the workspace name in the sidebar footer, which also lists the last five. An existing folder works fine, including an Obsidian vault or a git repository of Markdown files.</p>
+        <p class="docs-note">nodio writes nothing into the workspace except notes, folders and <code>.img/</code> folders. Pinned notes, expanded folders, caches and the search index live in <code>~/.nodio/</code>, so a notes repository never gets app noise committed.</p>
+      </section>
+
+      <section class="doc" id="window">
+        <h2><a class="anchor" href="#window">The window</a></h2>
+        <p>Three regions, left to right: the <strong>sidebar</strong> (<kbd>⌘\</kbd>), the <strong>editor</strong> and the <strong>preview</strong>.</p>
+        <ul class="docs-list">
+          <li><strong>One at a time</strong> (default): the main area shows either the editor or the preview. <kbd>⌘⇧P</kbd> shows the preview, <kbd>⌘E</kbd> the editor; each pane picks up where the other was scrolled.</li>
+          <li><strong>Side by side</strong>: turn on Settings → Editor → side by side (<code>[ui] side_by_side = true</code>). The preview takes the right half; drag the divider to resize. <kbd>⌘E</kbd> is then <strong>read mode</strong>: the preview alone, handy for dashboards.</li>
+          <li><strong>Focus mode</strong> (<kbd>⌘⇧J</kbd>) hides the sidebar and the title bar; <kbd>Esc</kbd> leaves it.</li>
+          <li><strong>Note panel</strong> (<kbd>⌘⌥\</kbd>, hidden by default) opens at the right edge: the note's outline, open tasks, links in both directions, git history (click a commit to see that version) and word count, reading time and dates.</li>
+          <li>The arrows in the title bar widen the editor or the preview from the readable column to the full pane.</li>
+          <li>The title bar also holds the breadcrumb of the open note, back / forward (<kbd>⌘[</kbd> / <kbd>⌘]</kbd>), the command palette, pin, appearance, the preview toggle, <a href="#presentation">presentation</a>, <a href="#transcription">recording</a> (when transcription is on), insert image and Settings.</li>
+        </ul>
+        <p>Closing the window keeps nodio running in the Dock (with the MCP server and the file watcher); <kbd>⌘Q</kbd> quits.</p>
+      </section>
+
+      <section class="doc" id="notes">
+        <h2><a class="anchor" href="#notes">Notes &amp; folders</a></h2>
+        <p>A note is a <code>.md</code> file; folders are plain directories and the only structure. The sidebar lists folders first, then notes, by <strong>title</strong>: the front matter <code>title:</code>, else the first <code># heading</code>, else the file name.</p>
+        <ul class="docs-list">
+          <li><kbd>⌘N</kbd> creates <code>Untitled.md</code> in the selected folder with a <code>#&nbsp;</code> ready. Type a heading and, once you pause, the file is renamed after it (<code>[notes] rename_from_title</code>).</li>
+          <li><kbd>⌘⇧N</kbd> creates a folder. Rename with a double-click or <kbd>↵</kbd>, move by drag and drop, delete to the macOS Trash (with Undo).</li>
+          <li><strong>Autosave</strong> writes 600 ms after you stop typing, when you switch notes and on quit. Writes are atomic. With <code>[notes] autosave = false</code>, <kbd>⌘S</kbd> saves.</li>
+          <li>Changed by another editor or a <code>git pull</code>? A clean note reloads silently; one with unsaved edits shows <strong>Changed on disk — Reload / Keep mine</strong>.</li>
+          <li><strong>Pin</strong> notes (<kbd>⌘⇧D</kbd>) to keep them at the top of the sidebar; drag to reorder.</li>
+          <li>Links to other <code>.md</code> files open them in nodio; web links open in the browser.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="links">
+        <h2><a class="anchor" href="#links">Links between notes</a></h2>
+        <p>Links between notes are ordinary relative Markdown links, so they work on GitHub and in any editor too.</p>
+        <ul class="docs-list">
+          <li>Type <code>[[</code> and part of a title: pick a note to insert <code>[Budget](../work/Budget.md)</code>, relative to the open note.</li>
+          <li>The preview ends with <strong>Linked from</strong>: every note linking to the open one, with the line that does. Click one to open it.</li>
+          <li>Renaming or moving a note or a folder rewrites the links to it in other notes, and the moved notes' own relative links. Only the link targets change; a toast says how many notes were updated. Turn it off with <code>[notes] update_links = false</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="daily">
+        <h2><a class="anchor" href="#daily">Daily notes &amp; templates</a></h2>
+        <ul class="docs-list">
+          <li><strong>Open Today’s Note</strong> (<kbd>⌘⇧T</kbd>, File menu, palette) opens <code>Daily/2026-12-08.md</code>, creating it on the first call of the day. The folder is <code>[notes] daily_folder</code>.</li>
+          <li>A <strong>template</strong> is any note in the <code>Templates</code> folder (<code>[notes] templates_folder</code>). <strong>New Note from Template…</strong> lists them and creates a note in the selected folder, named after its heading.</li>
+          <li>A new daily note starts from <code>Templates/Daily.md</code> when it exists, else from a <code># date</code> heading. A note named as a date keeps its file name when you edit its heading, so the same note opens all day.</li>
+          <li>Placeholders: <code>{{date}}</code> (<code>YYYY-MM-DD</code>), <code>{{time}}</code> (<code>HH:MM</code>) and <code>{{title}}</code> (the date for a daily note, empty otherwise, so you type the title). Checkboxes in templates don't count as tasks.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="images">
+        <h2><a class="anchor" href="#images">Images</a></h2>
+        <p>Paste an image (<kbd>⌘V</kbd>), drop it from Finder or a browser, or use the image icon in the title bar. It is copied into a <code>.img/</code> folder next to the note and linked at the cursor:</p>
+        <pre class="code" data-lang="md"><code>![](.img/lisbon-20261012-184502.png)</code></pre>
+        <p>PNG, JPEG, GIF, WebP, SVG and HEIC (converted to JPEG) are supported. Moving a note to another folder moves its images along and rewrites the paths. <strong>Clean Up Unused Images…</strong> in the palette finds images no note uses, and <strong>Download Remote Images</strong> copies a note's <code>https://</code> images into <code>.img/</code>.</p>
+      </section>
+
+      <!-- ============================================================ writing -->
+      <section class="doc" id="markdown">
+        <h2><a class="anchor" href="#markdown">Markdown formatting</a></h2>
+        <p>nodio reads CommonMark plus GitHub Flavored Markdown, so a note looks the same on GitHub as in the preview.</p>
+        <table class="docs-table docs-md">
+          <thead><tr><th>You write</th><th>You get</th></tr></thead>
+          <tbody>
+            <tr><td><code># Title</code>, <code>## Section</code> … <code>######</code></td><td>Headings; jump between them with <kbd>⌘⇧R</kbd></td></tr>
+            <tr><td><code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code></td><td><strong>bold</strong>, <em>italic</em>, <s>strike</s> (<kbd>⌘B</kbd>, <kbd>⌘I</kbd>, <kbd>⌘⇧X</kbd>)</td></tr>
+            <tr><td><code>==highlight==</code></td><td><mark>highlight</mark> (<kbd>⌘⇧M</kbd>)</td></tr>
+            <tr><td><code>`code`</code></td><td>Inline code (<kbd>⌘⇧C</kbd>); <code>`=…`</code> is an <a href="#inline-formulas">inline formula</a></td></tr>
+            <tr><td><code>- item</code>, <code>1. item</code></td><td>Bullet and numbered lists; indent to nest</td></tr>
+            <tr><td><code>- [ ] todo</code>, <code>- [x] done</code></td><td>Clickable <a href="#tasks">tasks</a></td></tr>
+            <tr><td><code>&gt; quote</code></td><td>Block quote; <code>&gt; [!NOTE]</code> makes a <a href="#callouts">callout</a></td></tr>
+            <tr><td><code>[text](https://…)</code>, <code>[Plan](work/Plan.md)</code></td><td>Links; relative <code>.md</code> links open the note</td></tr>
+            <tr><td><code>https://…</code>, <code>www.…</code></td><td>Bare URLs are links too</td></tr>
+            <tr><td><code>![alt](.img/photo.png)</code></td><td>An <a href="#images">image</a></td></tr>
+            <tr><td><code>```js</code> … <code>```</code></td><td>Code block with light highlighting; <code>```chart</code> draws a <a href="#charts">chart</a></td></tr>
+            <tr><td><code>| a | b |</code></td><td>Tables, which can <a href="#tables">compute</a></td></tr>
+            <tr><td><code>---</code></td><td>A divider</td></tr>
+            <tr><td><code>text[^1]</code> + <code>[^1]: note</code></td><td>Footnotes</td></tr>
+          </tbody>
+        </table>
+        <p>A short note using most of it:</p>
+        <pre class="code" data-lang="md"><code># Lisbon
+
+Trip with **Anna**, 12–16 October. See [the budget](../work/Q4 Budget.md).
+
+## Packing
+- [x] passport
+- [ ] adapter
+- [ ] sunscreen
+
+&gt; [!TIP]
+&gt; Tram 28 is fastest before 9 am.
+
+| Day | Plan              |
+|-----|-------------------|
+| Mon | Alfama, Belém[^1] |
+
+[^1]: Pastéis de Belém opens at 8.</code></pre>
+      </section>
+
+      <section class="doc" id="callouts">
+        <h2><a class="anchor" href="#callouts">Callouts, footnotes &amp; more</a></h2>
+        <p><strong>Callouts</strong> are GitHub-style quotes with a type on their first line: <code>[!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code> and <code>[!CAUTION]</code>. Insert one from the slash menu (<code>/callout</code>).</p>
+        <pre class="code" data-lang="md"><code>&gt; [!WARNING]
+&gt; Renew the domain before 15 December.</code></pre>
+        <p><strong>Emoji</strong>: type <code>:</code> and a shortcode (<code>:tada</code>, <code>:+1</code>, or <code>:party</code> by description) to pick one, or type a whole <code>:rocket:</code>. The note stores the character itself, so it renders everywhere.</p>
+        <p><strong>Math</strong> written as <code>$…$</code> is shown as written. <strong>HTML</strong> in notes is sanitized, and scripts never run.</p>
+      </section>
+
+      <section class="doc" id="front-matter">
+        <h2><a class="anchor" href="#front-matter">Title &amp; tags</a></h2>
+        <p>Front matter is optional. When a note starts with a YAML block, nodio reads only <code>title</code> and <code>tags</code>, hides the block in the preview and keeps it byte for byte.</p>
+        <pre class="code" data-lang="md"><code>---
+title: Q4 Budget
+tags: [work, finance]
+---
+
+# Q4 Budget</code></pre>
+        <p>Tags show in the library and can be searched with <code>#finance</code> or <code>tag:finance</code>, or listed with <code>nodio list --tag finance</code>.</p>
+      </section>
+
+      <section class="doc" id="tasks">
+        <h2><a class="anchor" href="#tasks">Tasks</a></h2>
+        <p>Any list item starting with <code>[ ]</code> or <code>[x]</code> is a task (<code>- [ ]</code>, <code>* [x]</code>, <code>1. [ ]</code>). In the preview it is a real checkbox: clicking it rewrites that one line, as an undoable edit, and saves at once.</p>
+        <ul class="docs-list">
+          <li><kbd>⌘L</kbd> in the editor cycles the current line(s): <code>text</code> → <code>- text</code> → <code>- [ ] text</code> → <code>- [x] text</code>.</li>
+          <li>Done tasks are struck through (<code>[ui] strike_done_tasks</code>).</li>
+          <li>A table cell holding just <code>[ ]</code> or <code>[x]</code> is a checkbox too, and counts as FALSE / TRUE in <a href="#functions">formulas</a> such as <code>CHECKED</code> and <code>PROGRESS</code>.</li>
+          <li>The <strong>Tasks</strong> widget on the <a href="#home">home screen</a> collects open tasks from every note, with a filter by note. Checking one there updates its file.</li>
+          <li>From a terminal: <code>nodio tasks</code> and <code>nodio toggle &lt;note&gt; &lt;line&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="editor">
+        <h2><a class="anchor" href="#editor">The editor</a></h2>
+        <p>The source is always Markdown text, in a readable column of about 72 characters, in SF Mono by default. <strong>Smart Markdown</strong> (Settings → Editor) helps without hiding anything:</p>
+        <ul class="docs-list">
+          <li><kbd>↵</kbd> continues lists, numbered lists (renumbered), task lists and quotes; <kbd>↵</kbd> on an empty item ends the list.</li>
+          <li>Pasting a URL over selected text makes a link.</li>
+          <li><strong>Slash menu</strong>: <code>/</code> at the start of an empty line inserts a heading, list, task list, quote, code block, divider, <strong>table</strong>, <strong>chart</strong>, image, callout or emoji. <kbd>Esc</kbd> or a space keeps the <code>/</code>.</li>
+          <li><strong>Tables</strong>: <kbd>Tab</kbd> / <kbd>⇧Tab</kbd> move between cells (<kbd>Tab</kbd> in the last cell adds a row), <kbd>↵</kbd> goes down a row, <kbd>⌥↑</kbd> / <kbd>⌥↓</kbd> move the row, <kbd>⌥⇧←</kbd> / <kbd>⌥⇧→</kbd> move the column. The table is realigned when you leave it. <kbd>⌘⌥T</kbd> inserts a new one.</li>
+          <li><strong>Formula help</strong>: in a cell starting with <code>=</code>, completion offers functions, <code>[Column]</code> names and table ids, and the current value shows faintly at the end of the line.</li>
+          <li><kbd>⌘F</kbd> / <kbd>⌘⌥F</kbd> find and replace, with case, regex and whole-word options.</li>
+          <li>Spell check (prose only), vim keys, line numbers and the font are in Settings.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="edit-in-preview">
+        <h2><a class="anchor" href="#edit-in-preview">Editing in the preview</a></h2>
+        <p>Everything in the rendered note can be edited where you see it. It is on by default; Settings → Editor → <strong>Edit in the preview</strong> (<code>[ui] preview_editing</code>) turns it off.</p>
+        <ul class="docs-list">
+          <li>Click a paragraph, heading, list item, quote, code block, chart, rule or HTML block: it turns into a text box with <strong>its Markdown lines</strong>. <kbd>⌘↵</kbd> or a click elsewhere applies, <kbd>Esc</kbd> cancels, emptying the box removes the block.</li>
+          <li>Click a table cell to edit its value or formula in place; <kbd>Tab</kbd> / <kbd>⇧Tab</kbd> move to the next / previous cell. The pencil in a table's toolbar opens the whole table, directive included.</li>
+          <li>Click below the last block to add text at the end of the note.</li>
+          <li>Only those lines change, as one undoable edit, saved at once. Links, checkboxes and the toolbars keep their own clicks; <kbd>⌥</kbd>-click reveals a block's source in the editor.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================ tables & formulas -->
+      <section class="doc" id="tables">
+        <h2><a class="anchor" href="#tables">Computed tables</a></h2>
+        <p>Any table can compute. A cell that starts with <code>=</code> holds a <strong>formula</strong>: the file keeps the formula, the preview shows its value (hover the value to see the formula). On GitHub or in any other editor it is still an ordinary table.</p>
+        <pre class="code" data-lang="md"><code>| Item   | Price | Qty | Total              |
+|--------|------:|----:|-------------------:|
+| Coffee | 3.5   | 2   | =[@Price] * [@Qty] |
+| Bagel  | 2.25  | 3   | =[@Price] * [@Qty] |
+| Juice  | 4     | 1   | =[@Price] * [@Qty] |
+| Total  |       |     | =SUM([Total])      |</code></pre>
+        <p>The preview shows <code>7</code>, <code>6.75</code>, <code>4</code> and <code>17.75</code> in the Total column. Values are worked out every time the note renders; nothing is stored anywhere else.</p>
+      </section>
+
+      <section class="doc" id="directive">
+        <h2><a class="anchor" href="#directive">The table directive</a></h2>
+        <p>An optional HTML comment right above a table (blank lines in between are fine) names it and sets how it looks. Other Markdown viewers don't show it.</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=expenses format="Amount: 0.00 €; Share: 0%" --&gt;
+| Month | Category | Amount         | Share                    |
+|-------|----------|---------------:|-------------------------:|
+| Jan   | Rent     | 1200           | =[@Amount]/SUM([Amount]) |
+| Jan   | Food     | 430.5          | =[@Amount]/SUM([Amount]) |
+| Total |          | =SUM([Amount]) |                          |</code></pre>
+        <table class="docs-table">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>The table's name: letters, digits, <code>_</code> and <code>-</code>, unique in the note. Needed when a chart, an inline formula or another table refers to it. Without one, tables are <code>table1</code>, <code>table2</code>… by position, which breaks when you add a table above.</td></tr>
+            <tr><td><code>format</code></td><td>Column formats as <code>Column: pattern</code> pairs separated by <code>;</code> (see <a href="#formats">Display formats</a>). Quote the value.</td></tr>
+            <tr><td><code>options</code></td><td><a href="#dropdowns">Dropdown columns</a>: <code>Column: option, option</code> pairs separated by <code>;</code>.</td></tr>
+          </tbody>
+        </table>
+        <p>nodio writes the comment itself only when it has to, for example when you insert a chart for a table without an <code>id</code> or pick a format from the preview. Unknown attributes are kept as they are.</p>
+      </section>
+
+      <section class="doc" id="values">
+        <h2><a class="anchor" href="#values">Cell values</a></h2>
+        <table class="docs-table">
+          <thead><tr><th>You write</th><th>nodio reads</th></tr></thead>
+          <tbody>
+            <tr><td><code>1200</code>, <code>-3.5</code>, <code>1,234.56</code></td><td>Numbers. By default <code>,</code> groups thousands and <code>.</code> is the decimal point (Settings → Sheets); spaces and <code>'</code> always group.</td></tr>
+            <tr><td><code>€12</code>, <code>12 zł</code>, <code>$5</code>, <code>40 PLN</code></td><td>Numbers; the currency is ignored.</td></tr>
+            <tr><td><code>15%</code></td><td>The number 0.15.</td></tr>
+            <tr><td><code>[x]</code>, <code>true</code>, <code>yes</code>, <code>✓</code></td><td>TRUE (a checkbox for <code>[x]</code>)</td></tr>
+            <tr><td><code>[ ]</code>, <code>false</code>, <code>no</code></td><td>FALSE (a checkbox for <code>[ ]</code>)</td></tr>
+            <tr><td><code>2026-03-31</code>, <code>2026-03-31 14:30</code></td><td>Dates (ISO format only).</td></tr>
+            <tr><td>anything else / nothing</td><td>Text / blank.</td></tr>
+          </tbody>
+        </table>
+        <p>Formatting is ignored when reading a value: <code>**12**</code> is the number 12. Type numbers plainly and put currencies and units in the <a href="#formats">format</a>, so they stay numbers.</p>
+      </section>
+
+      <section class="doc" id="references">
+        <h2><a class="anchor" href="#references">References</a></h2>
+        <p>Data rows are numbered from 1 (the header row doesn't count); columns are lettered A, B, C… from the left. Header names are better than letters: they keep working when you reorder columns.</p>
+        <table class="docs-table">
+          <thead><tr><th>Form</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>[Amount]</code></td><td>The whole Amount column, by header name (case doesn't matter)</td></tr>
+            <tr><td><code>[@Amount]</code>, <code>@C</code></td><td>That column's cell in the formula's own row</td></tr>
+            <tr><td><code>C</code>, <code>C:C</code></td><td>The whole column C</td></tr>
+            <tr><td><code>C2</code></td><td>Column C, data row 2</td></tr>
+            <tr><td><code>B2:D5</code></td><td>The rectangle from B2 to D5</td></tr>
+            <tr><td><code>expenses![Amount]</code>, <code>expenses!C2</code>, <code>table2!C:C</code></td><td>The same, in another table of this note</td></tr>
+          </tbody>
+        </table>
+        <p>Another table of the same note, by its <code>id</code>:</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=rates --&gt;
+| Currency | Rate |
+|----------|-----:|
+| EUR      | 4.30 |
+| USD      | 3.95 |
+
+| Invoice | Amount | Currency | In PLN                                                           |
+|---------|-------:|----------|-----------------------------------------------------------------:|
+| #101    | 250    | EUR      | =[@Amount] * LOOKUP([@Currency], rates![Currency], rates![Rate]) |
+| #102    | 400    | USD      | =[@Amount] * LOOKUP([@Currency], rates![Currency], rates![Rate]) |</code></pre>
+        <p>Formulas can't reach into other notes; keep the tables that work together in one note.</p>
+      </section>
+
+      <section class="doc" id="summary-rows">
+        <h2><a class="anchor" href="#summary-rows">Summary rows</a></h2>
+        <p>A whole column (<code>[Amount]</code>, <code>C</code>) covers every data row <strong>except the summary rows</strong> at the bottom: rows where every filled cell after the label is a formula and at least one of them aggregates a whole column. So footer rows never count each other:</p>
+        <pre class="code" data-lang="md"><code>| Runner | Time (min)         |
+|--------|-------------------:|
+| Ana    | 24.5               |
+| Ben    | 27                 |
+| Chloe  | 22.75              |
+| Total  | =SUM([Time (min)]) |
+| Avg    | =AVG([Time (min)]) |
+| Best   | =MIN([Time (min)]) |</code></pre>
+        <p><code>Avg</code> is the average of the three runners only. An explicit range like <code>B1:B10</code> always means exactly those cells. A data row summing its own column is a circular reference (<code>#CYCLE!</code>).</p>
+      </section>
+
+      <section class="doc" id="operators">
+        <h2><a class="anchor" href="#operators">Operators</a></h2>
+        <table class="docs-table">
+          <thead><tr><th>Operator</th><th>Example</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td><code>+ - * /</code></td><td><code>=[@Price] * [@Qty]</code></td><td>Arithmetic</td></tr>
+            <tr><td><code>^</code></td><td><code>=2 ^ 10</code></td><td>Power: 1024</td></tr>
+            <tr><td><code>%</code> after a number</td><td><code>=[@Price] * 20%</code></td><td>× 0.2</td></tr>
+            <tr><td><code>&amp;</code></td><td><code>=[@First] &amp; " " &amp; [@Last]</code></td><td>Joins text</td></tr>
+            <tr><td><code>= &lt;&gt; &lt; &lt;= &gt; &gt;=</code></td><td><code>=[@Score] &gt;= 50</code></td><td>TRUE or FALSE</td></tr>
+            <tr><td><code>( )</code></td><td><code>=([@A] + [@B]) / 2</code></td><td>Grouping</td></tr>
+          </tbody>
+        </table>
+        <p>Text goes in double quotes (<code>"Food"</code>); <code>TRUE</code> and <code>FALSE</code> are booleans. Date − date gives days; date ± number gives a date:</p>
+        <pre class="code" data-lang="md"><code>| Task    | Start      | Due        | Days               | Reminder    |
+|---------|------------|------------|-------------------:|-------------|
+| Report  | 2026-03-02 | 2026-03-20 | =[@Due] - [@Start] | =[@Due] - 3 |
+| Release | 2026-04-01 | 2026-04-15 | =[@Due] - [@Start] | =[@Due] - 3 |</code></pre>
+      </section>
+
+      <section class="doc" id="functions">
+        <h2><a class="anchor" href="#functions">Functions</a></h2>
+        <p>Function names are case-insensitive. Aggregates skip blanks and text; arithmetic treats a blank as 0.</p>
+        <table class="docs-table docs-fns">
+          <thead><tr><th>Function</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="2">Aggregates</td></tr>
+            <tr><td><code>SUM(range, …)</code></td><td>Sum of the numbers</td></tr>
+            <tr><td><code>AVG(…)</code>, <code>AVERAGE(…)</code></td><td>Average</td></tr>
+            <tr><td><code>MIN(…)</code>, <code>MAX(…)</code></td><td>Smallest / largest number (0 when there are none)</td></tr>
+            <tr><td><code>MEDIAN(…)</code>, <code>PRODUCT(…)</code>, <code>STDEV(…)</code></td><td>Median, product, sample standard deviation</td></tr>
+            <tr><td><code>COUNT(…)</code>, <code>COUNTA(…)</code>, <code>COUNTBLANK(…)</code></td><td>Numeric / non-blank / blank cells</td></tr>
+            <tr class="group"><td colspan="2">Conditional</td></tr>
+            <tr><td><code>COUNTIF(range, criterion)</code></td><td>Cells that match</td></tr>
+            <tr><td><code>SUMIF(range, criterion[, sum_range])</code></td><td>Sum of <code>sum_range</code> where <code>range</code> matches</td></tr>
+            <tr><td><code>AVGIF(range, criterion[, avg_range])</code></td><td>Average of <code>avg_range</code> where <code>range</code> matches</td></tr>
+            <tr class="group"><td colspan="2">Tasks</td></tr>
+            <tr><td><code>CHECKED(range)</code></td><td>Checked boxes / TRUE values</td></tr>
+            <tr><td><code>PROGRESS(range)</code></td><td>Checked ÷ non-blank, as a percent</td></tr>
+            <tr class="group"><td colspan="2">Math</td></tr>
+            <tr><td><code>ROUND(x[, digits])</code></td><td>Round half away from zero</td></tr>
+            <tr><td><code>FLOOR(x[, sig])</code>, <code>CEIL(x[, sig])</code></td><td>Down / up to a multiple (default 1)</td></tr>
+            <tr><td><code>ABS</code>, <code>SQRT</code>, <code>POW(x, y)</code>, <code>MOD(x, d)</code></td><td>Absolute value, square root, power, remainder</td></tr>
+            <tr class="group"><td colspan="2">Logic</td></tr>
+            <tr><td><code>IF(condition, then[, else])</code></td><td><code>then</code> when true, else <code>else</code> (blank when omitted)</td></tr>
+            <tr><td><code>AND</code>, <code>OR</code>, <code>NOT</code>, <code>ISBLANK</code></td><td>Boolean logic</td></tr>
+            <tr><td><code>IFERROR(value, fallback)</code></td><td><code>fallback</code> when <code>value</code> is an error</td></tr>
+            <tr class="group"><td colspan="2">Text</td></tr>
+            <tr><td><code>CONCAT(…)</code>, <code>LEN</code></td><td>Join texts; length</td></tr>
+            <tr><td><code>UPPER</code>, <code>LOWER</code>, <code>TRIM</code></td><td>Case and spaces</td></tr>
+            <tr><td><code>LEFT(text[, n])</code>, <code>RIGHT(text[, n])</code></td><td>First / last characters (default 1)</td></tr>
+            <tr class="group"><td colspan="2">Dates</td></tr>
+            <tr><td><code>TODAY()</code>, <code>NOW()</code></td><td>Current date / date and time</td></tr>
+            <tr><td><code>DATE(y, m, d)</code>, <code>DAYS(end, start)</code></td><td>A date from parts; days between</td></tr>
+            <tr><td><code>YEAR</code>, <code>MONTH</code>, <code>DAY</code>, <code>WEEKDAY(date[, type])</code></td><td>Parts of a date; weekday type 1 Sunday = 1, 2 Monday = 1, 3 Monday = 0</td></tr>
+            <tr class="group"><td colspan="2">Lookup &amp; charts</td></tr>
+            <tr><td><code>LOOKUP(value, search, result)</code></td><td>The result at the first exact match</td></tr>
+            <tr><td><code>SPARK(range)</code></td><td>A tiny line chart in the cell (see <a href="#sparklines">Sparklines</a>)</td></tr>
+          </tbody>
+        </table>
+        <p>Criteria work like in Excel: <code>"&gt;100"</code>, <code>"&lt;=0"</code>, <code>"&lt;&gt;Food"</code>, <code>"Food"</code> (case-insensitive), <code>TRUE</code>.</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=spend --&gt;
+| Date       | Category | Amount |
+|------------|----------|-------:|
+| 2026-03-01 | Food     | 42     |
+| 2026-03-03 | Travel   | 180    |
+| 2026-03-05 | Food     | 18.5   |
+
+| Question          | Answer                                           |
+|-------------------|--------------------------------------------------|
+| Spent on food     | =SUMIF(spend![Category], "Food", spend![Amount]) |
+| Purchases over 50 | =COUNTIF(spend![Amount], "&gt;50")                  |
+| Ending in         | =DAYS(DATE(2026, 12, 31), TODAY()) &amp; " days"     |</code></pre>
+        <p>A checklist with a progress bar; click the boxes and the bar moves:</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table format="Done: bar" --&gt;
+| Step     | Done              |
+|----------|-------------------|
+| Design   | [x]               |
+| Build    | [x]               |
+| Test     | [ ]               |
+| Progress | =PROGRESS([Done]) |</code></pre>
+      </section>
+
+      <section class="doc" id="formats">
+        <h2><a class="anchor" href="#formats">Display formats</a></h2>
+        <p>Formats change only how a number looks, never its value. Set them in the directive's <code>format</code>, or from a column header in the preview (Format).</p>
+        <table class="docs-table">
+          <thead><tr><th>Pattern</th><th>Value</th><th>Shows</th></tr></thead>
+          <tbody>
+            <tr><td><code>0</code> / <code>0.00</code></td><td>1234.567</td><td>1,235 / 1,234.57</td></tr>
+            <tr><td><code>#</code></td><td>1234.567</td><td>automatic</td></tr>
+            <tr><td><code>0%</code> / <code>0.0%</code></td><td>0.256</td><td>26% / 25.6%</td></tr>
+            <tr><td><code>0.00 €</code>, <code>$0</code></td><td>12.5</td><td>12.50 €, $13</td></tr>
+            <tr><td><code>0 km</code>, <code>0.0 h</code></td><td>7.4</td><td>7 km, 7.4 h</td></tr>
+            <tr><td><code>date:YYYY-MM-DD</code>, <code>date:D MMM YYYY</code></td><td>2026-03-31</td><td>2026-03-31, 31 Mar 2026</td></tr>
+            <tr><td><code>bar</code></td><td>0.6</td><td>a thin progress bar with 60%</td></tr>
+          </tbody>
+        </table>
+        <p>Date tokens: <code>YYYY YY MMMM MMM MM M DD D HH H mm ss</code>. Without a format, integers show as they are, other numbers with up to 4 decimals, and <code>PROGRESS(…)</code> as a percent.</p>
+      </section>
+
+      <section class="doc" id="dropdowns">
+        <h2><a class="anchor" href="#dropdowns">Dropdown columns</a></h2>
+        <p>Like Notion's select: the directive's <code>options</code> lists a column's choices, and its cells show as colored tags you click to change.</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=tasks options="Status: Todo, Doing=blue, Done=green; Priority: Low, High=red" --&gt;
+| Task          | Status | Priority |
+|---------------|--------|----------|
+| Write release | Doing  | High     |
+| Update docs   | Todo   | Low      |</code></pre>
+        <ul class="docs-list">
+          <li>Colors: <code>gray</code>, <code>brown</code>, <code>orange</code>, <code>yellow</code>, <code>green</code>, <code>blue</code>, <code>purple</code>, <code>pink</code>, <code>red</code>. Options without one take a chart color by position.</li>
+          <li>Click a cell to pick, find or add an option; a new one is appended to <code>options</code>. <strong>Clear</strong> empties the cell.</li>
+          <li>Cells keep the option as plain text, so formulas (<code>=COUNTIF([Status], "Done")</code>), filters, grouping and GitHub all see the value.</li>
+          <li>From a column header: <strong>Turn into dropdown</strong> (seeded from the column's values), <strong>Edit options…</strong>, a color per option, or <strong>Remove dropdown</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="sparklines">
+        <h2><a class="anchor" href="#sparklines">Sparklines</a></h2>
+        <p><code>=SPARK(…)</code> draws a tiny line chart inside a cell; its value is the last number. Down a column use <code>=SPARK(B1:B12)</code>, across a row <code>=SPARK([@Jan]:[@Dec])</code>:</p>
+        <pre class="code" data-lang="md"><code>| Metric  | Jan | Feb | Mar | Apr | Trend                 |
+|---------|----:|----:|----:|----:|-----------------------|
+| Revenue | 120 | 135 | 160 | 150 | =SPARK([@Jan]:[@Apr]) |
+| Costs   | 90  | 95  | 99  | 110 | =SPARK([@Jan]:[@Apr]) |</code></pre>
+      </section>
+
+      <section class="doc" id="inline-formulas">
+        <h2><a class="anchor" href="#inline-formulas">Inline formulas</a></h2>
+        <p>Inline code starting with <code>=</code> in a paragraph shows its value. It can use any table of the note, by name:</p>
+        <pre class="code" data-lang="md"><code>We spent `=SUM(expenses![Amount])` in total,
+`=SUMIF(expenses![Category], "Food", expenses![Amount])` of it on food,
+across `=COUNTA(expenses![Month])` entries.</code></pre>
+        <p>A value from one column is shown in that column's format (<code>2,830.50 €</code>); counts such as <code>COUNT</code>, <code>COUNTIF</code> and <code>CHECKED</code> stay plain numbers. Turn inline formulas off in Settings → Sheets to show <code>`=…`</code> as code.</p>
+      </section>
+
+      <section class="doc" id="table-preview">
+        <h2><a class="anchor" href="#table-preview">Tables in the preview</a></h2>
+        <p>Most of the above can be done with clicks. Hover a table for its toolbar:</p>
+        <ul class="docs-list">
+          <li><strong>Add row</strong>: adds an empty row after the last data row, above the summary row.</li>
+          <li><strong>Σ Summary row</strong>: adds a <code>Total</code> row summing every numeric column, or removes it.</li>
+          <li><strong>Chart</strong>: inserts a <code>```chart</code> block below (and gives the table an <code>id</code>).</li>
+          <li><strong>Copy as CSV</strong> / <strong>Copy as Markdown</strong>: the computed values.</li>
+          <li><strong>Full width</strong>: lets a wide table span the preview; remembered per table.</li>
+        </ul>
+        <p>Hover a data row for <strong>Insert row below</strong> and <strong>Delete row</strong> at its right end (with editing in the preview on; <kbd>⌘Z</kbd> undoes either).</p>
+        <p>Click a column header for:</p>
+        <ul class="docs-list">
+          <li><strong>Calculate</strong>: None, Sum, Average, Min, Max, Count, Count non-empty, Median, Checked, Progress. Writes the formula into the summary row.</li>
+          <li><strong>Format</strong>: Automatic, Number, Percent, Currency…, Date, Progress bar. Written to the directive.</li>
+          <li><strong>Turn into dropdown</strong> (see <a href="#dropdowns">Dropdown columns</a>).</li>
+          <li><strong>Sort</strong>, <strong>Filter…</strong> and <strong>Group by</strong>: change only what the preview shows, never the file. Grouping shows one table per value, each with its own totals. <strong>Sort Table by Column</strong> in the palette rewrites the rows instead.</li>
+        </ul>
+        <p><strong>Export Table as CSV…</strong> (palette) saves the table under the cursor; <strong>Export as HTML… / PDF…</strong> saves the whole rendered note.</p>
+      </section>
+
+      <section class="doc" id="errors">
+        <h2><a class="anchor" href="#errors">Errors</a></h2>
+        <p>A formula that can't be computed shows a red badge; hover it to see why. The rest of the note still renders.</p>
+        <table class="docs-table">
+          <thead><tr><th>Error</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>#REF!</code></td><td>Unknown cell, column, header or table</td></tr>
+            <tr><td><code>#NAME?</code></td><td>Unknown function</td></tr>
+            <tr><td><code>#VALUE!</code></td><td>Wrong type, e.g. a number expected, text found</td></tr>
+            <tr><td><code>#DIV/0!</code></td><td>Division by zero</td></tr>
+            <tr><td><code>#CYCLE!</code></td><td>Circular reference, e.g. a data row summing its own column</td></tr>
+            <tr><td><code>#PARSE!</code></td><td>The formula can't be read (with the position)</td></tr>
+          </tbody>
+        </table>
+        <p>Wrap a formula in <code>IFERROR(…, "—")</code> to show something else. <code>nodio check &lt;note&gt;</code> lists every problem with its line. A <code>|</code> inside a cell, even in a formula's text, must be written as <code>\|</code>.</p>
+      </section>
+
+      <!-- ============================================================ charts -->
+      <section class="doc" id="charts">
+        <h2><a class="anchor" href="#charts">Chart blocks</a></h2>
+        <p>A chart is a fenced code block with <code>chart</code> after the backticks. Each line is a <code>key: value</code> pair; <code>#</code> starts a comment. The data comes from the <strong>computed</strong> values of a table in the same note, so formula columns can be charted. Summary rows are left out.</p>
+        <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=sales --&gt;
+| Month | Revenue | Costs |
+|-------|--------:|------:|
+| Jan   | 120     | 90    |
+| Feb   | 135     | 95    |
+| Mar   | 160     | 99    |
+| Apr   | 150     | 110   |
+| May   | 175     | 112   |
+| Jun   | 190     | 118   |
+
+```chart
+type: bar
+data: sales
+x: Month
+y: Revenue, Costs
+title: Revenue vs costs
+```</code></pre>
+        <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Revenue vs costs" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<text class="title" x="2" y="15" font-size="13" font-weight="600">Revenue vs costs</text>
+<g class="legend">
+<rect class="c1 fill" x="2" y="28" width="8" height="8" rx="2"/><text class="label" x="14" y="36">Revenue</text>
+<rect class="c2 fill" x="71.4" y="28" width="8" height="8" rx="2"/><text class="label" x="83.4" y="36">Costs</text>
+</g>
+<line class="grid" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="136" x2="632" y2="136" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="139.5" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="56" x2="632" y2="56" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="59.5" text-anchor="end">200</text>
+<rect class="c1 fill" x="43.68" y="120" width="34.2" height="96" rx="2" data-tip="Jan · Revenue: 120"/>
+<rect class="c2 fill" x="79.88" y="144" width="34.2" height="72" rx="2" data-tip="Jan · Costs: 90"/>
+<rect class="c1 fill" x="144.25" y="108" width="34.2" height="108" rx="2" data-tip="Feb · Revenue: 135"/>
+<rect class="c2 fill" x="180.45" y="140" width="34.2" height="76" rx="2" data-tip="Feb · Costs: 95"/>
+<rect class="c1 fill" x="244.81" y="88" width="34.2" height="128" rx="2" data-tip="Mar · Revenue: 160"/>
+<rect class="c2 fill" x="281.02" y="136.8" width="34.2" height="79.2" rx="2" data-tip="Mar · Costs: 99"/>
+<rect class="c1 fill" x="345.38" y="96" width="34.2" height="120" rx="2" data-tip="Apr · Revenue: 150"/>
+<rect class="c2 fill" x="381.58" y="128" width="34.2" height="88" rx="2" data-tip="Apr · Costs: 110"/>
+<rect class="c1 fill" x="445.95" y="76" width="34.2" height="140" rx="2" data-tip="May · Revenue: 175"/>
+<rect class="c2 fill" x="482.15" y="126.4" width="34.2" height="89.6" rx="2" data-tip="May · Costs: 112"/>
+<rect class="c1 fill" x="546.51" y="64" width="34.2" height="152" rx="2" data-tip="Jun · Revenue: 190"/>
+<rect class="c2 fill" x="582.72" y="121.6" width="34.2" height="94.4" rx="2" data-tip="Jun · Costs: 118"/>
+<line class="axis" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="78.88" y="231" text-anchor="middle">Jan</text>
+<text class="label" x="179.45" y="231" text-anchor="middle">Feb</text>
+<text class="label" x="280.02" y="231" text-anchor="middle">Mar</text>
+<text class="label" x="380.58" y="231" text-anchor="middle">Apr</text>
+<text class="label" x="481.15" y="231" text-anchor="middle">May</text>
+<text class="label" x="581.72" y="231" text-anchor="middle">Jun</text>
+</svg><figcaption>How nodio renders it. Hover the bars for exact values.</figcaption></figure>
+        <p>Charts are drawn as SVG in the theme's colors and follow light and dark. Hover for exact values; the chart's menu has <strong>Copy as PNG</strong>, <strong>Save as PNG…</strong>, <strong>Copy SVG</strong> and <strong>Full width</strong>. A mistake (an unknown column, no numbers…) shows a small error box naming it. On GitHub, the block reads as plain text.</p>
+      </section>
+
+      <section class="doc" id="chart-keys">
+        <h2><a class="anchor" href="#chart-keys">Chart keys</a></h2>
+        <table class="docs-table">
+          <thead><tr><th>Key</th><th>Values</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><td><code>type</code></td><td><code>bar</code>, <code>hbar</code>, <code>line</code>, <code>area</code>, <code>pie</code>, <code>donut</code>, <code>scatter</code></td><td><code>bar</code></td></tr>
+            <tr><td><code>data</code></td><td>Table <code>id</code> or <code>tableN</code></td><td>The nearest table above</td></tr>
+            <tr><td><code>x</code></td><td>Column for categories / x axis</td><td>First non-numeric column</td></tr>
+            <tr><td><code>y</code></td><td>One or more numeric columns, comma-separated</td><td>All numeric columns</td></tr>
+            <tr><td><code>group</code></td><td>Rows with the same <code>x</code>: <code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code>, <code>count</code>, <code>none</code></td><td><code>sum</code></td></tr>
+            <tr><td><code>stacked</code></td><td><code>true</code> / <code>false</code> (bar, area)</td><td><code>false</code></td></tr>
+            <tr><td><code>filter</code></td><td>One condition: <code>Category = Food</code>, <code>Amount &gt; 100</code> (also <code>&lt;&gt;</code>, <code>&gt;=</code>, <code>&lt;=</code>)</td><td>none</td></tr>
+            <tr><td><code>sort</code></td><td><code>x</code>, <code>y</code> (largest first), <code>none</code></td><td><code>none</code></td></tr>
+            <tr><td><code>limit</code></td><td>Keep the first N categories, after sorting</td><td>all</td></tr>
+            <tr><td><code>title</code></td><td>Chart title</td><td>none</td></tr>
+            <tr><td><code>height</code></td><td>Pixels, 120–600</td><td><code>240</code></td></tr>
+            <tr><td><code>legend</code></td><td><code>auto</code>, <code>top</code>, <code>bottom</code>, <code>none</code></td><td><code>auto</code></td></tr>
+            <tr><td><code>colors</code></td><td>Theme palette indices 1–8: <code>colors: 2, 5</code></td><td>in order</td></tr>
+            <tr><td><code>values</code>, <code>labels</code></td><td>Data typed in directly, without a table</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="chart-types">
+        <h2><a class="anchor" href="#chart-types">Chart types</a></h2>
+        <ul class="docs-list">
+          <li><code>bar</code>: vertical bars, side by side for several <code>y</code> columns, or on top of each other with <code>stacked: true</code>.</li>
+          <li><code>hbar</code>: horizontal bars, good for long category names.</li>
+          <li><code>line</code>, <code>area</code>: trends; <code>area</code> can be stacked.</li>
+          <li><code>pie</code>, <code>donut</code>: shares of a whole. Exactly one <code>y</code>; <code>x</code> gives the labels.</li>
+          <li><code>scatter</code>: points; <code>x</code> must be numeric.</li>
+        </ul>
+        <p>When <code>x</code> is a date column, the chart uses a time axis sorted by date.</p>
+        <div class="chart-gallery">
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Bar chart: Revenue, Costs by Month" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Revenue</text>
+<rect class="c2 fill" x="71.4" y="6" width="8" height="8" rx="2"/><text class="label" x="83.4" y="14">Costs</text>
+</g>
+<line class="grid" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="170.5" x2="632" y2="170.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="174" text-anchor="end">50</text>
+<line class="grid" x1="28.6" y1="125" x2="632" y2="125" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="128.5" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="79.5" x2="632" y2="79.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="83" text-anchor="end">150</text>
+<line class="grid" x1="28.6" y1="34" x2="632" y2="34" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="37.5" text-anchor="end">200</text>
+<rect class="c1 fill" x="43.68" y="106.8" width="34.2" height="109.2" rx="2" data-tip="Jan · Revenue: 120"/>
+<rect class="c2 fill" x="79.88" y="134.1" width="34.2" height="81.9" rx="2" data-tip="Jan · Costs: 90"/>
+<rect class="c1 fill" x="144.25" y="93.15" width="34.2" height="122.85" rx="2" data-tip="Feb · Revenue: 135"/>
+<rect class="c2 fill" x="180.45" y="129.55" width="34.2" height="86.45" rx="2" data-tip="Feb · Costs: 95"/>
+<rect class="c1 fill" x="244.81" y="70.4" width="34.2" height="145.6" rx="2" data-tip="Mar · Revenue: 160"/>
+<rect class="c2 fill" x="281.02" y="125.91" width="34.2" height="90.09" rx="2" data-tip="Mar · Costs: 99"/>
+<rect class="c1 fill" x="345.38" y="79.5" width="34.2" height="136.5" rx="2" data-tip="Apr · Revenue: 150"/>
+<rect class="c2 fill" x="381.58" y="115.9" width="34.2" height="100.1" rx="2" data-tip="Apr · Costs: 110"/>
+<rect class="c1 fill" x="445.95" y="56.75" width="34.2" height="159.25" rx="2" data-tip="May · Revenue: 175"/>
+<rect class="c2 fill" x="482.15" y="114.08" width="34.2" height="101.92" rx="2" data-tip="May · Costs: 112"/>
+<rect class="c1 fill" x="546.51" y="43.1" width="34.2" height="172.9" rx="2" data-tip="Jun · Revenue: 190"/>
+<rect class="c2 fill" x="582.72" y="108.62" width="34.2" height="107.38" rx="2" data-tip="Jun · Costs: 118"/>
+<line class="axis" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="78.88" y="231" text-anchor="middle">Jan</text>
+<text class="label" x="179.45" y="231" text-anchor="middle">Feb</text>
+<text class="label" x="280.02" y="231" text-anchor="middle">Mar</text>
+<text class="label" x="380.58" y="231" text-anchor="middle">Apr</text>
+<text class="label" x="481.15" y="231" text-anchor="middle">May</text>
+<text class="label" x="581.72" y="231" text-anchor="middle">Jun</text>
+</svg><figcaption><code>type: bar</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Horizontal bar chart: Amount by Category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<line class="grid" x1="47.2" y1="6" x2="47.2" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="47.2" y="231" text-anchor="middle">0</text>
+<line class="grid" x1="163.36" y1="6" x2="163.36" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="163.36" y="231" text-anchor="middle">50</text>
+<line class="grid" x1="279.52" y1="6" x2="279.52" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="279.52" y="231" text-anchor="middle">100</text>
+<line class="grid" x1="395.68" y1="6" x2="395.68" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="395.68" y="231" text-anchor="middle">150</text>
+<line class="grid" x1="511.84" y1="6" x2="511.84" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="511.84" y="231" text-anchor="middle">200</text>
+<line class="grid" x1="628" y1="6" x2="628" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="628" y="231" text-anchor="middle">250</text>
+<rect class="c1 fill" x="47.2" y="13.35" width="566.86" height="37.8" rx="2" data-tip="Travel · Amount: 244"/>
+<rect class="c1 fill" x="47.2" y="65.85" width="404.24" height="37.8" rx="2" data-tip="Food · Amount: 174"/>
+<rect class="c1 fill" x="47.2" y="118.35" width="220.7" height="37.8" rx="2" data-tip="Home · Amount: 95"/>
+<rect class="c1 fill" x="47.2" y="170.85" width="190.5" height="37.8" rx="2" data-tip="Fun · Amount: 82"/>
+<line class="axis" x1="47.2" y1="6" x2="47.2" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="39.2" y="35.75" text-anchor="end">Travel</text>
+<text class="label" x="39.2" y="88.25" text-anchor="end">Food</text>
+<text class="label" x="39.2" y="140.75" text-anchor="end">Home</text>
+<text class="label" x="39.2" y="193.25" text-anchor="end">Fun</text>
+</svg><figcaption><code>type: hbar</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Line chart: Revenue, Costs by Month" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Revenue</text>
+<rect class="c2 fill" x="71.4" y="6" width="8" height="8" rx="2"/><text class="label" x="83.4" y="14">Costs</text>
+</g>
+<line class="grid" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="170.5" x2="632" y2="170.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="174" text-anchor="end">50</text>
+<line class="grid" x1="28.6" y1="125" x2="632" y2="125" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="128.5" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="79.5" x2="632" y2="79.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="83" text-anchor="end">150</text>
+<line class="grid" x1="28.6" y1="34" x2="632" y2="34" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="37.5" text-anchor="end">200</text>
+<line class="axis" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<path class="c1 stroke" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="M28.6 106.8L149.28 93.15L269.96 70.4L390.64 79.5L511.32 56.75L632 43.1"/>
+<path class="c2 stroke" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="M28.6 134.1L149.28 129.55L269.96 125.91L390.64 115.9L511.32 114.08L632 108.62"/>
+<circle class="c1 fill" cx="28.6" cy="106.8" r="2.5" data-tip="Jan · Revenue: 120"/>
+<circle class="c1 fill" cx="149.28" cy="93.15" r="2.5" data-tip="Feb · Revenue: 135"/>
+<circle class="c1 fill" cx="269.96" cy="70.4" r="2.5" data-tip="Mar · Revenue: 160"/>
+<circle class="c1 fill" cx="390.64" cy="79.5" r="2.5" data-tip="Apr · Revenue: 150"/>
+<circle class="c1 fill" cx="511.32" cy="56.75" r="2.5" data-tip="May · Revenue: 175"/>
+<circle class="c1 fill" cx="632" cy="43.1" r="2.5" data-tip="Jun · Revenue: 190"/>
+<circle class="c2 fill" cx="28.6" cy="134.1" r="2.5" data-tip="Jan · Costs: 90"/>
+<circle class="c2 fill" cx="149.28" cy="129.55" r="2.5" data-tip="Feb · Costs: 95"/>
+<circle class="c2 fill" cx="269.96" cy="125.91" r="2.5" data-tip="Mar · Costs: 99"/>
+<circle class="c2 fill" cx="390.64" cy="115.9" r="2.5" data-tip="Apr · Costs: 110"/>
+<circle class="c2 fill" cx="511.32" cy="114.08" r="2.5" data-tip="May · Costs: 112"/>
+<circle class="c2 fill" cx="632" cy="108.62" r="2.5" data-tip="Jun · Costs: 118"/>
+<text class="label" x="28.6" y="231" text-anchor="start">Jan</text>
+<text class="label" x="149.28" y="231" text-anchor="middle">Feb</text>
+<text class="label" x="269.96" y="231" text-anchor="middle">Mar</text>
+<text class="label" x="390.64" y="231" text-anchor="middle">Apr</text>
+<text class="label" x="511.32" y="231" text-anchor="middle">May</text>
+<text class="label" x="632" y="231" text-anchor="end">Jun</text>
+</svg><figcaption><code>type: line</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Area chart: Revenue, Costs by Month" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Revenue</text>
+<rect class="c2 fill" x="71.4" y="6" width="8" height="8" rx="2"/><text class="label" x="83.4" y="14">Costs</text>
+</g>
+<line class="grid" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="170.5" x2="632" y2="170.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="174" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="125" x2="632" y2="125" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="128.5" text-anchor="end">200</text>
+<line class="grid" x1="28.6" y1="79.5" x2="632" y2="79.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="83" text-anchor="end">300</text>
+<line class="grid" x1="28.6" y1="34" x2="632" y2="34" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="37.5" text-anchor="end">400</text>
+<line class="axis" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<path class="c1 fill" fill-opacity="0.25" d="M28.6 161.4L149.28 154.57L269.96 143.2L390.64 147.75L511.32 136.38L632 129.55L632 216L511.32 216L390.64 216L269.96 216L149.28 216L28.6 216Z"/>
+<path class="c2 fill" fill-opacity="0.25" d="M28.6 120.45L149.28 111.35L269.96 98.16L390.64 97.7L511.32 85.42L632 75.86L632 129.55L511.32 136.38L390.64 147.75L269.96 143.2L149.28 154.57L28.6 161.4Z"/>
+<path class="c1 stroke" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="M28.6 161.4L149.28 154.57L269.96 143.2L390.64 147.75L511.32 136.38L632 129.55"/>
+<path class="c2 stroke" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="M28.6 120.45L149.28 111.35L269.96 98.16L390.64 97.7L511.32 85.42L632 75.86"/>
+<circle class="c1 fill" cx="28.6" cy="161.4" r="2.5" data-tip="Jan · Revenue: 120"/>
+<circle class="c1 fill" cx="149.28" cy="154.57" r="2.5" data-tip="Feb · Revenue: 135"/>
+<circle class="c1 fill" cx="269.96" cy="143.2" r="2.5" data-tip="Mar · Revenue: 160"/>
+<circle class="c1 fill" cx="390.64" cy="147.75" r="2.5" data-tip="Apr · Revenue: 150"/>
+<circle class="c1 fill" cx="511.32" cy="136.38" r="2.5" data-tip="May · Revenue: 175"/>
+<circle class="c1 fill" cx="632" cy="129.55" r="2.5" data-tip="Jun · Revenue: 190"/>
+<circle class="c2 fill" cx="28.6" cy="120.45" r="2.5" data-tip="Jan · Costs: 90"/>
+<circle class="c2 fill" cx="149.28" cy="111.35" r="2.5" data-tip="Feb · Costs: 95"/>
+<circle class="c2 fill" cx="269.96" cy="98.16" r="2.5" data-tip="Mar · Costs: 99"/>
+<circle class="c2 fill" cx="390.64" cy="97.7" r="2.5" data-tip="Apr · Costs: 110"/>
+<circle class="c2 fill" cx="511.32" cy="85.42" r="2.5" data-tip="May · Costs: 112"/>
+<circle class="c2 fill" cx="632" cy="75.86" r="2.5" data-tip="Jun · Costs: 118"/>
+<text class="label" x="28.6" y="231" text-anchor="start">Jan</text>
+<text class="label" x="149.28" y="231" text-anchor="middle">Feb</text>
+<text class="label" x="269.96" y="231" text-anchor="middle">Mar</text>
+<text class="label" x="390.64" y="231" text-anchor="middle">Apr</text>
+<text class="label" x="511.32" y="231" text-anchor="middle">May</text>
+<text class="label" x="632" y="231" text-anchor="end">Jun</text>
+</svg><figcaption><code>type: area</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Pie chart: Amount by Category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Food</text>
+<rect class="c2 fill" x="52.8" y="6" width="8" height="8" rx="2"/><text class="label" x="64.8" y="14">Travel</text>
+<rect class="c3 fill" x="116" y="6" width="8" height="8" rx="2"/><text class="label" x="128" y="14">Fun</text>
+<rect class="c4 fill" x="160.6" y="6" width="8" height="8" rx="2"/><text class="label" x="172.6" y="14">Home</text>
+</g>
+<path class="c1 fill slice" d="M320 132L320 32A100 100 0 0 1 416.47 158.35Z" data-tip="Food · Amount: 174 (29.2%)"/>
+<path class="c2 fill slice" d="M320 132L416.47 158.35A100 100 0 0 1 224.42 161.39Z" data-tip="Travel · Amount: 244 (41%)"/>
+<path class="c3 fill slice" d="M320 132L224.42 161.39A100 100 0 0 1 235.68 78.24Z" data-tip="Fun · Amount: 82 (13.8%)"/>
+<path class="c4 fill slice" d="M320 132L235.68 78.24A100 100 0 0 1 320 32Z" data-tip="Home · Amount: 95 (16%)"/>
+</svg><figcaption><code>type: pie</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Donut chart: Amount by Category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Food</text>
+<rect class="c2 fill" x="52.8" y="6" width="8" height="8" rx="2"/><text class="label" x="64.8" y="14">Travel</text>
+<rect class="c3 fill" x="116" y="6" width="8" height="8" rx="2"/><text class="label" x="128" y="14">Fun</text>
+<rect class="c4 fill" x="160.6" y="6" width="8" height="8" rx="2"/><text class="label" x="172.6" y="14">Home</text>
+</g>
+<path class="c1 fill slice" d="M320 32A100 100 0 0 1 416.47 158.35L377.88 147.81A60 60 0 0 0 320 72Z" data-tip="Food · Amount: 174 (29.2%)"/>
+<path class="c2 fill slice" d="M416.47 158.35A100 100 0 0 1 224.42 161.39L262.65 149.63A60 60 0 0 0 377.88 147.81Z" data-tip="Travel · Amount: 244 (41%)"/>
+<path class="c3 fill slice" d="M224.42 161.39A100 100 0 0 1 235.68 78.24L269.41 99.74A60 60 0 0 0 262.65 149.63Z" data-tip="Fun · Amount: 82 (13.8%)"/>
+<path class="c4 fill slice" d="M235.68 78.24A100 100 0 0 1 320 32L320 72A60 60 0 0 0 269.41 99.74Z" data-tip="Home · Amount: 95 (16%)"/>
+</svg><figcaption><code>type: donut</code></figcaption></figure>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Scatter chart: Score by Hours" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<line class="grid" x1="24" y1="216" x2="628" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="219.5" text-anchor="end">50</text>
+<line class="grid" x1="24" y1="164.5" x2="628" y2="164.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="168" text-anchor="end">60</text>
+<line class="grid" x1="24" y1="113" x2="628" y2="113" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="116.5" text-anchor="end">70</text>
+<line class="grid" x1="24" y1="61.5" x2="628" y2="61.5" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="65" text-anchor="end">80</text>
+<line class="grid" x1="24" y1="10" x2="628" y2="10" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="13.5" text-anchor="end">90</text>
+<line class="axis" x1="24" y1="216" x2="628" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="28" y="231" text-anchor="middle">1</text>
+<text class="label" x="113.14" y="231" text-anchor="middle">2</text>
+<text class="label" x="198.29" y="231" text-anchor="middle">3</text>
+<text class="label" x="283.43" y="231" text-anchor="middle">4</text>
+<text class="label" x="368.57" y="231" text-anchor="middle">5</text>
+<text class="label" x="453.71" y="231" text-anchor="middle">6</text>
+<text class="label" x="538.86" y="231" text-anchor="middle">7</text>
+<text class="label" x="624" y="231" text-anchor="middle">8</text>
+<circle class="c1 fill" cx="28" cy="205.7" r="3.5" data-tip="1 · Score: 52"/>
+<circle class="c1 fill" cx="113.14" cy="159.35" r="3.5" data-tip="2 · Score: 61"/>
+<circle class="c1 fill" cx="198.29" cy="174.8" r="3.5" data-tip="3 · Score: 58"/>
+<circle class="c1 fill" cx="283.43" cy="113" r="3.5" data-tip="4 · Score: 70"/>
+<circle class="c1 fill" cx="368.57" cy="92.4" r="3.5" data-tip="5 · Score: 74"/>
+<circle class="c1 fill" cx="453.71" cy="40.9" r="3.5" data-tip="6 · Score: 84"/>
+<circle class="c1 fill" cx="538.86" cy="56.35" r="3.5" data-tip="7 · Score: 81"/>
+<circle class="c1 fill" cx="624" cy="10" r="3.5" data-tip="8 · Score: 90"/>
+</svg><figcaption><code>type: scatter</code></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="doc" id="chart-examples">
+        <h2><a class="anchor" href="#chart-examples">Examples</a></h2>
+        <p>Every chart on this page was drawn by nodio itself from these tables. Paste them into a note, add any of the blocks below under them, and you get the same chart in your theme's colors.</p>
+        <details class="docs-data">
+          <summary>The tables used in the examples</summary>
+          <pre class="code" data-lang="md"><code>&lt;!-- nodio:table id=sales --&gt;
+| Month | Revenue | Costs |
+|-------|--------:|------:|
+| Jan   | 120     | 90    |
+| Feb   | 135     | 95    |
+| Mar   | 160     | 99    |
+| Apr   | 150     | 110   |
+| May   | 175     | 112   |
+| Jun   | 190     | 118   |
+
+&lt;!-- nodio:table id=spend --&gt;
+| Date       | Category | Amount |
+|------------|----------|-------:|
+| 2026-03-01 | Food     | 42     |
+| 2026-03-03 | Travel   | 180    |
+| 2026-03-05 | Food     | 18.5   |
+| 2026-03-09 | Fun      | 60     |
+| 2026-03-12 | Food     | 35     |
+| 2026-03-15 | Home     | 95     |
+| 2026-03-19 | Food     | 27.5   |
+| 2026-03-22 | Travel   | 64     |
+| 2026-03-26 | Fun      | 22     |
+| 2026-03-29 | Food     | 51     |
+
+&lt;!-- nodio:table id=study --&gt;
+| Hours | Score |
+|------:|------:|
+| 1     | 52    |
+| 2     | 61    |
+| 3     | 58    |
+| 4     | 70    |
+| 5     | 74    |
+| 6     | 84    |
+| 7     | 81    |
+| 8     | 90    |</code></pre>
+        </details>
+        <p>Total per category, largest first (<code>group: sum</code> adds up rows that share a category):</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: hbar
+data: spend
+x: Category
+y: Amount
+sort: y
+title: Spending by category
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Spending by category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<text class="title" x="2" y="15" font-size="13" font-weight="600">Spending by category</text>
+<line class="grid" x1="47.2" y1="28" x2="47.2" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="47.2" y="231" text-anchor="middle">0</text>
+<line class="grid" x1="163.36" y1="28" x2="163.36" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="163.36" y="231" text-anchor="middle">50</text>
+<line class="grid" x1="279.52" y1="28" x2="279.52" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="279.52" y="231" text-anchor="middle">100</text>
+<line class="grid" x1="395.68" y1="28" x2="395.68" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="395.68" y="231" text-anchor="middle">150</text>
+<line class="grid" x1="511.84" y1="28" x2="511.84" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="511.84" y="231" text-anchor="middle">200</text>
+<line class="grid" x1="628" y1="28" x2="628" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="628" y="231" text-anchor="middle">250</text>
+<rect class="c1 fill" x="47.2" y="34.58" width="566.86" height="33.84" rx="2" data-tip="Travel · Amount: 244"/>
+<rect class="c1 fill" x="47.2" y="81.58" width="404.24" height="33.84" rx="2" data-tip="Food · Amount: 174"/>
+<rect class="c1 fill" x="47.2" y="128.58" width="220.7" height="33.84" rx="2" data-tip="Home · Amount: 95"/>
+<rect class="c1 fill" x="47.2" y="175.58" width="190.5" height="33.84" rx="2" data-tip="Fun · Amount: 82"/>
+<line class="axis" x1="47.2" y1="28" x2="47.2" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="39.2" y="55" text-anchor="end">Travel</text>
+<text class="label" x="39.2" y="102" text-anchor="end">Food</text>
+<text class="label" x="39.2" y="149" text-anchor="end">Home</text>
+<text class="label" x="39.2" y="196" text-anchor="end">Fun</text>
+</svg></figure>
+        </div>
+        <p>How many entries per category (<code>group: count</code> counts rows, so no <code>y</code> is needed):</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: donut
+data: spend
+x: Category
+group: count
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Donut chart: Amount by Category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c1 fill" x="2" y="6" width="8" height="8" rx="2"/><text class="label" x="14" y="14">Food</text>
+<rect class="c2 fill" x="52.8" y="6" width="8" height="8" rx="2"/><text class="label" x="64.8" y="14">Travel</text>
+<rect class="c3 fill" x="116" y="6" width="8" height="8" rx="2"/><text class="label" x="128" y="14">Fun</text>
+<rect class="c4 fill" x="160.6" y="6" width="8" height="8" rx="2"/><text class="label" x="172.6" y="14">Home</text>
+</g>
+<path class="c1 fill slice" d="M320 32A100 100 0 0 1 320 232L320 192A60 60 0 0 0 320 72Z" data-tip="Food · Amount: 5 (50%)"/>
+<path class="c2 fill slice" d="M320 232A100 100 0 0 1 224.89 162.9L262.94 150.54A60 60 0 0 0 320 192Z" data-tip="Travel · Amount: 2 (20%)"/>
+<path class="c3 fill slice" d="M224.89 162.9A100 100 0 0 1 261.22 51.1L284.73 83.46A60 60 0 0 0 262.94 150.54Z" data-tip="Fun · Amount: 2 (20%)"/>
+<path class="c4 fill slice" d="M261.22 51.1A100 100 0 0 1 320 32L320 72A60 60 0 0 0 284.73 83.46Z" data-tip="Home · Amount: 1 (10%)"/>
+</svg></figure>
+        </div>
+        <p>One category over time (dates make a time axis):</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: line
+data: spend
+x: Date
+y: Amount
+filter: Category = Food
+title: Food over time
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Food over time" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<text class="title" x="2" y="15" font-size="13" font-weight="600">Food over time</text>
+<line class="grid" x1="24" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="24" y1="154.67" x2="632" y2="154.67" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="158.17" text-anchor="end">20</text>
+<line class="grid" x1="24" y1="93.33" x2="632" y2="93.33" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="96.83" text-anchor="end">40</text>
+<line class="grid" x1="24" y1="32" x2="632" y2="32" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="18" y="35.5" text-anchor="end">60</text>
+<line class="axis" x1="24" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<path class="c1 stroke" fill="none" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" d="M24 87.2L176 159.27L328 108.67L480 131.67L632 59.6"/>
+<circle class="c1 fill" cx="24" cy="87.2" r="2.5" data-tip="2026-03-01 · Amount: 42"/>
+<circle class="c1 fill" cx="176" cy="159.27" r="2.5" data-tip="2026-03-05 · Amount: 18.5"/>
+<circle class="c1 fill" cx="328" cy="108.67" r="2.5" data-tip="2026-03-12 · Amount: 35"/>
+<circle class="c1 fill" cx="480" cy="131.67" r="2.5" data-tip="2026-03-19 · Amount: 27.5"/>
+<circle class="c1 fill" cx="632" cy="59.6" r="2.5" data-tip="2026-03-29 · Amount: 51"/>
+<text class="label" x="24" y="231" text-anchor="start">2026-03-01</text>
+<text class="label" x="176" y="231" text-anchor="middle">2026-03-05</text>
+<text class="label" x="328" y="231" text-anchor="middle">2026-03-12</text>
+<text class="label" x="480" y="231" text-anchor="middle">2026-03-19</text>
+<text class="label" x="632" y="231" text-anchor="end">2026-03-29</text>
+</svg></figure>
+        </div>
+        <p>Stacked, with chosen colors and the legend below:</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: bar
+data: sales
+x: Month
+y: Revenue, Costs
+stacked: true
+legend: bottom
+colors: 3, 6
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Bar chart: Revenue, Costs by Month" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<g class="legend">
+<rect class="c3 fill" x="2" y="224" width="8" height="8" rx="2"/><text class="label" x="14" y="232">Revenue</text>
+<rect class="c6 fill" x="71.4" y="224" width="8" height="8" rx="2"/><text class="label" x="83.4" y="232">Costs</text>
+</g>
+<line class="grid" x1="28.6" y1="194" x2="632" y2="194" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="197.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="148" x2="632" y2="148" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="151.5" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="102" x2="632" y2="102" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="105.5" text-anchor="end">200</text>
+<line class="grid" x1="28.6" y1="56" x2="632" y2="56" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="59.5" text-anchor="end">300</text>
+<line class="grid" x1="28.6" y1="10" x2="632" y2="10" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="13.5" text-anchor="end">400</text>
+<rect class="c3 fill" x="50.88" y="138.8" width="56" height="55.2" data-tip="Jan · Revenue: 120"/>
+<rect class="c6 fill" x="50.88" y="97.4" width="56" height="41.4" data-tip="Jan · Costs: 90"/>
+<rect class="c3 fill" x="151.45" y="131.9" width="56" height="62.1" data-tip="Feb · Revenue: 135"/>
+<rect class="c6 fill" x="151.45" y="88.2" width="56" height="43.7" data-tip="Feb · Costs: 95"/>
+<rect class="c3 fill" x="252.02" y="120.4" width="56" height="73.6" data-tip="Mar · Revenue: 160"/>
+<rect class="c6 fill" x="252.02" y="74.86" width="56" height="45.54" data-tip="Mar · Costs: 99"/>
+<rect class="c3 fill" x="352.58" y="125" width="56" height="69" data-tip="Apr · Revenue: 150"/>
+<rect class="c6 fill" x="352.58" y="74.4" width="56" height="50.6" data-tip="Apr · Costs: 110"/>
+<rect class="c3 fill" x="453.15" y="113.5" width="56" height="80.5" data-tip="May · Revenue: 175"/>
+<rect class="c6 fill" x="453.15" y="61.98" width="56" height="51.52" data-tip="May · Costs: 112"/>
+<rect class="c3 fill" x="553.72" y="106.6" width="56" height="87.4" data-tip="Jun · Revenue: 190"/>
+<rect class="c6 fill" x="553.72" y="52.32" width="56" height="54.28" data-tip="Jun · Costs: 118"/>
+<line class="axis" x1="28.6" y1="194" x2="632" y2="194" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="78.88" y="209" text-anchor="middle">Jan</text>
+<text class="label" x="179.45" y="209" text-anchor="middle">Feb</text>
+<text class="label" x="280.02" y="209" text-anchor="middle">Mar</text>
+<text class="label" x="380.58" y="209" text-anchor="middle">Apr</text>
+<text class="label" x="481.15" y="209" text-anchor="middle">May</text>
+<text class="label" x="581.72" y="209" text-anchor="middle">Jun</text>
+</svg></figure>
+        </div>
+        <p>The top three (<code>sort</code> first, then <code>limit</code>):</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: bar
+data: spend
+x: Category
+y: Amount
+sort: y
+limit: 3
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Bar chart: Amount by Category" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<line class="grid" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="219.5" text-anchor="end">0</text>
+<line class="grid" x1="28.6" y1="147.33" x2="632" y2="147.33" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="150.83" text-anchor="end">100</text>
+<line class="grid" x1="28.6" y1="78.67" x2="632" y2="78.67" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="82.17" text-anchor="end">200</text>
+<line class="grid" x1="28.6" y1="10" x2="632" y2="10" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="22.6" y="13.5" text-anchor="end">300</text>
+<rect class="c1 fill" x="105.17" y="48.45" width="48" height="167.55" rx="2" data-tip="Travel · Amount: 244"/>
+<rect class="c1 fill" x="306.3" y="96.52" width="48" height="119.48" rx="2" data-tip="Food · Amount: 174"/>
+<rect class="c1 fill" x="507.43" y="150.77" width="48" height="65.23" rx="2" data-tip="Home · Amount: 95"/>
+<line class="axis" x1="28.6" y1="216" x2="632" y2="216" stroke-width="1" shape-rendering="crispEdges"/>
+<text class="label" x="129.17" y="231" text-anchor="middle">Travel</text>
+<text class="label" x="330.3" y="231" text-anchor="middle">Food</text>
+<text class="label" x="531.43" y="231" text-anchor="middle">Home</text>
+</svg></figure>
+        </div>
+        <p>A quick chart without a table:</p>
+        <div class="chart-example">
+          <pre class="code" data-lang="md"><code>```chart
+type: pie
+values: 45, 30, 25
+labels: Rent, Food, Other
+title: Budget split
+```</code></pre>
+          <figure class="chart-render"><svg class="nodio-chart" viewBox="0 0 640 240" role="img" aria-label="Budget split" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, system-ui, sans-serif" font-size="11">
+<text class="title" x="2" y="15" font-size="13" font-weight="600">Budget split</text>
+<g class="legend">
+<rect class="c1 fill" x="2" y="28" width="8" height="8" rx="2"/><text class="label" x="14" y="36">Rent</text>
+<rect class="c2 fill" x="52.8" y="28" width="8" height="8" rx="2"/><text class="label" x="64.8" y="36">Food</text>
+<rect class="c3 fill" x="103.6" y="28" width="8" height="8" rx="2"/><text class="label" x="115.6" y="36">Other</text>
+</g>
+<path class="c1 fill slice" d="M320 143L320 54A89 89 0 0 1 347.5 227.64Z" data-tip="Rent · Value: 45 (45%)"/>
+<path class="c2 fill slice" d="M320 143L347.5 227.64A89 89 0 0 1 231 143Z" data-tip="Food · Value: 30 (30%)"/>
+<path class="c3 fill slice" d="M320 143L231 143A89 89 0 0 1 320 54Z" data-tip="Other · Value: 25 (25%)"/>
+</svg></figure>
+        </div>
+      </section>
+
+      <!-- ============================================================ presentations -->
+      <section class="doc" id="presentation">
+        <h2><a class="anchor" href="#presentation">Presenting a note</a></h2>
+        <p>A presentation is an ordinary Markdown note with <code>view: slides</code> in its front matter. Create one with <strong>New Slides</strong> (sidebar, a folder's context menu, <strong>File</strong> menu or palette), or add that line to a note you already have. It is then shown as slides, full window, without leaving nodio; other notes don't have that option.</p>
+        <p>Start with the screen icon in the title bar (next to the eye), <strong>View → Presentation</strong> or <strong>Toggle Presentation</strong> in the palette. It opens on the first slide and shows the note as you are editing it, unsaved changes included.</p>
+        <ul class="docs-list">
+          <li>One slide fills the window, over the sidebar, editor and preview. It is rendered like the preview, in larger type that scales with the window, centered when it fits and scrollable when it doesn't.</li>
+          <li>Slides are read-only: no editing, no table and chart toolbars, checkboxes don't toggle. Tables, formulas and charts work as in the preview, even when they refer to each other across slides.</li>
+          <li>Previous / next buttons sit on the left and right edges, the slide number (<code>2 / 10</code>) in the lower right corner. On the last slide a button next to it goes back to the first one.</li>
+          <li>To leave, press <kbd>Esc</kbd>, run <strong>Toggle Presentation</strong> again, or use the exit button in the strip that appears when you hover over the top edge. Opening another note or a link to one ends the presentation too.</li>
+          <li>Edits made to the note meanwhile, by another app or a <code>git pull</code>, show up right away, on the same slide.</li>
+        </ul>
+        <p class="docs-note">Presentation mode is on by default. Turn it off in Settings → Appearance (<code>[ui] presentation = false</code>): the title bar icon and <strong>New Slides</strong> then go away.</p>
+      </section>
+
+      <section class="doc" id="presentation-slides">
+        <h2><a class="anchor" href="#presentation-slides">Slides &amp; steps</a></h2>
+        <p>Slides are the parts of the note between lines of <code>---</code>, the same dividers you would write anyway, so the note stays an ordinary note. A note without them is a single slide.</p>
+        <pre class="code" data-lang="md"><code>---
+view: slides
+---
+
+# Q4 review
+Team update, 14 December
+
+---
+
+## Budget
+| Item   | Plan | Spent |
+|--------|-----:|------:|
+| Travel | 4000 | 3120  |
+| Tools  | 1500 | 1610  |
+
+---
+
+## Next steps
+- Hire a designer
+- Ship 1.0 in January</code></pre>
+        <p>That is three slides. The front matter at the top is never a slide, <code>---</code> inside a code block doesn't count, and empty slides are skipped.</p>
+        <p>By default a slide is revealed <strong>step by step</strong>: it opens with its first block, and each move forward reveals the next one before going on to the next slide. A step is a block (a paragraph, heading, table, chart, code block, quote, callout or image) or a list item with its nested items; a heading and the heading right after it come together. Blocks not shown yet keep their place, so the slide doesn't jump. Moving back hides the last step, then returns to the previous slide in full. To show whole slides instead, turn off <strong>Reveal slides step by step</strong> in Settings → Appearance (<code>[ui] presentation_steps = false</code>).</p>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Next step or slide</td><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Page Down</kbd> <kbd>Space</kbd></td></tr>
+            <tr><td>Previous step or slide</td><td><kbd>←</kbd> <kbd>↑</kbd> <kbd>Page Up</kbd> <kbd>⇧Space</kbd></td></tr>
+            <tr><td>First / last slide</td><td><kbd>Home</kbd> / <kbd>End</kbd></td></tr>
+            <tr><td>End the presentation</td><td><kbd>Esc</kbd></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============================================================ transcription -->
+      <section class="doc" id="transcription">
+        <h2><a class="anchor" href="#transcription">Recording a meeting</a></h2>
+        <p>nodio can record the microphone and the sound your Mac plays (a Zoom call, Google Meet in a browser, any app) and turn it into a note with a timed transcript. Speech is recognized on your Mac by Whisper large-v3-turbo, running on the GPU. <strong>The audio never leaves your Mac and is never saved</strong>: only the text ends up in the note.</p>
+        <ul class="docs-list">
+          <li>Start with the microphone button in the title bar or <strong>Start Transcription</strong> in the palette. While recording, the title bar shows a pulsing red dot, the elapsed time and a stop button.</li>
+          <li>Switch to your meeting app and a small floating recorder stays on top in the upper right corner, on every Space, with the same dot, time and stop button. Click the time to come back to nodio.</li>
+          <li>Speech is transcribed every 30 seconds while you record, so stopping only finishes the last bit (“Transcribing…”) and the note is ready moments later.</li>
+          <li>Stop with the stop button or <strong>Stop Transcription</strong> in the palette.</li>
+        </ul>
+        <p class="docs-note">Transcription is off by default, and while it's off nothing records and the microphone button doesn't show. See <a href="#transcription-setup">Setting it up</a>.</p>
+      </section>
+
+      <section class="doc" id="transcription-setup">
+        <h2><a class="anchor" href="#transcription-setup">Setting it up</a></h2>
+        <ul class="docs-list">
+          <li>Open Settings → Transcription and click <strong>Download</strong> to get the speech model (about 1.6 GB, into <code>~/.nodio/models/</code>). The download shows its progress, can be cancelled, and each file is checked against its checksum.</li>
+          <li>Turn on <strong>Transcription</strong>. The switch works once the model is downloaded; <strong>Remove…</strong> deletes the model and turns transcription off again.</li>
+          <li>Choose what to record: <strong>the microphone</strong>, <strong>system audio</strong> (macOS 14.4 or newer), or both, mixed into one transcript.</li>
+          <li>Give macOS access. The microphone shows its status: <strong>Allow…</strong> brings up the macOS prompt, or <strong>Open System Settings…</strong> once access was declined. For system audio, <strong>Ask Now…</strong> makes macOS ask, and <strong>System Settings…</strong> opens Screen &amp; System Audio Recording. Anything not asked yet is asked on the first recording.</li>
+          <li>Optionally fix the <strong>language</strong> (it is detected automatically every 30 seconds by default) and pick the <strong>transcripts folder</strong>.</li>
+        </ul>
+        <pre class="code" data-lang="toml"><code>[transcription]
+enabled = false                  # on only while the model is downloaded
+microphone = true
+system_audio = true              # Zoom, Google Meet, … (macOS 14.4+)
+language = ""                    # "" = detect; or "en", "pl", …
+folder = "Recordings"            # "" = the workspace root</code></pre>
+      </section>
+
+      <section class="doc" id="transcripts">
+        <h2><a class="anchor" href="#transcripts">Transcripts</a></h2>
+        <p>Each recording becomes a new note, <code>Recording 2026-12-11 14:00</code>, in the <code>Recordings</code> folder (created on first use), and opens with a toast. It is an ordinary note: rename it, move it, add your own notes and tasks around the text.</p>
+        <pre class="code" data-lang="md"><code># Recording 2026-12-11 14:00
+
+Recorded 14:00–14:32 · 32 min · microphone and system audio
+
+**00:00** Okay, let's start with the budget. Travel is under plan…
+
+**01:12** Tools went over by about a hundred, mostly the new licenses…</code></pre>
+        <p>Paragraphs start with their time from the beginning of the recording, and break at pauses longer than two seconds or after a minute of speech. When nothing was said, the note says <em>No speech was recognized.</em></p>
+      </section>
+
+      <!-- ============================================================ finding things -->
+      <section class="doc" id="palette">
+        <h2><a class="anchor" href="#palette">Command palette</a></h2>
+        <p><kbd>⌘K</kbd> opens a Spotlight-like panel with every command and its shortcut, so it doubles as a cheat sheet. Type to filter, <kbd>↑</kbd> <kbd>↓</kbd> to move, <kbd>↵</kbd> to run, <kbd>Esc</kbd> to close. Recent commands come first, table commands appear when the cursor is in a table, and notes matching your query are listed below, so the palette is also quick open.</p>
+        <ul class="docs-list">
+          <li><kbd>⌘P</kbd> <strong>Quick open</strong>: notes by title. <kbd>⌘↵</kbd> opens and hides the sidebar; when nothing matches, <strong>Create note "…"</strong>.</li>
+          <li><kbd>⌘⇧R</kbd> <strong>Go to heading</strong> in the open note.</li>
+          <li><strong>Switch Theme…</strong> and <strong>Switch Appearance…</strong> (<kbd>⌘⇧L</kbd>) preview live as you move; <kbd>Esc</kbd> restores.</li>
+          <li><strong>Move Note To…</strong> moves the open note (with its images) to a folder.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="search">
+        <h2><a class="anchor" href="#search">Search</a></h2>
+        <p><kbd>⌘⇧F</kbd> searches titles, tags and text of every note, as you type, including the unsaved text of the open note. It stays fast with tens of thousands of notes.</p>
+        <ul class="docs-list">
+          <li>Case-insensitive, unless your query has a capital letter (smart case). Literal text, no regex to escape.</li>
+          <li><code>#work</code> or <code>tag:work</code> filter by tag.</li>
+          <li>Results are grouped by note with up to three matching lines; <kbd>↵</kbd> opens the note at the match.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="home">
+        <h2><a class="anchor" href="#home">Home &amp; library</a></h2>
+        <p>The home screen (<kbd>⌘⇧H</kbd>, or <kbd>⌘W</kbd> to close the note) shows by default a <strong>summary</strong> of the workspace: a greeting for the time of day (good morning, afternoon or evening), the workspace name and its size, then widgets you can choose and reorder in Settings → General:</p>
+        <ul class="docs-list">
+          <li><strong>Recent</strong>: the last modified notes. <strong>Pinned</strong>: pinned notes as cards.</li>
+          <li><strong>Tasks</strong>: open tasks across all notes with a progress bar and a filter by note; checking one updates its file.</li>
+          <li><strong>Stats</strong>: notes, folders, words, images, tables, charts. <strong>Activity</strong>: a 16-week grid of edits. <strong>Folders</strong> and <strong>Git</strong>.</li>
+        </ul>
+        <p>The <strong>library</strong> (<kbd>⌘⇧Y</kbd>) lists every note as a list or grid, with filters by text, folder and tag and sorting by date, title or words; <kbd>Space</kbd> previews a note. The home screen can instead be the last note, the library, or <strong>a note of your own</strong> in read mode: a dashboard made of tables, formulas and charts (<code>[home] screen = "note"</code>).</p>
+      </section>
+
+      <section class="doc" id="git">
+        <h2><a class="anchor" href="#git">Git</a></h2>
+        <p>When the workspace is in a git repository, the sidebar footer shows the branch (with the GitHub mark for GitHub remotes), a dot for uncommitted changes and <code>↑n ↓m</code> against the upstream. Click it for the last commit, <strong>Open on GitHub</strong> and <strong>Reveal in Finder</strong>.</p>
+        <p>Names in the tree are colored by status: green for added or untracked, blue for modified, red for conflicts, muted for ignored.</p>
+        <p><strong>Sync</strong> (in that popover, or <strong>Git: Sync</strong> in the palette) shows the changes with a proposed commit message to confirm. It commits the workspace's changes, pulls what the upstream has that you don't, then pushes. With two Macs on the same repository, each one picks up the other's notes. When both sides have new commits, yours are rebased on top. If they change the same lines, nothing is pulled or pushed: your commit is kept, and you resolve it in a git tool.</p>
+        <p><strong>Discard…</strong> (in the popover, or <strong>Git: Discard All Changes</strong> in the palette) throws away every uncommitted change with <code>git reset --hard</code>, after a confirmation, unsaved edits in the open note included. Files never added to git are kept. Apart from Sync and Discard, nodio only reads the repository.</p>
+      </section>
+
+      <!-- ============================================================ command line -->
+      <section class="doc" id="cli">
+        <h2><a class="anchor" href="#cli">The <code>nodio</code> command</a></h2>
+        <p>The app doubles as a command line tool, so it always matches the app version. Homebrew links it for you; with the DMG choose <strong>nodio → Install Command Line Tool…</strong> (also in the palette), which links <code>/usr/local/bin/nodio</code>. Check it with <code>nodio version</code>.</p>
+        <p>Commands work on the workspace the app has open, or the folder given with <code>-w</code> / <code>--workspace</code>. They read and write the <code>.md</code> files directly, so they work when the app is closed too; when it's open, it shows the changes right away.</p>
+        <p>Wherever a command takes a <code>&lt;note&gt;</code>, you can write its path with or without <code>.md</code> (<code>work/Plan</code>), a file path inside the workspace (<code>./Plan.md</code>), or its title, ignoring case (<code>"Q4 budget"</code>). Line numbers start at 1, as in the editor.</p>
+      </section>
+
+      <section class="doc" id="cli-commands">
+        <h2><a class="anchor" href="#cli-commands">Commands</a></h2>
+        <table class="docs-table docs-cli">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>nodio list [--folder F] [--tag T]</code></td><td>Notes: path, title and tags. Short form <code>ls</code>.</td></tr>
+            <tr><td><code>nodio read &lt;note&gt; [--rendered]</code></td><td>The Markdown; <code>--rendered</code> replaces formulas with their values. Short form <code>cat</code>.</td></tr>
+            <tr><td><code>nodio search &lt;query&gt; [--limit N]</code></td><td>Full-text search with the matching lines.</td></tr>
+            <tr><td><code>nodio tasks [--done | --all] [--folder F]</code></td><td>Open tasks as <code>[ ] path:line  text</code>.</td></tr>
+            <tr><td><code>nodio toggle &lt;note&gt; &lt;line&gt;</code></td><td>Checks or unchecks the task on that line.</td></tr>
+            <tr><td><code>nodio new &lt;title&gt; [--folder F] [--open]</code></td><td>Creates a note named after the title; piped text becomes its content.</td></tr>
+            <tr><td><code>nodio append &lt;note&gt; [text]</code></td><td>Adds text, or what you pipe in, at the end of a note.</td></tr>
+            <tr><td><code>nodio write &lt;note&gt;</code></td><td>Replaces a note with what you pipe in.</td></tr>
+            <tr><td><code>nodio move &lt;note&gt; &lt;folder&gt;</code></td><td>Moves a note and its images to an existing folder; links to it follow.</td></tr>
+            <tr><td><code>nodio table &lt;note&gt; [table] [--csv]</code></td><td>A table's computed values; the table is its <code>id</code>, <code>tableN</code> or number (the first by default).</td></tr>
+            <tr><td><code>nodio eval &lt;note&gt; &lt;formula&gt;</code></td><td>Evaluates a formula with the note's tables; the <code>=</code> is optional.</td></tr>
+            <tr><td><code>nodio check &lt;note | -&gt;</code></td><td>Lists formula and chart problems with their lines; exit code 1 when there are any. <code>-</code> checks Markdown piped in.</td></tr>
+            <tr><td><code>nodio guide</code></td><td>The syntax guide for tables, formulas and charts.</td></tr>
+            <tr><td><code>nodio open [note | folder]</code></td><td>Brings nodio to the front (starting it if needed), opening a note, or a folder as the workspace.</td></tr>
+            <tr><td><code>nodio info</code></td><td>Workspace name, folder, counts and git branch.</td></tr>
+            <tr><td><code>nodio mcp</code></td><td>The stdio bridge to the app's <a href="#mcp">MCP server</a>.</td></tr>
+            <tr><td><code>nodio help</code>, <code>nodio version</code></td><td>Usage; version.</td></tr>
+          </tbody>
+        </table>
+        <p>Every command accepts <code>--json</code> for machine-readable output. Options can go anywhere after the command; use <code>--</code> before text that starts with <code>-</code> (<code>nodio append Inbox -- "- [ ] buy milk"</code>). Exit codes: <code>0</code> done, <code>1</code> failed (or <code>check</code> found problems), <code>2</code> wrong usage. There is no delete command: delete notes in the app, so they go to the Trash.</p>
+      </section>
+
+      <section class="doc" id="cli-examples">
+        <h2><a class="anchor" href="#cli-examples">Examples</a></h2>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">~ — zsh</span></div>
+<pre class="cli-code" data-lang="sh"><code>$ nodio tasks --folder work
+[ ] work/Q4 Budget.md:26  Cut the marketing spend
+$ nodio toggle "Q4 Budget" 26
+[x] work/Q4 Budget.md:26  Cut the marketing spend
+$ nodio eval "Q4 Budget" 'SUM(budget![Plan]) - SUM(budget![Spent])'
+1020</code></pre>
+        </div>
+        <p>A daily log from a script or a Shortcut:</p>
+        <pre class="code" data-lang="sh"><code>$ printf '\n## %s\n\n- %s\n' "$(date +%H:%M)" "$*" | nodio append Journal</code></pre>
+        <p>A new note from a template, opened in the app:</p>
+        <pre class="code" data-lang="sh"><code>$ sed "s/{{date}}/$(date +%F)/" ~/templates/meeting.md | nodio new "Meeting $(date +%F)" --folder meetings --open</code></pre>
+        <p>Open tasks of one folder as JSON for another tool:</p>
+        <pre class="code" data-lang="sh"><code>$ nodio tasks --folder work --json | jq -r '.[] | "\(.path):\(.line + 1) \(.text)"'</code></pre>
+        <p>Check notes with tables before committing (a git pre-commit hook in your notes repository):</p>
+        <pre class="code" data-lang="sh"><code>$ for f in $(git diff --cached --name-only -- '*.md'); do nodio check "$f" -w . || exit 1; done</code></pre>
+        <p>Export a table to a spreadsheet:</p>
+        <pre class="code" data-lang="sh"><code>$ nodio table Budget expenses --csv &gt; expenses.csv</code></pre>
+      </section>
+
+      <!-- ============================================================ ai agents -->
+      <section class="doc" id="mcp">
+        <h2><a class="anchor" href="#mcp">MCP server</a></h2>
+        <p>nodio has a built-in <a href="https://modelcontextprotocol.io">Model Context Protocol</a> server, so AI agents such as Claude Code and Claude Desktop can work with the notes of the open workspace: search them, read tasks and computed tables, evaluate formulas and, if you allow it, write notes.</p>
+        <ul class="docs-list">
+          <li><strong>Off by default.</strong> Turn it on in Settings → MCP or with <strong>Toggle MCP Server</strong> in the palette; it starts and stops immediately.</li>
+          <li><strong>Access</strong>: <em>read only</em> (default) or <em>read &amp; write</em> (<code>[mcp] access</code>). In read mode the write tools aren't even listed.</li>
+          <li>It listens on <code>http://127.0.0.1:7339/mcp</code> (the next free port if taken; shown in Settings) and serves only the current workspace. Switching workspaces switches what agents see.</li>
+          <li>While it runs, a plug icon in the sidebar footer shows the URL and the connected clients. Each write by an agent shows a toast, such as <strong>Claude updated Budget — Undo</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="doc" id="mcp-connect">
+        <h2><a class="anchor" href="#mcp-connect">Connecting a client</a></h2>
+        <p>Settings → MCP has <strong>Copy client config</strong> buttons that put a ready snippet, with your token, on the clipboard. For Claude Code over HTTP:</p>
+        <pre class="code" data-lang="sh"><code>claude mcp add --transport http nodio http://127.0.0.1:7339/mcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+        <p>Clients that only speak stdio run the bridge, which finds the port and token itself. With Claude Code:</p>
+        <pre class="code" data-lang="sh"><code>claude mcp add --scope user nodio -- /Applications/nodio.app/Contents/MacOS/nodio mcp</code></pre>
+        <p>For Claude Desktop, in <code>claude_desktop_config.json</code>:</p>
+        <pre class="code" data-lang="json"><code>{
+  "mcpServers": {
+    "nodio": {
+      "command": "/Applications/nodio.app/Contents/MacOS/nodio",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+        <p>The bridge needs nodio running with the server on, and says so clearly when it isn't.</p>
+      </section>
+
+      <section class="doc" id="mcp-tools">
+        <h2><a class="anchor" href="#mcp-tools">Tools</a></h2>
+        <table class="docs-table docs-cli">
+          <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="2">Read</td></tr>
+            <tr><td><code>syntax_guide()</code></td><td>nodio's syntax for tables, formulas, formats, inline formulas and charts, with examples.</td></tr>
+            <tr><td><code>check_note(path | content)</code></td><td>Checks a saved note or a draft: every formula, table and chart problem with its line.</td></tr>
+            <tr><td><code>list_notes(folder?, tag?)</code></td><td>Notes with path, title, tags, modified date and word count.</td></tr>
+            <tr><td><code>read_note(path)</code></td><td>The raw Markdown.</td></tr>
+            <tr><td><code>read_note_rendered(path)</code></td><td>The Markdown with formulas replaced by their values.</td></tr>
+            <tr><td><code>search(query, limit?)</code></td><td>Full-text search.</td></tr>
+            <tr><td><code>list_tasks(status?, folder?)</code></td><td>Checkboxes across the workspace, with note and line.</td></tr>
+            <tr><td><code>get_table(path, table)</code></td><td>A table's computed values as JSON, summary rows included.</td></tr>
+            <tr><td><code>eval_formula(path, formula)</code></td><td>Evaluates a formula with the note's tables.</td></tr>
+            <tr><td><code>workspace_info()</code></td><td>Workspace name, counts and git branch.</td></tr>
+            <tr class="group"><td colspan="2">Write (read &amp; write access only)</td></tr>
+            <tr><td><code>create_note(folder, title, content)</code></td><td>A new note.</td></tr>
+            <tr><td><code>update_note(path, content | patch)</code></td><td>Replaces a note, or applies a text patch.</td></tr>
+            <tr><td><code>append_to_note(path, content)</code></td><td>Appends Markdown at the end.</td></tr>
+            <tr><td><code>toggle_task(path, line, expected_text)</code></td><td>Checks or unchecks a task, if the line still reads as expected.</td></tr>
+            <tr><td><code>move_note(path, dest_folder)</code></td><td>Moves a note with its images; links to it and its own links are rewritten, and the notes updated are listed.</td></tr>
+          </tbody>
+        </table>
+        <p>Notes are also resources (<code>nodio://note/&lt;path&gt;</code>), and the guide is <code>nodio://guide/syntax</code>. Agents get a short cheat sheet of the notation when they connect, and every write is checked: problems come back with their line (<code>line 6: budget!B4 — #REF! unknown column "Amout"</code>), so an agent can fix its own tables and charts.</p>
+        <div class="cli-window code-window">
+          <div class="cli-bar"><span class="cli-title">things to ask</span></div>
+<pre class="cli-code"><code>What did I write about the Lisbon trip, and what's still open?
+Make a table of last month's runs with a total and a line chart.
+Which budget categories are over plan? Add a task for each.
+Summarize my standup notes from this week into a new note.</code></pre>
+        </div>
+      </section>
+
+      <section class="doc" id="mcp-safety">
+        <h2><a class="anchor" href="#mcp-safety">Safety</a></h2>
+        <ul class="docs-list">
+          <li>Listens on <code>127.0.0.1</code> only and rejects browser origins.</li>
+          <li>Every request needs <code>Authorization: Bearer &lt;token&gt;</code>. The token is created on first enable and kept in the macOS Keychain; <strong>Regenerate</strong> in Settings disconnects existing clients.</li>
+          <li>Every path is checked to be inside the workspace. There is no delete tool, and images are never written.</li>
+          <li>Writes go through the same code as the app: atomic, and a note you're editing with unsaved changes gets the "Changed on disk" banner instead of being overwritten. An agent's edit to the open note comes with an <strong>Undo</strong> in its toast.</li>
+        </ul>
+      </section>
+
+      <!-- ============================================================ reference -->
+      <section class="doc" id="shortcuts">
+        <h2><a class="anchor" href="#shortcuts">Keyboard shortcuts</a></h2>
+        <p>Every command is also in the command palette (<kbd>⌘K</kbd>) with its shortcut, and in the menu bar.</p>
+
+        <h3>Navigate</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Command palette</td><td><kbd>⌘K</kbd></td></tr>
+            <tr><td>Quick open note</td><td><kbd>⌘P</kbd></td></tr>
+            <tr><td>Search all notes</td><td><kbd>⌘⇧F</kbd></td></tr>
+            <tr><td>Go to heading</td><td><kbd>⌘⇧R</kbd></td></tr>
+            <tr><td>Home / library</td><td><kbd>⌘⇧H</kbd> / <kbd>⌘⇧Y</kbd></td></tr>
+            <tr><td>Back / forward</td><td><kbd>⌘[</kbd> / <kbd>⌘]</kbd></td></tr>
+            <tr><td>Focus sidebar / editor</td><td><kbd>⌘1</kbd> / <kbd>⌘2</kbd></td></tr>
+            <tr><td>Open workspace</td><td><kbd>⌘⇧O</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Notes</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>New note / new folder</td><td><kbd>⌘N</kbd> / <kbd>⌘⇧N</kbd></td></tr>
+            <tr><td>Open today’s note</td><td><kbd>⌘⇧T</kbd></td></tr>
+            <tr><td>Close note (go home)</td><td><kbd>⌘W</kbd></td></tr>
+            <tr><td>Pin / unpin note</td><td><kbd>⌘⇧D</kbd></td></tr>
+            <tr><td>Save (autosave off)</td><td><kbd>⌘S</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>View</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Toggle sidebar</td><td><kbd>⌘\</kbd></td></tr>
+            <tr><td>Toggle note panel</td><td><kbd>⌘⌥\</kbd></td></tr>
+            <tr><td>Toggle preview</td><td><kbd>⌘⇧P</kbd></td></tr>
+            <tr><td>Editor / read mode</td><td><kbd>⌘E</kbd></td></tr>
+            <tr><td>Focus mode</td><td><kbd>⌘⇧J</kbd></td></tr>
+            <tr><td>Switch appearance</td><td><kbd>⌘⇧L</kbd></td></tr>
+            <tr><td>Zoom in / out / actual size</td><td><kbd>⌘+</kbd> / <kbd>⌘-</kbd> / <kbd>⌘0</kbd></td></tr>
+            <tr><td>Settings</td><td><kbd>⌘,</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Editing</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Bold / italic</td><td><kbd>⌘B</kbd> / <kbd>⌘I</kbd></td></tr>
+            <tr><td>Strikethrough / inline code</td><td><kbd>⌘⇧X</kbd> / <kbd>⌘⇧C</kbd></td></tr>
+            <tr><td>Highlight</td><td><kbd>⌘⇧M</kbd></td></tr>
+            <tr><td>Toggle task checkbox</td><td><kbd>⌘L</kbd></td></tr>
+            <tr><td>Find / replace</td><td><kbd>⌘F</kbd> / <kbd>⌘⌥F</kbd></td></tr>
+            <tr><td>Undo / redo</td><td><kbd>⌘Z</kbd> / <kbd>⌘⇧Z</kbd></td></tr>
+            <tr><td>Slash menu (empty line)</td><td><kbd>/</kbd></td></tr>
+            <tr><td>Emoji</td><td><kbd>:</kbd> + name, or <kbd>⌃⌘Space</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Tables</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Insert table</td><td><kbd>⌘⌥T</kbd></td></tr>
+            <tr><td>Next / previous cell</td><td><kbd>Tab</kbd> / <kbd>⇧Tab</kbd></td></tr>
+            <tr><td>Insert a row below</td><td><kbd>↵</kbd></td></tr>
+            <tr><td>Move row up / down</td><td><kbd>⌥↑</kbd> / <kbd>⌥↓</kbd></td></tr>
+            <tr><td>Move column left / right</td><td><kbd>⌥⇧←</kbd> / <kbd>⌥⇧→</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Preview</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Reveal a block's source in the editor</td><td><kbd>⌥</kbd>-click</td></tr>
+            <tr><td>Apply / cancel an edit in the preview</td><td><kbd>⌘↵</kbd> / <kbd>Esc</kbd></td></tr>
+            <tr><td>Quick-look a note in the library</td><td><kbd>Space</kbd></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Presentation</h3>
+        <table class="docs-table docs-keys">
+          <tbody>
+            <tr><td>Next / previous step or slide</td><td><kbd>→</kbd> / <kbd>←</kbd>, <kbd>Space</kbd> / <kbd>⇧Space</kbd></td></tr>
+            <tr><td>First / last slide</td><td><kbd>Home</kbd> / <kbd>End</kbd></td></tr>
+            <tr><td>End the presentation</td><td><kbd>Esc</kbd></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="doc" id="config">
+        <h2><a class="anchor" href="#config"><code>config.toml</code></a></h2>
+        <p>Settings live in <code>~/.nodio/config.toml</code>. The Settings panel (<kbd>⌘,</kbd>) changes them and saves immediately; <strong>Edit as Text File</strong> opens the file in nodio, and saving applies it. Missing keys take their defaults.</p>
+        <pre class="code" data-lang="toml"><code>[workspace]
+path = "~/.nodio/workspace"
+
+[home]
+screen = "summary"               # "summary" | "last_note" | "library" | "note"
+note = ""                        # for screen = "note", relative to the workspace
+widgets = ["recent", "tasks", "stats", "activity"]   # + "pinned", "folders", "git"
+
+[ui]
+theme = "nodio"
+mode = "system"                  # "system" | "light" | "dark"
+side_by_side = false             # editor and preview side by side
+preview_editing = true           # click anything in the preview to edit it
+strike_done_tasks = true
+clickable_links = true
+transparency = false             # translucent sidebar and title bar
+presentation = true              # present notes with view: slides as slides
+presentation_steps = true        # reveal slides step by step
+
+[sidebar]
+sort = "name"                    # "name" | "modified"
+show_other_files = false
+
+[notes]
+autosave = true
+rename_from_title = true
+update_links = true              # renaming / moving rewrites the links to it
+daily_folder = "Daily"           # "" = the workspace root
+templates_folder = "Templates"
+
+[editor]
+font_family = "mono"             # "mono" | "system" | font names
+font_size = 15
+line_height = 1.6
+max_line_width = 72
+line_numbers = false
+line_wrapping = true
+spell_check = true
+table_autoformat = true
+vim = false
+
+[sheets]
+decimal_separator = "."
+thousands_separator = ","
+currency = ""                    # e.g. "€" for the Currency format
+date_format = "YYYY-MM-DD"
+inline_formulas = true
+
+[mcp]
+enabled = false
+access = "read"                  # "read" | "read_write"
+port = 7339
+
+[transcription]
+enabled = false                  # on only while the speech model is downloaded
+microphone = true
+system_audio = true              # Zoom, Google Meet, … (macOS 14.4+)
+language = ""                    # "" = detect; or "en", "pl", …
+folder = "Recordings"            # transcripts; "" = the workspace root
+
+[updates]
+check_automatically = true</code></pre>
+      </section>
+
+      <section class="doc" id="themes">
+        <h2><a class="anchor" href="#themes">Themes</a></h2>
+        <p>The built-in <code>nodio</code> palette and 17 bundled themes, each with light and dark variants where the original has them: <code>1984</code>, <code>ayu</code>, <code>bluloco</code>, <code>catppuccin</code>, <code>everforest</code>, <code>flexoki</code>, <code>github</code>, <code>gruvbox</code>, <code>kanagawa</code>, <code>modus</code>, <code>nord</code>, <code>rose-pine</code>, <code>solarized</code>, <code>tokyo-night</code>, <code>vitesse</code>, <code>white</code>, <code>zenwritten</code>. Pick one with <strong>Switch Theme…</strong> in the palette or in Settings → Appearance; <code>mode</code> follows macOS by default.</p>
+        <p>Your own theme is a TOML file in <code>~/.nodio/themes/&lt;name&gt;.toml</code>, in the same format as kayet and nox, so themes are shared across the three apps:</p>
+        <pre class="code" data-lang="toml"><code>[dark]
+bg = "#1e1e2e"
+bg-sidebar = "#181825"
+text = "#cdd6f4"
+text-muted = "#9399b2"
+border = "#313244"
+accent = "#cba6f7"
+# optional: chart-1 … chart-8, tag-green, tag-blue …, positive, negative
+
+[light]
+bg = "#eff1f5"
+text = "#4c4f69"
+accent = "#8839ef"</code></pre>
+        <p>Chart colors are derived from the theme's accent and highlight colors when it doesn't set <code>chart-1</code>…<code>chart-8</code>.</p>
+      </section>
+
+      <section class="doc" id="files">
+        <h2><a class="anchor" href="#files">Files &amp; privacy</a></h2>
+        <table class="docs-table">
+          <thead><tr><th>Where</th><th>What</th></tr></thead>
+          <tbody>
+            <tr><td>your workspace</td><td>Your notes, folders and <code>.img/</code> folders. Nothing else.</td></tr>
+            <tr><td><code>~/.nodio/config.toml</code></td><td>Settings.</td></tr>
+            <tr><td><code>~/.nodio/workspaces/</code></td><td>Per-workspace state: pinned notes, expanded folders, history, table groupings.</td></tr>
+            <tr><td><code>~/.nodio/cache/</code></td><td>The search index, for instant start. Safe to delete.</td></tr>
+            <tr><td><code>~/.nodio/themes/</code></td><td>Your themes.</td></tr>
+            <tr><td><code>~/.nodio/models/</code></td><td>The speech model for <a href="#transcription">transcription</a>, when downloaded. Remove it in Settings → Transcription.</td></tr>
+            <tr><td>Keychain</td><td>The MCP token.</td></tr>
+          </tbody>
+        </table>
+        <p>nodio has no account and no telemetry, and nothing you write leaves your Mac. Recordings are transcribed on your Mac and the audio is never saved. The only network traffic is the update check (GitHub Releases), remote images your notes link to, and the speech model download when you ask for it. Everything in <code>~/.nodio/</code> can be deleted at any time without losing a note.</p>
+      </section>
+
+      <nav class="docs-end">
+        <a href="#top">↑ back to top</a>
+        <a href="https://github.com/pwittchen/nodio/edit/master/website/docs.html">edit this page on GitHub</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="nav-brand" href="/p/nodio/"><img src="../icon-ce6820gw.png" alt="" width="22" height="22"><span>nodio</span></a>
+        <p>The minimalistic note taking app for macOS. Free and open source.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="/p/nodio/docs/">Documentation</a></li>
+          <li><a href="/p/nodio/#download">Download</a></li>
+          <li><a href="https://github.com/pwittchen/nodio/releases">Releases</a></li>
+          <li><a href="https://github.com/pwittchen/nodio">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Resources</p>
+        <ul>
+          <li><a href="https://github.com/pwittchen/nodio#readme">README</a></li>
+          <li><a href="https://github.com/pwittchen/nodio/blob/master/SPEC.md">Specification</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="/p/horin/" target="_blank" rel="noopener">horin — calendar</a></li>
+          <li><a href="/p/nox/" target="_blank" rel="noopener">nox — terminal</a></li>
+          <li><a href="/p/kayet/" target="_blank" rel="noopener">kayet — text editor</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+          <li><a href="/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+        </ul>
+        <p class="footer-title">For AI Agents</p>
+        <ul>
+          <li><a href="/p/nodio/llms.txt">llms.txt</a></li>
+          <li><a href="/p/nodio/llms-full.txt">llms-full.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <a href="https://wittchen.io" target="_blank" rel="noopener">Piotr Wittchen</a> · <a href="https://vcu.sh/" target="_blank" rel="noopener">VCU</a></span>
+      <span>made in Poland, Europe 🇵🇱 🇪🇺</span>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

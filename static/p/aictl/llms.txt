@@ -1,0 +1,32 @@
+# aictl
+
+> aictl is a native AI agent for the terminal and the macOS desktop. One Rust engine (`aictl-core`) drives three surfaces: a single-binary CLI for macOS, Linux and Windows through WSL (`aictl-cli`), a native macOS desktop app (`aictl-desktop`, signed and notarized), and an OpenAI-compatible HTTP LLM proxy (`aictl-server`). Same agent loop, providers, tools, sessions, agents, skills, plugins, hooks, MCP, long-term memory, and security policy across all three. The CLI and desktop ship 113 cloud models across eight providers (OpenAI, Anthropic, Google Gemini, xAI Grok, Mistral, DeepSeek, Kimi, Z.ai), three local backends (Ollama, native GGUF via llama.cpp, native MLX on Apple Silicon), and an `aictl-server` provider that fronts every other one over HTTP — twelve providers behind one interface — plus 36 built-in tools, user-installable plugin tools, user-defined lifecycle hooks, MCP servers, and long-term memory.
+
+aictl is written in Rust and ships as a single binary with no runtime dependencies on macOS or Linux. The desktop app is macOS-only at this stage, signed with a Developer ID and notarized by Apple, and shares the same `~/.aictl/` directory (config, keys, sessions, agents, skills, hooks, MCP, audit, stats, memory) as the CLI — so anything you set up on one surface is immediately available on the other. API keys are stored in the system keyring (macOS Keychain or Linux Secret Service) with a transparent plain-text fallback. Every tool call passes through a security policy (CWD jail, shell allowlists, environment scrubbing, prompt-injection guard, output sanitization, per-session audit log, opt-in credential and PII redaction at the network boundary). The CLI and the server are also distributed as Docker images (`docker/cli.Dockerfile`, `docker/server.Dockerfile`). The project is open source under the PolyForm Noncommercial License 1.0.0; commercial use requires a separate license.
+
+## Site
+
+- [Home](https://wittchen.io/p/aictl/): What aictl is, with downloads for macOS and the terminal.
+- [Docs: Desktop](https://wittchen.io/p/aictl/docs/#desktop): aictl-desktop reference — download (Apple Silicon / Intel), workspace folder, sessions sidebar, chat & composer (model picker, agent / skill / MCP / plugins / tools / image / web / memory / auto-accept toggles, voice-to-text), workspace files pane, tool approvals, settings, keyboard shortcuts, shared state with the CLI, security policy, update and uninstall.
+- [Docs: Terminal](https://wittchen.io/p/aictl/docs/#terminal): aictl-cli reference — install, supported platforms, configuration, API keys, secure key storage, providers and models, usage modes, REPL commands, CLI flags, agents, skills, plugins, hooks, MCP, sessions, long-term memory, security policy.
+- [Docs: Server](https://wittchen.io/p/aictl/docs/#server): aictl-server, an OpenAI-compatible HTTP LLM proxy with built-in redaction, prompt-injection blocking, and audit logging. Pure proxy — no agent loop, no tools. Includes the REST API reference and use with Claude Code. The CLI can also select `aictl-server` as a provider to route every cloud call through it.
+- Homebrew: `brew install pwittchen/tap/aictl` installs the CLI (macOS, Linux, Windows through WSL), `brew install pwittchen/tap/aictl-server` the server, `brew install --cask pwittchen/tap/aictl-desktop` the macOS desktop app.
+- [install.sh](https://raw.githubusercontent.com/pwittchen/aictl/master/install.sh): The CLI one-liner installer (`curl -fsSL https://raw.githubusercontent.com/pwittchen/aictl/master/install.sh | sh`).
+- [install-server.sh](https://raw.githubusercontent.com/pwittchen/aictl/master/install-server.sh): The server one-liner installer (`curl -fsSL https://raw.githubusercontent.com/pwittchen/aictl/master/install-server.sh | sh`).
+
+## Source
+
+- [GitHub repository](https://github.com/pwittchen/aictl): Full source code (Cargo workspace: `aictl-core`, `aictl-cli`, `aictl-server`, `aictl-desktop`).
+- [README](https://github.com/pwittchen/aictl/blob/master/README.md): User-facing documentation.
+- [docs/ARCH.md](https://github.com/pwittchen/aictl/blob/master/docs/ARCH.md): Architecture notes.
+- [docs/SERVER.md](https://github.com/pwittchen/aictl/blob/master/docs/SERVER.md): aictl-server canonical reference (REST API, configuration, security, deployment).
+- [docs/DESIGN.md](https://github.com/pwittchen/aictl/blob/master/docs/DESIGN.md): Visual design system shared by the website and the desktop app.
+- [ROADMAP](https://github.com/pwittchen/aictl/blob/master/ROADMAP.md): Planned work.
+- [Releases](https://github.com/pwittchen/aictl/releases): Prebuilt CLI binaries for macOS and Linux on x86_64 and aarch64, plus signed and notarized macOS desktop app DMGs (Apple Silicon and Intel).
+- [Issues](https://github.com/pwittchen/aictl/issues): Bug reports and feature requests.
+- [LICENSE](https://github.com/pwittchen/aictl/blob/master/LICENSE): PolyForm Noncommercial License 1.0.0.
+
+## Contact
+
+- Author: Piotr Wittchen — <piotr@wittchen.io>
+- Commercial licensing inquiries: <piotr@wittchen.io>

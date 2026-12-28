@@ -1,0 +1,190 @@
+# nodio
+
+> Your knowledge. Your files. Your rules.
+> nodio is the minimalistic note taking app for macOS (macOS 14 Sonoma or newer, Apple Silicon),
+> built in Rust with Tauri 2, a Svelte 5 interface and a CodeMirror 6 editor. A simpler
+> alternative to Notion and Obsidian. Free and open source (Apache-2.0).
+> Author: Piotr Wittchen (https://wittchen.io). Source: https://github.com/pwittchen/nodio
+
+## Install
+
+- Homebrew: `brew install --cask pwittchen/tap/nodio` — installs nodio.app and links the `nodio` command
+- DMG: https://github.com/pwittchen/nodio/releases/latest/download/nodio-macos-aarch64.dmg
+  (signed and notarized); then nodio → Install Command Line Tool… links `/usr/local/bin/nodio`
+- nodio checks GitHub Releases at launch and once a day and offers Update / Skip This Version /
+  Later; `[updates] check_automatically = false` turns that off
+
+## Notes are files
+
+- The working directory (workspace) is a folder you choose; every note is a `.md` file in it and
+  folders are the only structure. No database, no proprietary format, no account, no cloud.
+- Images belonging to a note live in a `.img/` folder next to it; moving a note moves its images.
+- nodio writes nothing into the workspace except notes, folders and `.img/` folders. App state
+  (config, pinned notes, caches, search index) lives in `~/.nodio/`.
+- Autosave (600ms after typing pauses), atomic writes, external changes reload; a buffer with
+  unsaved edits gets a "Changed on disk — Reload / Keep mine" banner.
+- Edits made from the preview (checkboxes, cells, formats) change only the affected lines.
+- Git awareness: branch, GitHub mark, uncommitted changes, ahead / behind, file colors in the
+  tree. Git Sync (popover or palette) commits the workspace's changes with a proposed message the
+  user confirms, pulls the upstream's new commits (fast-forward, or a rebase of local commits that
+  is aborted on conflicts) and pushes. Otherwise nodio only reads the repository.
+
+## Links, daily notes and templates
+
+- Links between notes are plain relative Markdown links (`[Budget](../work/Budget.md#q1)`), valid
+  on GitHub. Typing `[[` in the editor lists notes and inserts such a link.
+- The preview ends with "Linked from N notes": every note linking to the open one, with the line.
+- Renaming or moving a note or folder (sidebar, palette, MCP `move_note`, CLI `move`) rewrites the
+  links to it and the moved notes' own relative links; only link destinations change
+  (`[notes] update_links`, on by default).
+- Open Today's Note (⌘⇧T) opens `Daily/YYYY-MM-DD.md` (`[notes] daily_folder`), created on first
+  use from `Templates/Daily.md` or a `# date` heading. A note named as a date is never renamed
+  from its heading.
+- Templates are notes in `Templates/` (`[notes] templates_folder`). New Note from Template… fills
+  in `{{date}}` (YYYY-MM-DD), `{{time}}` (HH:MM) and `{{title}}` (empty: type the title).
+  Checkboxes in templates are not tasks.
+
+## Editor and preview
+
+- Editor or preview, one at a time (⌘E / ⌘⇧P swap them), or side by side (`[ui] side_by_side`).
+- Read mode (⌘E), focus mode (⌘⇧J), full-width editor or preview.
+- Presentations: a note with `view: slides` in its front matter (New Slides creates one)
+  can be shown as full-window slides divided by `---` lines; other notes can't.
+- Preview: CommonMark + GFM tables, task lists, strikethrough, `==highlight==`, footnotes, autolinks, callouts
+  (`> [!NOTE]`), images; HTML sanitized, no scripts from notes.
+- Clickable checkboxes in the preview update the file (one undoable edit, saved immediately).
+- Editing in the preview (on by default, can be turned off): click any block, chart or table cell to edit its Markdown in place, or below the content to add text.
+- Smart Markdown: lists continue, ⌘B / ⌘I / ⌘⇧X / ⌘⇧C, ⌘L toggles a task, a slash menu inserts
+  blocks (heading, list, task list, quote, code, divider, table, chart, image, callout, emoji),
+  `:shortcode` emoji, tables align themselves, Tab / ⇧Tab move between cells.
+
+## Tables that compute
+
+A cell starting with `=` is a formula; the file keeps the formula, the preview shows the value.
+Optional settings live in an HTML comment above the table, invisible on GitHub:
+
+    <!-- nodio:table id=budget format="Amount: 0.00 €" options="Status: Todo, Done=green" -->
+    | Month | Amount         | Status |
+    |-------|---------------:|--------|
+    | Jan   | 1200           | Done   |
+    | Feb   | 980            | Todo   |
+    | Total | =SUM([Amount]) |        |
+
+- References: `B2`, `B2:D5`, whole columns `B` / `[Amount]`, own row `[@Amount]` / `@B`, other
+  tables `expenses!B2`, `expenses![Amount]`, `table2!B:B`.
+- Summary rows: trailing rows of formulas that aggregate a column are excluded from whole-column
+  references, so Total / Average / Max rows don't count each other.
+- Functions: SUM, AVG (AVERAGE), MIN, MAX, COUNT, COUNTA, COUNTBLANK, MEDIAN, PRODUCT, STDEV,
+  COUNTIF, SUMIF, AVGIF; CHECKED, PROGRESS; ROUND, FLOOR, CEIL, ABS, SQRT, POW, MOD; IF, AND,
+  OR, NOT, ISBLANK, IFERROR; CONCAT, LEN, UPPER, LOWER, TRIM, LEFT, RIGHT; TODAY, NOW, DATE,
+  DAYS, YEAR, MONTH, DAY, WEEKDAY; LOOKUP; SPARK (a sparkline in the cell).
+- Formats: `0`, `0.00`, `0%`, `0.00 €`, `$0`, `0 km`, `date:YYYY-MM-DD`, `bar` (progress bar).
+- Dropdown columns (`options`), colored by name (gray, brown, orange, yellow, green, blue,
+  purple, pink, red) or by position.
+- Errors: #REF!, #NAME?, #VALUE!, #DIV/0!, #CYCLE!, #PARSE!.
+- In the preview: Σ summary row, column menu (Calculate, Format, Turn into dropdown), view-only
+  sort, filter and group by, copy as CSV / Markdown, full width.
+- Inline formulas in prose: `` `=SUM(budget![Amount])` `` renders as its value.
+
+## Charts
+
+    ```chart
+    type: bar            # bar | hbar | line | area | pie | donut | scatter
+    data: budget         # table id; default: the nearest table above
+    x: Month
+    y: Amount, Budget    # one or more series
+    group: sum           # sum | avg | min | max | count | none
+    title: Monthly spending
+    stacked: false
+    ```
+
+Also `filter`, `sort`, `limit`, `colors`, `height`, `legend`, inline `values` / `labels`.
+Rendered to SVG from computed values, in the theme's chart colors; Copy / Save as PNG, Copy SVG.
+
+## Home screen
+
+Summary (default): a time-of-day greeting, recent notes, tasks with a filter by note, stats, a 16-week activity grid,
+plus optional pinned, folders and git widgets. Or the last note, the library of all notes
+(list or grid, filters, sort), or a chosen note as a dashboard.
+
+## MCP server
+
+Off by default; Settings → MCP or `Toggle MCP Server` in the palette. Streamable HTTP on
+127.0.0.1 (port 7339, endpoint /mcp), bearer token in the macOS Keychain, browser origins
+rejected. Access level `read` (default) or `read_write`; there is no delete tool.
+
+    claude mcp add --scope user nodio -- /Applications/nodio.app/Contents/MacOS/nodio mcp
+
+Tools: syntax_guide, check_note, list_notes, read_note, read_note_rendered, search, list_tasks,
+get_table, eval_formula, workspace_info; with read_write also create_note, update_note,
+append_to_note, toggle_task, move_note. Notes are resources (`nodio://note/<path>`). Every write
+is checked and problems are reported with their line, so agents can fix their own tables.
+
+## Command line
+
+    nodio list --tag project            # notes with a tag
+    nodio search "quarterly report"     # full-text search
+    nodio tasks                         # open tasks across the workspace
+    nodio toggle work/Plan.md 12        # check the task on line 12
+    nodio table Budget --csv            # a table's computed values
+    nodio eval Budget "SUM(expenses![Amount])"
+    echo "- [ ] call Anna" | nodio append Inbox
+    nodio new "Meeting" --folder meetings --open
+    nodio check Budget                  # problems; exit code 1 when there are any
+    nodio open Budget                   # show the note in the app
+    nodio mcp                           # the MCP stdio bridge
+
+Works whether the app runs or not; `-w / --workspace` picks another folder; `--json` everywhere.
+
+## Keyboard shortcuts
+
+⌘K command palette · ⌘P quick open · ⌘⇧F search · ⌘⇧R go to heading · ⌘N / ⌘⇧N new note /
+folder · ⌘W close note · ⌘⇧H home · ⌘⇧Y library · ⌘\ sidebar · ⌘⇧P preview · ⌘E read mode ·
+⌘⇧J focus mode · ⌘[ / ⌘] back / forward · ⌘⇧D pin · ⌘⇧O open workspace · ⌘⇧L appearance ·
+⌘, settings · ⌘F / ⌘⌥F find / replace · ⌘L toggle task · ⌘⌥T insert table
+
+## Configuration
+
+`~/.nodio/config.toml`, edited in Settings (⌘,) or as text:
+
+    [workspace]
+    path = "~/.nodio/workspace"
+
+    [home]
+    screen = "summary"               # "last_note" | "library" | "note"
+    widgets = ["recent", "tasks", "stats", "activity"]
+
+    [ui]
+    theme = "nodio"                  # or a bundled theme, or ~/.nodio/themes/<name>.toml
+    mode = "system"                  # "system" | "light" | "dark"
+    side_by_side = false
+
+    [editor]
+    font_family = "mono"
+    max_line_width = 72
+    vim = false
+
+    [sheets]
+    decimal_separator = "."
+    thousands_separator = ","
+    currency = ""
+
+    [mcp]
+    enabled = false
+    access = "read"                  # "read" | "read_write"
+    port = 7339
+
+## Themes
+
+Built-in `nodio` palette plus 1984, ayu, bluloco, catppuccin, everforest, flexoki, github,
+gruvbox, kanagawa, modus, nord, rose-pine, solarized, tokyo-night, vitesse, white, zenwritten —
+the same format as kayet and nox.
+
+## Contact & Support
+
+Piotr Wittchen, software engineer and creator of nodio. Questions, feedback or bug reports: piotr@wittchen.io. I am available for contracts, project development and consulting.
+
+- Email: [piotr@wittchen.io](mailto:piotr@wittchen.io)
+- Website: [wittchen.io](https://wittchen.io)
+- GitHub: [github.com/pwittchen](https://github.com/pwittchen)
+- Source code: [github.com/pwittchen/nodio](https://github.com/pwittchen/nodio)

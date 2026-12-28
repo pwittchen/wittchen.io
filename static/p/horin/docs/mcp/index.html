@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI agents (MCP) — horin docs</title>
+  <meta name="description" content="Connect Claude Code, Claude Desktop and other AI clients to your calendar with horin’s local MCP server, and control what they can do.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="horin">
+  <meta property="og:title" content="AI agents (MCP) — horin docs">
+  <meta property="og:description" content="Connect Claude Code, Claude Desktop and other AI clients to your calendar with horin’s local MCP server, and control what they can do.">
+  <meta property="og:image" content="https://horin.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../../favicon-xxsxcy3t.png">
+  <link rel="apple-touch-icon" href="../../icon-75adw7sf.png">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("horin-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  
+  <script
+    defer
+    data-website-id="dfid_UTA5cBZyNEHkYjs0IqfbB"
+    data-domain="horin.app"
+    src="https://datafa.st/js/script.cookieless.js">
+  </script>
+<link rel="stylesheet" crossorigin href="./index-e5v01159.css"><script type="module" crossorigin src="./index-kzrfgdzh.js"></script></head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="/p/horin/">
+      <img src="../../icon-75adw7sf.png" alt="" width="22" height="22">
+      <span>horin</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/p/horin/#features">features</a>
+      <a href="/p/horin/docs/" aria-current="page">docs</a>
+      <a href="/p/horin/#download">install</a>
+      <a href="https://github.com/pwittchen/horin" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+        <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="docs">
+    <aside class="docs-side">
+    <!-- docs.js searches the page's text; without it there is no field. -->
+    <div class="d-search" role="search" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="d-results" role="status" hidden></div>
+    <details class="docs-nav" open>
+      <summary>Contents</summary>
+      <nav aria-label="Documentation">
+        <ul class="d-pages">
+          <li><a href="/p/horin/docs/">Calendars &amp; settings</a></li>
+          <li><a href="/p/horin/docs/mcp/" aria-current="page">AI agents (MCP)</a></li>
+          <li><a href="/p/horin/docs/cli/">Command line</a></li>
+        </ul>
+        <p>Set up</p>
+        <ul>
+          <li><a href="#turn-on">Turn it on</a></li>
+          <li><a href="#claude-code">Claude Code</a></li>
+          <li><a href="#claude-desktop">Claude Desktop</a></li>
+          <li><a href="#other-clients">Other clients</a></li>
+        </ul>
+        <p>Use</p>
+        <ul>
+          <li><a href="#ask">What to ask</a></li>
+          <li><a href="#permissions">What agents can do</a></li>
+          <li><a href="#tools">Tools</a></li>
+        </ul>
+        <p>Help</p>
+        <ul>
+          <li><a href="#privacy">Privacy and security</a></li>
+          <li><a href="#mcp-troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+    </details>
+    </aside>
+    <main class="docs-main">
+<h1>AI agents (MCP)</h1>
+<p class="d-lead">horin can run a local MCP server, so Claude Code, Claude Desktop and other AI clients can read your calendar, find free time and, if you allow it, add and change events.</p>
+
+<h2 id="turn-on">Turn it on</h2>
+<p>The server is off by default.</p>
+<ol>
+<li>Open <strong>Settings → MCP</strong> and turn on <strong>Enable MCP server</strong>. It starts right away.</li>
+<li>Next to <strong>Copy client config</strong>, click the name of your client.</li>
+<li>Paste what you copied into the client, as described below.</li>
+</ol>
+<p>The server works while horin runs, also with its window closed. A plug icon at the bottom left of the sidebar shows that it’s on, and a green dot means a client used it in the last 5 minutes.</p>
+
+<h2 id="claude-code">Claude Code</h2>
+<p>Run this in a terminal:</p>
+<pre><code>claude mcp add --scope user horin -- /Applications/horin.app/Contents/MacOS/horin mcp</code></pre>
+
+<p>Then ask something like “what’s on my calendar tomorrow?”.</p>
+
+<h2 id="claude-desktop">Claude Desktop</h2>
+<p>In Claude Desktop, open <strong>Settings → Developer → Edit Config</strong> and add horin to the file. If it already lists other servers, put the <code>horin</code> part next to them. Restart Claude Desktop afterwards.</p>
+<pre><code>{
+  "mcpServers": {
+    "horin": {
+      "command": "/Applications/horin.app/Contents/MacOS/horin",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+
+
+<h2 id="other-clients">Other clients</h2>
+<p>Clients that start a command (stdio) can use the same one: <code>horin mcp</code>. It passes requests on to the running app and finds the port and the token by itself.</p>
+<p>Clients that connect over HTTP need the address and the token. <strong>Copy client config → HTTP</strong> copies both:</p>
+<pre><code>{
+  "mcpServers": {
+    "horin": {
+      "type": "http",
+      "url": "http://127.0.0.1:7387/mcp",
+      "headers": { "Authorization": "Bearer &lt;token&gt;" }
+    }
+  }
+}</code></pre>
+
+<div class="d-note"><p>This config contains your token, so keep it private. If it leaks, click <strong>Regenerate</strong> in <strong>Settings → MCP</strong>: the old token stops working at once.</p></div>
+
+<h2 id="ask">What to ask</h2>
+<ul>
+<li>What’s on my plate tomorrow?</li>
+<li>Find a free hour on Thursday afternoon.</li>
+<li>Block two hours for deep work every weekday morning next week.</li>
+<li>When did I last see the dentist?</li>
+<li>Show me next Friday in horin.</li>
+</ul>
+
+<h2 id="permissions">What agents can do</h2>
+<p>You decide in <strong>Settings → MCP</strong>:</p>
+<ul>
+<li><strong>Allow creating and changing events:</strong> on by default. Turn it off and agents can only read.</li>
+<li><strong>Calendars:</strong> the calendars agents can see. Until you choose some, they see all of them, <em>including those hidden in the sidebar</em>.</li>
+</ul>
+<p>Some limits always apply. Agents can’t change or delete events that have other guests, can’t invite anyone and can’t write to read-only calendars.</p>
+<p>Changes show up in horin right away with a short message, and <kbd>⌘Z</kbd> undoes them. <strong>Recent activity</strong> in the same tab lists the last 50 requests.</p>
+
+<h2 id="tools">Tools</h2>
+<p>What the server offers to clients. Times are ISO 8601 with an offset, such as <code>2026-12-03T09:00:00+01:00</code>; all-day events use plain dates.</p>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="list_calendars"><td><code>list_calendars</code></td><td>Accounts and their calendars, with ids and whether events can be added.</td></tr>
+<tr id="list_events"><td><code>list_events</code></td><td>Events between two times, at most 31 days per call.</td></tr>
+<tr id="get_event"><td><code>get_event</code></td><td>Everything about one event: notes, guests, repeats, alerts and the meeting link.</td></tr>
+<tr id="search_events"><td><code>search_events</code></td><td>Searches titles, locations and notes, by default a year back and a year ahead.</td></tr>
+<tr id="next_event"><td><code>next_event</code></td><td>The event the menu bar shows, with the time until it starts or ends.</td></tr>
+<tr id="find_free_time"><td><code>find_free_time</code></td><td>Free slots of a given length. By default on weekdays, 09:00–18:00. <a href="/p/horin/docs/#free-time">All-day events</a> don’t count unless you or the agent choose so.</td></tr>
+<tr id="create_event"><td><code>create_event</code></td><td>Adds an event, with a calendar, location, notes, URL, alerts and a simple repeat.</td></tr>
+<tr id="update_event"><td><code>update_event</code></td><td>Changes an event, or this and the following ones of a series.</td></tr>
+<tr id="delete_event"><td><code>delete_event</code></td><td>Deletes an event, or this and the following ones of a series.</td></tr>
+<tr id="open_in_horin"><td><code>open_in_horin</code></td><td>Brings horin forward on a day or an event.</td></tr>
+</tbody></table></div>
+
+<p>With changes turned off, <code>create_event</code>, <code>update_event</code> and <code>delete_event</code> aren’t offered at all.</p>
+
+<h2 id="privacy">Privacy and security</h2>
+<ul>
+<li>The server listens on <code>127.0.0.1</code> only, so other computers can’t reach it. It refuses requests from web pages.</li>
+<li>Every request needs the token, which horin keeps in the macOS Keychain.</li>
+<li>horin itself sends nothing to an AI service. What an agent reads goes to the client you connected, and to the AI model behind it.</li>
+<li>Anyone can send you an invitation, so event titles and notes can contain text meant to mislead an agent. horin tells clients to treat it as untrusted, but check what an agent did before you rely on it.</li>
+</ul>
+
+<h2 id="mcp-troubleshooting">Troubleshooting</h2>
+<h3 id="not-running">“horin is not running or its MCP server is off”</h3>
+<p>Open horin and check that <strong>Enable MCP server</strong> is on. To have it always there, turn on <strong>Launch at login</strong> in <strong>Settings → General</strong>.</p>
+<h3 id="port-taken">The port is taken</h3>
+<p>horin uses port 7387, or the next free one after it. <strong>Status</strong> in <strong>Settings → MCP</strong> shows which. Clients set up with <code>horin mcp</code> follow by themselves; for HTTP, copy the config again.</p>
+<h3 id="calendar-not-seen">An agent doesn’t see a calendar</h3>
+<p>Check <strong>Calendars</strong> in <strong>Settings → MCP</strong>. If it’s limited to some calendars, new ones aren’t included until you add them.</p>
+<p class="d-next"><a href="/p/horin/docs/cli/">Next: Command line →</a></p>
+<p class="d-edit"><a href="https://github.com/pwittchen/horin/edit/master/website/docs/mcp/index.html">Edit this page on GitHub</a></p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="nav-brand" href="/p/horin/"><img src="../../icon-75adw7sf.png" alt="" width="22" height="22"><span>horin</span></a>
+        <p>A minimalistic, fast, native calendar for macOS. Free and open source.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="/p/horin/#download">Download</a></li>
+          <li><a href="https://github.com/pwittchen/horin/releases">Releases</a></li>
+          <li><a href="https://github.com/pwittchen/horin">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Docs</p>
+        <ul>
+          <li><a href="/p/horin/docs/">Calendars &amp; settings</a></li>
+          <li><a href="/p/horin/docs/mcp/">AI agents (MCP)</a></li>
+          <li><a href="/p/horin/docs/cli/">Command line</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="/p/nodio/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="/p/nox/" target="_blank" rel="noopener">nox — terminal</a></li>
+          <li><a href="/p/kayet/" target="_blank" rel="noopener">kayet — text editor</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+          <li><a href="/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+        </ul>
+        <p class="footer-title">For AI Agents</p>
+        <ul>
+          <li><a href="/p/horin/llms.txt">llms.txt</a></li>
+          <li><a href="/p/horin/llms-full.txt">llms-full.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <a href="https://wittchen.io" target="_blank" rel="noopener">Piotr Wittchen</a> · <a href="https://vcu.sh/" target="_blank" rel="noopener">VCU</a></span>
+      <span>made in Poland, Europe 🇵🇱 🇪🇺</span>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

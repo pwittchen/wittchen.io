@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command line — horin docs</title>
+  <meta name="description" content="Every command and option of the horin command line tool: agenda, search, free time, and creating, changing and deleting events.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="horin">
+  <meta property="og:title" content="Command line — horin docs">
+  <meta property="og:description" content="Every command and option of the horin command line tool: agenda, search, free time, and creating, changing and deleting events.">
+  <meta property="og:image" content="https://horin.app/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="../../favicon-xxsxcy3t.png">
+  <link rel="apple-touch-icon" href="../../icon-75adw7sf.png">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("horin-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  
+  <script
+    defer
+    data-website-id="dfid_UTA5cBZyNEHkYjs0IqfbB"
+    data-domain="horin.app"
+    src="https://datafa.st/js/script.cookieless.js">
+  </script>
+<link rel="stylesheet" crossorigin href="./index-e5v01159.css"><script type="module" crossorigin src="./index-5rddx799.js"></script></head>
+<body>
+  <header class="nav">
+    <a class="nav-brand" href="/p/horin/">
+      <img src="../../icon-75adw7sf.png" alt="" width="22" height="22">
+      <span>horin</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/p/horin/#features">features</a>
+      <a href="/p/horin/docs/" aria-current="page">docs</a>
+      <a href="/p/horin/#download">install</a>
+      <a href="https://github.com/pwittchen/horin" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+        <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="docs">
+    <aside class="docs-side">
+    <!-- docs.js searches the page's text; without it there is no field. -->
+    <div class="d-search" role="search" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+      <input type="search" placeholder="Search docs" aria-label="Search docs" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="d-results" role="status" hidden></div>
+    <details class="docs-nav" open>
+      <summary>Contents</summary>
+      <nav aria-label="Documentation">
+        <ul class="d-pages">
+          <li><a href="/p/horin/docs/">Calendars &amp; settings</a></li>
+          <li><a href="/p/horin/docs/mcp/">AI agents (MCP)</a></li>
+          <li><a href="/p/horin/docs/cli/" aria-current="page">Command line</a></li>
+        </ul>
+        <p>Getting started</p>
+        <ul>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+        </ul>
+        <p>Commands</p>
+        <ul>
+          <li><a href="#agenda">Agenda commands</a></li>
+          <li><a href="#event-commands">Event commands</a></li>
+          <li><a href="#app-commands">App commands</a></li>
+          <li><a href="#options">Options for every command</a></li>
+        </ul>
+        <p>Writing things</p>
+        <ul>
+          <li><a href="#when">Days and times</a></li>
+          <li><a href="#names">Events and calendars by name</a></li>
+        </ul>
+        <p>Scripting</p>
+        <ul>
+          <li><a href="#examples">Examples</a></li>
+          <li><a href="#scripts">In scripts</a></li>
+        </ul>
+      </nav>
+    </details>
+    </aside>
+    <main class="docs-main">
+<h1>Command line</h1>
+<p class="d-lead">The <code>horin</code> command shows your agenda, searches, finds free time and creates, changes or deletes events, from a terminal or a script.</p>
+<pre><code>horin today
+horin add "Deep work" tomorrow 9:00-11:00 --calendar Work
+horin free 1h --days 3
+horin next</code></pre>
+
+
+<h2 id="install">Install</h2>
+<ul>
+<li><strong>Homebrew:</strong> <code>brew install --cask pwittchen/tap/horin</code> sets up the command for you.</li>
+<li><strong>DMG:</strong> open horin and choose <strong>horin → Install Command Line Tool…</strong>, or use <strong>Settings → Terminal</strong>. macOS may ask for your password.</li>
+</ul>
+<p>Check that it works:</p>
+<pre><code>horin version</code></pre>
+
+
+<h2 id="how-it-works">How it works</h2>
+<p>macOS gives calendar access to apps, not to terminals, so the command asks the horin app to do the work. If horin isn’t running, the command starts it in the background. Open horin once first and <a href="/p/horin/docs/#access">allow calendar access</a>.</p>
+<p>Changes show up in horin right away, and <kbd>⌘Z</kbd> there undoes them.</p>
+<p>You see the calendars that are visible in horin’s sidebar, unless you pick others with <code>--calendar</code>. The limits for <a href="/p/horin/docs/mcp/#permissions">AI agents</a> don’t apply here.</p>
+
+<h2 id="agenda">Agenda commands</h2>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="today"><td><code>horin today</code></td><td>Today’s events.</td></tr>
+<tr id="tomorrow"><td><code>horin tomorrow</code></td><td>Tomorrow’s events.</td></tr>
+<tr id="week"><td><code>horin week</code></td><td>Today and the next 6 days.</td></tr>
+<tr id="agenda-days"><td><code>horin agenda [day] [last day]</code></td><td>Events day by day, 7 days from today by default. <code>--days N</code> sets how many.</td></tr>
+<tr id="next"><td><code>horin next</code></td><td>The event the menu bar shows, with the time until it starts or ends.</td></tr>
+<tr id="search"><td><code>horin search &lt;text&gt;</code></td><td>Events with every word in the title, location or notes, from a year back to a year ahead. <code>--from DAY</code> and <code>--to DAY</code> change the range.</td></tr>
+<tr id="show"><td><code>horin show &lt;event&gt;</code></td><td>Everything about an event.</td></tr>
+<tr id="free"><td><code>horin free &lt;duration&gt;</code></td><td>Free slots of at least that length in the next 7 days. See <a href="#free-options">options</a>.</td></tr>
+<tr id="calendars"><td><code>horin calendars</code></td><td>Accounts and their calendars, with read-only and hidden ones marked.</td></tr>
+</tbody></table></div>
+
+<h3 id="free-options">Options of horin free</h3>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="free-from"><td><code>--from DAY</code></td><td>Start on this day instead of now.</td></tr>
+<tr id="free-days"><td><code>--days N</code></td><td>How many days to look at.</td></tr>
+<tr id="free-hours"><td><code>--hours 08:00-17:00</code></td><td>The hours to look in. The default is 09:00–18:00; <code>any</code> means the whole day.</td></tr>
+<tr id="free-weekends"><td><code>--weekends</code></td><td>Include Saturday and Sunday.</td></tr>
+<tr id="free-all-day"><td><code>--all-day</code></td><td>Count all-day events as busy. By default only those in <a href="/p/horin/docs/#free-time">calendars you chose</a> are.</td></tr>
+</tbody></table></div>
+
+
+<h2 id="event-commands">Event commands</h2>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="add"><td><code>horin add &lt;title&gt; &lt;when&gt;</code></td><td>Creates an event. <code>--for DURATION</code> sets its length.</td></tr>
+<tr id="edit"><td><code>horin edit &lt;event&gt;</code></td><td>Changes an event with <code>--title</code>, <code>--start WHEN</code>, <code>--end WHEN</code>, <code>--for DURATION</code> or the options below.</td></tr>
+<tr id="delete"><td><code>horin delete &lt;event&gt;</code></td><td>Deletes an event.</td></tr>
+</tbody></table></div>
+
+<p>For a repeating event, <code>--future</code> makes <code>edit</code> and <code>delete</code> apply to this event and the following ones.</p>
+<p>An event moved with <code>--start</code> keeps its length unless you also give <code>--end</code> or <code>--for</code>. If you give only a time, the event stays on its day.</p>
+<h3 id="event-options">Event options</h3>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="opt-calendar"><td><code>-c, --calendar &lt;calendar&gt;</code></td><td>The event’s calendar. New events go to your <a href="/p/horin/docs/#default-calendar">default calendar</a>.</td></tr>
+<tr id="opt-location"><td><code>--location &lt;text&gt;</code></td><td>Location.</td></tr>
+<tr id="opt-notes"><td><code>--notes &lt;text&gt;</code></td><td>Notes. <code>--notes -</code> reads them from standard input.</td></tr>
+<tr id="opt-url"><td><code>--url &lt;url&gt;</code></td><td>A link.</td></tr>
+<tr id="opt-alert"><td><code>--alert &lt;minutes&gt;</code></td><td>An alert this long before the start, such as <code>10</code> or <code>1h</code>. Repeat it for more alerts; <code>none</code> removes them.</td></tr>
+<tr id="opt-repeat"><td><code>--repeat &lt;rule&gt;</code></td><td><code>never</code>, <code>daily</code>, <code>weekdays</code>, <code>weekly</code>, <code>biweekly</code>, <code>monthly</code> or <code>yearly</code>.</td></tr>
+<tr id="opt-until"><td><code>--until &lt;day&gt;</code></td><td>The last day of the series.</td></tr>
+<tr id="opt-free"><td><code>--free, --busy</code></td><td>Show the event as free or busy.</td></tr>
+</tbody></table></div>
+
+<p>You can’t add guests: macOS doesn’t let apps do that.</p>
+
+<h2 id="app-commands">App commands</h2>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="open"><td><code>horin open [day | event]</code></td><td>Brings horin to the front, on a day or an event if you name one.</td></tr>
+<tr id="mcp"><td><code>horin mcp</code></td><td>Connects <a href="/p/horin/docs/mcp/">AI clients</a> to horin.</td></tr>
+<tr id="help"><td><code>horin help</code></td><td>Lists all commands and options.</td></tr>
+<tr id="version"><td><code>horin version</code></td><td>Prints the version.</td></tr>
+</tbody></table></div>
+
+
+<h2 id="when">Days and times</h2>
+<ul>
+<li><strong>Days:</strong> <code>today</code>, <code>tomorrow</code>, <code>yesterday</code>, a weekday such as <code>fri</code> (the next one, today included), <code>+3</code> (in three days) or <code>2026-12-24</code>.</li>
+<li><strong>Times:</strong> <code>9</code>, <code>09:30</code>, <code>9am</code>, <code>2:15pm</code>, <code>noon</code> or <code>midnight</code>.</li>
+<li><strong>Durations:</strong> minutes, such as <code>90</code>, or <code>45m</code>, <code>1h</code>, <code>1h30m</code>, <code>2d</code>.</li>
+</ul>
+<p>Put them together to say when an event is:</p>
+<div class="d-table"><table>
+<thead><tr><th>You write</th><th>It means</th></tr></thead>
+<tbody>
+<tr><td><code>tomorrow 9:30</code></td><td>Tomorrow at 9:30, for the default length</td></tr>
+<tr><td><code>fri 14:00-15:30</code></td><td>Friday, 14:00 to 15:30</td></tr>
+<tr><td><code>fri 2pm to 3:30pm</code></td><td>The same</td></tr>
+<tr><td><code>22:00-1:00</code></td><td>Today at 22:00 until 1:00 the next day</td></tr>
+<tr><td><code>2026-12-24</code></td><td>An all-day event</td></tr>
+<tr><td><code>mon - wed</code></td><td>An all-day event from Monday to Wednesday</td></tr>
+<tr><td><code>+3 9:00 --for 45m</code></td><td>In three days at 9:00, for 45 minutes</td></tr>
+</tbody></table></div>
+
+
+<h2 id="names">Events and calendars by name</h2>
+<p>Name an <strong>event</strong> by its title: horin takes the next event with exactly that title. If there is none, it lists the closest ones. You can also use an id, shown with <code>--ids</code>.</p>
+<p>Name a <strong>calendar</strong> by its title, or as <code>Account/Name</code> if two accounts have one with the same name. Ids work too.</p>
+
+<h2 id="options">Options for every command</h2>
+<div class="d-table d-ref"><table>
+<thead><tr><th>Option</th><th>What it does</th></tr></thead>
+<tbody>
+<tr id="all-calendar"><td><code>-c, --calendar &lt;calendar&gt;</code></td><td>Only these calendars. Repeat it for more.</td></tr>
+<tr id="all-ids"><td><code>--ids</code></td><td>Show event and calendar ids.</td></tr>
+<tr id="all-json"><td><code>--json</code></td><td>Print JSON, for scripts.</td></tr>
+<tr id="all-help"><td><code>-h, --help</code></td><td>Show the usage.</td></tr>
+</tbody></table></div>
+
+<p>Options can go anywhere after the command. Put <code>--</code> before text that starts with a dash.</p>
+
+<h2 id="examples">Examples</h2>
+<h3 id="ex-shell">Your day when a terminal opens</h3>
+<p>Add this to <code>~/.zshrc</code>:</p>
+<pre><code>horin today 2&gt;/dev/null</code></pre>
+
+<h3 id="ex-status-bar">The next meeting in a status bar</h3>
+<p>For tmux or SketchyBar. Needs <code>jq</code>.</p>
+<pre><code>horin next --json | jq -r 'if .event then "\(.event.title) · \(.relative)" else "" end'</code></pre>
+
+<h3 id="ex-focus">Focus time every weekday for a month</h3>
+<pre><code>horin add "Focus" mon 9:00-11:00 --repeat weekdays --until +30 --busy</code></pre>
+
+<h3 id="ex-move">Move the next standup to 9:30</h3>
+<pre><code>horin edit Standup --start 9:30</code></pre>
+
+<h3 id="ex-notes">Notes from a file</h3>
+<pre><code>horin add "Planning" fri 14:00-15:00 --notes - &lt; agenda.md</code></pre>
+
+<h3 id="ex-csv">Next week as CSV</h3>
+<pre><code>horin agenda mon --days 7 --json | jq -r '.events[] | [.start, .end, .title, .calendar] | @csv'</code></pre>
+
+
+<h2 id="scripts">In scripts</h2>
+<p>Output is plain text without colors when it doesn’t go to a terminal, or when <code>NO_COLOR</code> is set. The exit code tells what happened:</p>
+<div class="d-table"><table>
+<thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>0</code></td><td>Done</td></tr>
+<tr><td><code>1</code></td><td>Something failed; the message is on standard error</td></tr>
+<tr><td><code>2</code></td><td>Wrong usage: an unknown command or option, a missing argument, or a day or time horin can’t read</td></tr>
+</tbody></table></div>
+<p class="d-edit"><a href="https://github.com/pwittchen/horin/edit/master/website/docs/cli/index.html">Edit this page on GitHub</a></p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="nav-brand" href="/p/horin/"><img src="../../icon-75adw7sf.png" alt="" width="22" height="22"><span>horin</span></a>
+        <p>A minimalistic, fast, native calendar for macOS. Free and open source.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="/p/horin/#download">Download</a></li>
+          <li><a href="https://github.com/pwittchen/horin/releases">Releases</a></li>
+          <li><a href="https://github.com/pwittchen/horin">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Docs</p>
+        <ul>
+          <li><a href="/p/horin/docs/">Calendars &amp; settings</a></li>
+          <li><a href="/p/horin/docs/mcp/">AI agents (MCP)</a></li>
+          <li><a href="/p/horin/docs/cli/">Command line</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="/p/nodio/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="/p/nox/" target="_blank" rel="noopener">nox — terminal</a></li>
+          <li><a href="/p/kayet/" target="_blank" rel="noopener">kayet — text editor</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+          <li><a href="/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+        </ul>
+        <p class="footer-title">For AI Agents</p>
+        <ul>
+          <li><a href="/p/horin/llms.txt">llms.txt</a></li>
+          <li><a href="/p/horin/llms-full.txt">llms-full.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <a href="https://wittchen.io" target="_blank" rel="noopener">Piotr Wittchen</a> · <a href="https://vcu.sh/" target="_blank" rel="noopener">VCU</a></span>
+      <span>made in Poland, Europe 🇵🇱 🇪🇺</span>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

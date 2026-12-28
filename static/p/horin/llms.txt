@@ -1,0 +1,48 @@
+# horin
+
+> horin is a minimalistic, fast, native calendar for macOS (macOS 14+, Apple Silicon and Intel),
+> built in Rust with Tauri. Free and open source (Apache-2.0). No sign-in, no telemetry, no
+> built-in AI.
+
+## Install
+
+- Homebrew: `brew install --cask pwittchen/tap/horin` (installs horin.app and the `horin` command)
+- DMG, Apple Silicon: https://github.com/pwittchen/horin/releases/latest/download/horin-macos-aarch64.dmg
+- DMG, Intel: https://github.com/pwittchen/horin/releases/latest/download/horin-macos-x86_64.dmg
+- Update: horin checks GitHub Releases and offers to install new versions; `brew upgrade --greedy` works too
+
+## Features
+
+- No sign-in: Google, iCloud, Exchange and CalDAV accounts come from System Settings → Internet
+  Accounts through Apple's EventKit; horin never talks to Google and holds no API keys
+- Day, Week, Month and Year views, a mini month, calendars grouped by account, shown or hidden
+- Create events by dragging on the grid or pressing `C`; move, resize, edit, delete; undo with ⌘Z;
+  alerts as macOS notifications
+- Join button for Google Meet, Zoom, Teams, Webex and Slack links
+- Menu bar item with the next event and a countdown (`Design review · in 12m`) and a popover
+  with today's agenda; styles: event_and_countdown, countdown, icon, off
+- Keyboard-first: command palette (⌘K) with event search, single-key navigation, global shortcut ⌃⌥⌘C
+- World clocks and an optional secondary time zone column
+- Optional local MCP server for AI agents (off by default): list_calendars, list_events,
+  get_event, search_events, next_event, find_free_time, create_event, update_event,
+  delete_event, open_in_horin
+- The `horin` command line tool: agenda, search, free time, create / edit / delete events, --json
+- Configuration in `~/.horin/config.toml`, applied live; a Settings window (⌘,) edits the same file
+- 17 bundled themes plus the built-in `horin` palette, light and dark, following the system
+
+## Links
+
+- Full description (features, MCP, CLI, shortcuts, config): /llms-full.txt
+- Docs (setting up calendars, every setting): https://wittchen.io/p/horin/docs/
+- Docs, AI agents (MCP): https://wittchen.io/p/horin/docs/mcp/
+- Docs, command line: https://wittchen.io/p/horin/docs/cli/
+- Source: https://github.com/pwittchen/horin
+- README: https://raw.githubusercontent.com/pwittchen/horin/master/README.md
+- Specification: https://raw.githubusercontent.com/pwittchen/horin/master/SPEC.md
+- Command line: https://raw.githubusercontent.com/pwittchen/horin/master/docs/cli.md
+- Releases: https://github.com/pwittchen/horin/releases
+
+## Contact
+
+- [Email](mailto:piotr@wittchen.io): questions, feedback and bug reports
+- [Author's website](https://wittchen.io)

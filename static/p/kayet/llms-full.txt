@@ -1,0 +1,108 @@
+# kayet
+
+> kayet is a quiet, distraction-free text editor for macOS (Apple Silicon and Intel), built with Rust and Tauri 2 with a CodeMirror 6 frontend. When you are writing, the only thing on screen is your text. It is free and open source under the Apache License 2.0, with no paid tiers, no feature gating and no telemetry.
+
+- Website: https://wittchen.io/p/kayet/
+- Source code: https://github.com/pwittchen/kayet
+- Download for Apple Silicon: https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-aarch64.dmg (signed and notarized)
+- Download for Intel: https://github.com/pwittchen/kayet/releases/latest/download/kayet-macos-x86_64.dmg (signed and notarized)
+- Homebrew: `brew install --cask pwittchen/tap/kayet`
+- Documentation: https://wittchen.io/p/kayet/docs/
+- Specification: https://raw.githubusercontent.com/pwittchen/kayet/master/SPEC.md
+
+## Features
+
+- **Hidden chrome.** The title bar, traffic lights and controls stay out of sight until the cursor reaches the top of the window, then fade away again. Typing hides them immediately. `⌘.` shows them from the keyboard.
+- **Zen mode.** Keeps the current line vertically centered and dims everything but the paragraph being written.
+- **Live Markdown preview.** A resizable split pane that renders CommonMark plus GitHub tables, task lists, strikethrough and footnotes as you type, with scroll sync. Hidden by default; only available for `.md` / `.markdown` files.
+- **Workspace tree.** An optional file tree for a folder of notes (default `~/.kayet/workspace`), hidden by default. Supports creating, renaming, revealing in Finder and moving files to the Trash, and updates live when files change on disk.
+- **Tabs, only when needed.** With a second document open, a tab strip takes the place of the title. Each tab keeps its own undo history, selection and scroll position, and open tabs are restored on launch.
+- **Find anything.** Go to any workspace file with `⌘P`, search the text of the whole workspace with `⌘⇧F`, or find and replace (match case, regular expressions, whole words) in a slim bar at the bottom of the editor.
+- **Command palette.** `⌘K` lists every command with its shortcut; fuzzy search finds any command in a couple of keystrokes. Context commands appear only when they apply.
+- **Presentation mode.** A Markdown document (`.md` / `.markdown`, or an untitled one) can be presented as slides, one per section separated by a `---` line (lines inside fenced code blocks don't count). The presentation icon in the title bar (or the command palette) shows the document as currently edited, unsaved changes included, one slide at a time in the whole window, with previous / next buttons on the sides and the slide number (e.g. `2 / 10`) in the lower right corner. `←` / `→` (also Space, Page Up / Down, Home / End) move between slides; `Esc` or the exit icon returns to editing. Not available for code and other files.
+- **Export to HTML and PDF.** Turns a Markdown document into a self-contained web page (images embedded) or a paginated PDF with the same typography as the preview.
+- **Markdown that keeps up.** Lists and block quotes continue on Enter, `⌘B` / `⌘I` toggle bold / italic, pasting a URL over selected text makes a link, and pasted images are saved next to the file.
+- **Code highlighting.** Source code and data/config files are highlighted by file extension with a muted palette; highlighting can be turned off.
+- **Never lose a word.** Unsaved changes in every tab are backed up as you type; if kayet quits unexpectedly, it offers to restore them on the next launch.
+- **Spell check.** Optional native macOS spelling underlines for prose (Markdown and plain text, never code). Nothing is corrected automatically.
+- **Light and dark.** Follows the system appearance, or pick a theme yourself. Seventeen color themes are built in: ten quiet ones (Catppuccin, Everforest, Flexoki, gruvbox, Kanagawa, Nord, Rosé Pine, Solarized, Tokyo Night, Zenwritten), high-contrast Modus and ports of six VS Code themes (1984, Ayu, Bluloco, GitHub, Vitesse, White), switched from the command palette (Switch Theme…) or with `theme = "<name>"`; more are TOML files in `~/.kayet/themes/`. Nord is dark only.
+- **Terminal and Finder.** The `kayet` shell command (installed from the app menu) opens a file or makes a folder the workspace: `kayet notes.md`, `kayet .`. `.md` and `.txt` files open from Finder via Open With → kayet.
+- **App updates.** kayet checks GitHub Releases at launch and daily, and installs a new version in place after verifying its signature.
+- **Native and fast.** Rust and Tauri under the hood; starts instantly and stays small.
+
+## Keyboard shortcuts
+
+| Action | Shortcut |
+|---|---|
+| Command palette | `⌘K` |
+| New file | `⌘N` |
+| New tab | `⌘T` |
+| Next / previous tab | `⇧⇥` / `⌥⇧⇥` |
+| Open file | `⌘O` |
+| Go to file | `⌘P` |
+| Open workspace | `⌘⇧O` |
+| Save / save as | `⌘S` / `⌘⇧S` |
+| Close file | `⌘W` |
+| Find / replace | `⌘F` / `⌘R` |
+| Find in workspace | `⌘⇧F` |
+| Toggle zen mode | `⌘⇧J` |
+| Toggle file tree | `⌘\` |
+| Toggle preview (Markdown) | `⌘⇧P` |
+| Bold / italic (Markdown) | `⌘B` / `⌘I` |
+| Switch appearance | `⌘⇧L` |
+| Settings | `⌘,` |
+| Show chrome | `⌘.` |
+| Zoom in / out / reset | `⌘+` / `⌘-` / `⌘0` |
+
+## Configuration
+
+Every setting lives in one TOML file, `~/.kayet/config.toml`. Settings can be changed in the Settings window (`⌘,`) or by editing the file directly; the effect is the same either way. Changes in the window apply and are saved immediately; `Edit as Text File` at the top of the window (or `Edit Settings File` in the command palette) opens the file in kayet, and changes apply as soon as it is saved. The file is created on first launch; missing keys are filled in with their defaults and written back. A file that fails to parse is left untouched and defaults are used.
+
+```toml
+[workspace]
+path = "~/.kayet/workspace"  # folder shown in the file tree
+show_hidden_files = false    # list dotfiles in the tree
+
+[ui]
+theme = "kayet"              # "kayet", a built-in theme or ~/.kayet/themes/
+mode = "system"              # "system" | "light" | "dark"
+sidebar_visible = false      # file tree shown on launch
+titlebar_pinned = false      # keep the title bar visible
+zen_mode = false             # centered cursor, dimmed paragraphs
+sidebar_width = 240          # 180–400 px
+preview_split = 0.5          # editor share of the split, 0.2–0.8
+open_in_new_tab = false      # open files in a new tab
+
+[editor]
+font_family = "mono"         # "mono" | "system" | font names
+font_size = 15               # px
+line_height = 1.6
+soft_wrap = true
+max_line_width = 72          # readable column, in characters
+autosave = false             # save after 1s of inactivity
+syntax_highlighting = true   # code and data/config files
+cursor = "blink"             # "blink" | "steady"
+spell_check = false          # prose files
+
+[window]
+width = 1000
+height = 700
+x = 0                        # 0, 0 = centered
+y = 0
+
+[updates]
+check_automatically = true   # look for a new release at launch and once a day
+```
+
+## Requirements
+
+macOS on Apple Silicon (M-series) or Intel, each with its own download.
+
+## Contact & Support
+
+Piotr Wittchen, software engineer and creator of kayet. Questions, feedback or bug reports: piotr@wittchen.io. I am available for contracts, project development and consulting.
+
+- Email: [piotr@wittchen.io](mailto:piotr@wittchen.io)
+- Website: [wittchen.io](https://wittchen.io)
+- GitHub: [github.com/pwittchen](https://github.com/pwittchen)
+- Source code: [github.com/pwittchen/kayet](https://github.com/pwittchen/kayet)

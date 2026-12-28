@@ -1,12 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>nox</title>
-  <link rel="canonical" href="https://noxterminal.app">
-  <meta http-equiv="refresh" content="0; url=https://noxterminal.app">
-</head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nox — a minimalistic, fast, native terminal for macOS</title>
+  <meta name="description" content="nox is a quiet, fast, native terminal for macOS, built in Rust with GPUI. Splits, tabs, workspaces, and a home for your AI coding agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nox">
+  <meta property="og:title" content="nox — a minimalistic, fast, native terminal for macOS">
+  <meta property="og:description" content="A quiet, fast, native terminal for macOS, built in Rust with GPUI. Splits, tabs, workspaces, and a home for your AI coding agents.">
+  <meta name="twitter:card" content="summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="./favicon-f9cj65af.png">
+  <link rel="apple-touch-icon" href="./icon-rehfk1ak.png">
+  <link rel="alternate" type="text/markdown" href="/p/nox/llms.txt" title="llms.txt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      const t = localStorage.getItem("nox-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"nox","description":"A minimalistic, fast, native terminal for macOS, built in Rust with GPUI.","applicationCategory":"DeveloperApplication","operatingSystem":"macOS 13+ (Apple Silicon)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/pwittchen/nox/releases/latest/download/nox-macos-aarch64.dmg","author":{"@type":"Person","name":"Piotr Wittchen"}}</script>
+  <script
+    defer
+    data-website-id="dfid_qJ03uxpvrxtG2wfjeAbFb"
+    data-domain="noxterminal.app"
+    src="https://datafa.st/js/script.cookieless.js">
+  </script>
+<link rel="stylesheet" crossorigin href="./index-wnbxfvz1.css"><script type="module" crossorigin src="./index-02h8rb6q.js"></script></head>
 <body>
-  <p>Redirecting to <a href="https://noxterminal.app">noxterminal.app</a></p>
+  <!-- The app's own icons (assets/icons/ui, assets/icons/process), stroked with currentColor. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sidebar" viewBox="0 0 16 16"><rect x="2" y="2.75" width="12" height="10.5" rx="1.5"/><path d="M6 2.75v10.5"/><path d="M3.75 5.5h0.5"/><path d="M3.75 7.5h0.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 16 16"><path d="M6.9 2.1h2.2l.4 1.6 1.3.7 1.6-.5 1.1 1.9-1.2 1.2v1.5l1.2 1.2-1.1 1.9-1.6-.5-1.3.7-.4 1.6H6.9l-.4-1.6-1.3-.7-1.6.5-1.1-1.9 1.2-1.2V7.2L2.5 6l1.1-1.9 1.6.5 1.3-.7z"/><circle cx="8" cy="8" r="2"/></symbol>
+    <symbol id="i-command" viewBox="0 0 16 16"><path d="M6 6h4v4H6z"/><path d="M6 6V4.5A1.5 1.5 0 1 0 4.5 6H6"/><path d="M10 6V4.5A1.5 1.5 0 1 1 11.5 6H10"/><path d="M6 10v1.5A1.5 1.5 0 1 1 4.5 10H6"/><path d="M10 10v1.5a1.5 1.5 0 1 0 1.5-1.5H10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10"/><path d="M3 8h10"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 16 16"><circle cx="4.5" cy="3.75" r="1.5"/><circle cx="4.5" cy="12.25" r="1.5"/><circle cx="11.5" cy="5.25" r="1.5"/><path d="M4.5 5.25v5.5"/><path d="M11.5 6.75c0 3-7 2.25-7 4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5 8 8.75l5.5-4.25"/></symbol>
+    <symbol id="i-splitv" viewBox="0 0 16 16"><rect x="2" y="2.75" width="12" height="10.5" rx="1.5"/><path d="M8 2.75v10.5"/></symbol>
+    <symbol id="i-splith" viewBox="0 0 16 16"><rect x="2" y="2.75" width="12" height="10.5" rx="1.5"/><path d="M2 8h12"/></symbol>
+    <symbol id="i-max" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 9 7"/><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5 7 9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8"/><path d="M12 4l-8 8"/></symbol>
+    <symbol id="i-term" viewBox="0 0 16 16"><path d="M3 4.5L6.5 8 3 11.5M8.5 12H13"/></symbol>
+    <symbol id="i-claude" viewBox="0 0 16 16"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2"/></symbol>
+    <symbol id="i-codex" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2"/><path d="M5.5 6.3L7.5 8l-2 1.7M8.8 10h2"/></symbol>
+    <symbol id="i-rust" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <a class="nav-brand" href="#top">
+      <img src="./icon-rehfk1ak.png" alt="" width="22" height="22">
+      <span>nox</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">features</a>
+      <a class="nav-docs" href="/p/nox/docs/">docs</a>
+      <a class="nav-cta" href="#download">install</a>
+      <a href="https://github.com/pwittchen/nox" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <button class="theme-toggle" type="button" aria-label="Theme: System" title="Theme: System">
+        <svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img class="hero-icon" src="./icon-rehfk1ak.png" alt="nox app icon" width="80" height="80">
+      <h1>nox</h1>
+      <p class="hero-lead">A minimalistic, fast, native terminal for macOS.</p>
+      <div class="cta">
+        <a class="btn-primary" href="https://github.com/pwittchen/nox/releases/latest/download/nox-macos-aarch64.dmg" data-fast-goal="download_dmg" data-fast-goal-location="hero"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
+        <button class="install-cmd" type="button" data-fast-goal="copy_brew_command" data-fast-goal-location="hero" aria-label="Copy the Homebrew install command"><code>brew install --cask pwittchen/tap/nox</code><svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg></button>
+      </div>
+      <p class="note">macOS 13+ · Apple Silicon · free &amp; open source · <a href="https://www.youtube.com/watch?v=5mnJeyUlhRc" data-video="5mnJeyUlhRc" data-video-times="0:34" data-fast-goal="watch_video" data-fast-goal-location="hero">watch the video</a><span class="anim-control"> · <button class="anim-toggle" type="button" aria-pressed="false" aria-label="Pause or resume the animation"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z"/></svg><span>pause animation</span></button></span></p>
+    </section>
+
+    <!-- Mirrors the app (crates/nox_ui chrome.rs / pane.rs): 38px title bar, workspace chip, tab
+         pills, a pane card inset 6px with 28px pane headers; colors are the active theme's. -->
+    <section id="preview" class="showcase" aria-label="nox window preview">
+      <div class="nw" id="term">
+        <div class="nw-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="nw-btn"><svg class="ic"><use href="#i-sidebar"/></svg></span>
+          <span class="nw-chip"><i></i>nox</span>
+          <div class="nw-tabs">
+            <span class="nw-tab active"><span class="nw-ti"><svg class="ic tint-claude"><use href="#i-claude"/></svg><em class="tdot" id="tab1-dot"></em></span><span class="nw-tl">1 Stream PTY output in chunks</span></span>
+            <span class="nw-tab"><span class="nw-ti"><svg class="ic"><use href="#i-codex"/></svg><em class="tdot waiting"></em></span><span class="nw-tl">2 Fix the flaky API test</span></span>
+            <span class="nw-tab nw-tab-3"><span class="nw-ti"><svg class="ic"><use href="#i-term"/></svg></span><span class="nw-tl">3 pw@mbp:~/notes</span></span>
+          </div>
+          <span class="nw-grab"></span>
+          <span class="nw-btn"><svg class="ic"><use href="#i-settings"/></svg></span>
+          <span class="nw-btn"><svg class="ic"><use href="#i-command"/></svg></span>
+          <span class="nw-btn"><svg class="ic"><use href="#i-plus"/></svg></span>
+        </div>
+        <div class="nw-card">
+          <div class="pane focused pane-agent">
+            <div class="ph"><span class="ph-l"><svg class="ic tint-claude"><use href="#i-claude"/></svg><span class="ph-title">Stream PTY output in chunks</span><span class="ph-meta"><span><svg class="ic"><use href="#i-branch"/></svg>feat/stream</span><span class="ag-state" id="agent-state">working · 2m 4s</span></span></span><span class="ph-ctl"><svg class="ic"><use href="#i-splitv"/></svg><svg class="ic"><use href="#i-splith"/></svg><svg class="ic"><use href="#i-max"/></svg><svg class="ic"><use href="#i-close"/></svg></span></div>
+            <pre class="pane-out" data-script="agent"></pre>
+          </div>
+          <div class="pane-col">
+            <div class="pane">
+              <div class="ph"><span class="ph-l"><svg class="ic"><use href="#i-rust"/></svg><span class="ph-title">cargo</span><span class="ph-meta"><span><svg class="ic"><use href="#i-branch"/></svg>feat/stream</span></span></span><span class="ph-ctl"><svg class="ic"><use href="#i-splitv"/></svg><svg class="ic"><use href="#i-splith"/></svg><svg class="ic"><use href="#i-max"/></svg><svg class="ic"><use href="#i-close"/></svg></span></div>
+              <pre class="pane-out" data-script="cargo"></pre>
+            </div>
+            <div class="pane">
+              <div class="ph"><span class="ph-l"><svg class="ic"><use href="#i-term"/></svg><span class="ph-title">pw@mbp:~/dev/nox</span><span class="ph-meta"><span><svg class="ic"><use href="#i-branch"/></svg>feat/stream</span><span class="mail" id="mail" hidden><svg class="ic"><use href="#i-mail"/></svg>1</span></span></span><span class="ph-ctl"><svg class="ic"><use href="#i-splitv"/></svg><svg class="ic"><use href="#i-splith"/></svg><svg class="ic"><use href="#i-max"/></svg><svg class="ic"><use href="#i-close"/></svg></span></div>
+              <pre class="pane-out" data-script="shell"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="theme-picker">
+        <div class="theme-chips" role="radiogroup" aria-label="Theme of the preview" id="theme-chips"></div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Fast. Native. Quiet.</h2>
+      <div class="grid">
+        <div>
+          <h3>Native to the metal</h3>
+          <p>Rust and GPUI on Metal, text shaped by Core Text. A usable prompt in well under 150&nbsp;ms.</p>
+        </div>
+        <div>
+          <h3>Splits, tabs, workspaces</h3>
+          <p>Split with <kbd>⌘D</kbd>, nest as deep as you like, and switch between projects with <kbd>⌘P</kbd>.</p>
+        </div>
+        <div>
+          <h3>Comes back after a reboot</h3>
+          <p>Tabs, splits and working directories return, and every agent resumes its conversation.</p>
+        </div>
+        <div>
+          <h3>One keystroke away</h3>
+          <p>Every command is in the palette, <kbd>⌘K</kbd>, and every shortcut is rebindable.</p>
+        </div>
+        <div>
+          <h3>Tuned in plain text</h3>
+          <p>One TOML file, applied live on save. 18 themes and 9 mono fonts are built in.</p>
+        </div>
+        <div>
+          <h3>Nothing phones home</h3>
+          <p>No account, no telemetry, no built-in AI. nox hosts agents; it isn’t one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agents" class="agents">
+      <h2>A home for your agents.</h2>
+      <div class="agents-grid">
+        <div class="notes">
+          <div>
+            <h3>Knows the state</h3>
+            <p>See which panes run Claude Code, Codex or Gemini CLI, and whether they are working, idle or need input.</p>
+          </div>
+          <div>
+            <h3>Taps you on the shoulder</h3>
+            <p>A sound and a notification when an agent needs you. <kbd>⌘J</kbd> jumps straight to it.</p>
+          </div>
+          <div>
+            <h3>Lets them cooperate</h3>
+            <p>Messages, waits and file claims over a local Unix socket. Never a network port, always visible to you.</p>
+          </div>
+        </div>
+        <div class="cli-window">
+<pre class="cli-code"><code><span class="c-com"># every pane has `nox` on its PATH and its own identity</span>
+<span class="c-prompt">$</span> nox name backend
+<span class="c-prompt">$</span> nox status working -m <span class="c-str">"refactoring"</span>
+<span class="c-prompt">$</span> nox msg reviewer <span class="c-str">"feat/x is ready"</span>
+<span class="c-prompt">$</span> nox wait backend          <span class="c-com"># block until its turn ends</span>
+<span class="c-prompt">$</span> nox claim src/parser/ -m <span class="c-str">"rewriting"</span>
+<span class="c-err">✗ claimed by backend: rewriting</span> <span class="c-com"># exit 3</span>
+<span class="c-prompt">$</span> nox spawn --split right -- cargo test
+<span class="c-ok">pane 7</span>
+<span class="c-prompt">$</span> claude mcp add nox -- nox mcp <span class="c-com"># same ops as MCP tools</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="download">
+      <h2>Stay in command.</h2>
+      <div class="cta">
+        <a class="btn-primary" href="https://github.com/pwittchen/nox/releases/latest/download/nox-macos-aarch64.dmg" data-fast-goal="download_dmg" data-fast-goal-location="download"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download for Mac</a>
+        <button class="install-cmd" type="button" data-fast-goal="copy_brew_command" data-fast-goal-location="download" aria-label="Copy the Homebrew install command"><code>brew install --cask pwittchen/tap/nox</code><svg class="icon-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.5 3.5L13 4.5"/></svg></button>
+      </div>
+      <p class="note"><a href="https://github.com/pwittchen/nox/releases">release notes</a> · update with <code>brew upgrade --cask nox</code></p>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2>Contact &amp; Support</h2>
+      <p class="lead">Questions, feedback or a bug report? Email me and I'll get back to you. <br>I am available for contracts, project development and consulting.</p>
+      <div class="contact">
+        <img class="contact-avatar" src="./avatar-6jcdr89d.png" alt="Piotr Wittchen" width="64" height="64" loading="lazy">
+        <div class="contact-body">
+          <h3 class="contact-name">Piotr Wittchen</h3>
+          <p class="contact-role">software engineer · creator of nox</p>
+          <p class="contact-links"><a href="https://wittchen.io" target="_blank" rel="noopener">wittchen.io</a><span class="dot" aria-hidden="true">·</span><a href="https://github.com/pwittchen" target="_blank" rel="noopener">github.com/pwittchen</a><span class="dot" aria-hidden="true">·</span><a href="https://github.com/pwittchen/nox" target="_blank" rel="noopener">Source code</a></p>
+        </div>
+        <a class="btn-primary contact-button" href="mailto:piotr@wittchen.io"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="M2.25 4.25 8 8.75l5.75-4.5"/></svg>piotr@wittchen.io</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <a class="nav-brand" href="#top"><img src="./icon-rehfk1ak.png" alt="" width="22" height="22"><span>nox</span></a>
+        <p>A minimalistic, fast, native terminal for macOS. Free and open source.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Product</p>
+        <ul>
+          <li><a href="#download">Download</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/ROADMAP.md">Roadmap</a></li>
+          <li><a href="https://github.com/pwittchen/nox">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">Docs</p>
+        <ul>
+          <li><a href="/p/nox/docs/">Documentation</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/SPEC.md">Specification</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/ARCH.md">Architecture</a></li>
+          <li><a href="https://github.com/pwittchen/nox/blob/master/LICENSE">License</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-title">More apps</p>
+        <ul>
+          <li><a href="/p/horin/" target="_blank" rel="noopener">horin — calendar</a></li>
+          <li><a href="/p/nodio/" target="_blank" rel="noopener">nodio — notes</a></li>
+          <li><a href="/p/kayet/" target="_blank" rel="noopener">kayet — text editor</a></li>
+          <li><a href="https://zoramail.app/" target="_blank" rel="noopener">zora — email</a></li>
+          <li><a href="/p/aictl/" target="_blank" rel="noopener">aictl — AI agent</a></li>
+        </ul>
+        <p class="footer-title">For AI Agents</p>
+        <ul>
+          <li><a href="/p/nox/llms.txt">llms.txt</a></li>
+          <li><a href="/p/nox/llms-full.txt">llms-full.txt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <a href="https://wittchen.io" target="_blank" rel="noopener">Piotr Wittchen</a> · <a href="https://vcu.sh/" target="_blank" rel="noopener">VCU</a></span>
+      <span>made in Poland, Europe 🇵🇱 🇪🇺</span>
+    </div>
+  </footer>
+
+  <dialog class="video-modal" aria-label="nox demo video">
+    <button class="video-close" type="button" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    <div class="video-frame"></div>
+  </dialog>
+
+  
 </body>
 </html>

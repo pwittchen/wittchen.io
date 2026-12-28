@@ -1,0 +1,144 @@
+# horin — full description
+
+horin is a minimalistic, fast, native calendar for macOS, built in Rust with Tauri. Tagline:
+"time, on your terms." Free and open source under the Apache License 2.0. Requires macOS 14 or
+newer, on Apple Silicon or Intel.
+
+## How it gets your calendars
+
+horin reads and writes the calendars that are already set up on the Mac. Google, iCloud,
+Exchange and CalDAV accounts are added once in System Settings → Internet Accounts, and horin
+sees them through Apple's EventKit. There is no sign-in screen, no OAuth, no API keys and no
+server of its own: macOS syncs the accounts, and horin shows them.
+
+Not supported (EventKit limits): adding or editing invitees, creating Meet / Zoom links,
+replying to invitations (use "Open in Calendar"), reminders / tasks, creating or deleting
+calendars and accounts.
+
+## Install
+
+- Homebrew: `brew install --cask pwittchen/tap/horin` (also links the `horin` command)
+- DMG: horin-macos-aarch64.dmg (Apple Silicon) or horin-macos-x86_64.dmg (Intel) from
+  https://github.com/pwittchen/horin/releases/latest, then drag horin into Applications
+- Updates: horin checks GitHub Releases shortly after launch and once a day and offers to
+  install new versions; "Check for Updates…" in the app menu checks right away. With Homebrew,
+  `brew upgrade --greedy` updates it too.
+
+## Features
+
+- Day, Week (default), Month and Year views, a mini month in the sidebar
+- Calendars grouped by account in the sidebar; show or hide each one without affecting other devices
+- Create events by dragging on the grid or pressing C: title, time, calendar, location, notes,
+  URL, alerts and simple repeat; move, resize, edit and delete events; undo and redo
+- Event alerts as macOS notifications
+- Join button for Google Meet, Zoom, Teams, Webex and Slack links (⌘J joins the selected or next meeting)
+- Menu bar item with the next event and a countdown, and a popover with the rest of today,
+  tomorrow's first events and a Join button
+- Command palette (⌘K) with event search across ±1 year
+- World clocks in the sidebar and an optional secondary time zone column
+- Local MCP server for AI agents (optional, off by default)
+- The `horin` command line tool
+- `~/.horin/config.toml`, applied live; a Settings window over the same file
+- 17 bundled themes (catppuccin, everforest, flexoki, gruvbox, kanagawa, nord, rose-pine,
+  solarized, tokyo-night, zenwritten, modus, 1984, ayu, bluloco, github, vitesse, white) plus
+  the built-in `horin` palette; light and dark modes follow the system; custom themes in
+  ~/.horin/themes/
+- No telemetry, no account, no built-in AI
+
+## Menu bar
+
+Styles (`[menubar] style`): `event_and_countdown` (icon + title + time until it, e.g.
+"Design review · in 12m"), `countdown` ("in 12m"), `icon` (a calendar page with today's day
+number; details on click) and `off`. An event starting within `soon_minutes` (15) wins over an
+event in progress. Clicking the item opens a popover with the next event, a Join button, the
+rest of today and tomorrow.
+
+## MCP server
+
+Off by default; turn it on in Settings → MCP and use "Copy client config". For Claude Code:
+
+    claude mcp add --scope user horin -- /Applications/horin.app/Contents/MacOS/horin mcp
+
+`horin mcp` is a stdio bridge to the running app; it reads the port and token from
+~/.horin/mcp.json, so the client's config never holds the token. The server listens on
+127.0.0.1 only, refuses requests from browsers (any Origin) and other host names, and needs a
+bearer token kept in the Keychain. Turn off "Allow changes" to make it read-only, and choose
+which calendars agents can see. Agent changes show up in the window right away and can be
+undone with ⌘Z.
+
+Tools: list_calendars, list_events, get_event, search_events, next_event, find_free_time,
+create_event, update_event, delete_event, open_in_horin.
+
+## Command line
+
+The app binary doubles as the `horin` command (Homebrew links it; with the DMG use
+horin → Install Command Line Tool…). It asks the running app over a local socket, starting it
+in the background when needed, because macOS gives Calendar access to horin, not the terminal.
+
+    horin today                                         # today's agenda
+    horin week                                          # the next 7 days
+    horin next                                          # what the menu bar shows
+    horin free 1h --days 3                              # free slots of an hour
+    horin free 1h --all-day                             # ... with all-day events as busy
+    horin add "Deep work" tomorrow 9:00-11:00 -c Work   # create an event
+    horin edit Standup --start 9:30                     # move the next "Standup"
+    horin search dentist --json                         # machine-readable output
+
+## Keyboard shortcuts
+
+- New event: C / ⌘N
+- Today: T
+- Previous / next period: K / J, ← / →
+- Day / Week / Month / Year view: D / W / M / Y
+- Go to date: G
+- Command palette / search: ⌘K
+- Toggle sidebar: ⌘\ ; toggle details panel: ⌘⌥\
+- Refresh: ⌘R
+- Text size bigger / smaller / reset: ⌘+ / ⌘- / ⌘0
+- Taller / shorter hours in the grid: ⌘⌥+ / ⌘⌥-
+- Join meeting: ⌘J
+- Delete selected event: ⌫
+- Undo / redo: ⌘Z / ⌘⇧Z
+- Settings: ⌘,
+- Switch appearance: ⌘⇧L
+- Toggle window from anywhere: ⌃⌥⌘C
+
+Single-letter shortcuts work only when no text field is focused.
+
+## Configuration (~/.horin/config.toml, excerpt)
+
+If the folder ~/.config/horin exists, horin uses it instead of ~/.horin for everything.
+
+    [ui]
+    theme = "horin"
+    mode = "system"                # "system" | "light" | "dark"
+    time_zones = []                # world clocks, e.g. ["New York=America/New_York"]
+
+    [view]
+    default_view = "week"          # "day" | "week" | "month" | "year"
+    first_day_of_week = "system"   # "system" | "monday" | "sunday" | "saturday"
+    time_format = "24h"            # "24h" | "12h"
+    date_format = "system"         # "system" | "YYYY-MM-DD" | "DD.MM.YYYY" | "DD/MM/YYYY" | "MM/DD/YYYY" | "D MMM YYYY" | "MMM D, YYYY"
+    day_start_hour = 8
+    secondary_timezone = ""
+
+    [events]
+    default_duration = 30
+    default_alert = 10
+
+    [menubar]
+    style = "event_and_countdown"  # "event_and_countdown" | "countdown" | "icon" | "off"
+    soon_minutes = 15
+
+    [mcp]
+    enabled = false
+    allow_changes = true
+
+## Contact & Support
+
+Piotr Wittchen, software engineer and creator of horin. Questions, feedback or bug reports: piotr@wittchen.io. I am available for contracts, project development and consulting.
+
+- Email: [piotr@wittchen.io](mailto:piotr@wittchen.io)
+- Website: [wittchen.io](https://wittchen.io)
+- GitHub: [github.com/pwittchen](https://github.com/pwittchen)
+- Source code: [github.com/pwittchen/horin](https://github.com/pwittchen/horin)

@@ -1,0 +1,55 @@
+# nodio
+
+> nodio is the minimalistic note taking app for macOS (macOS 14+, Apple Silicon), built in Rust
+> with Tauri. Every note is a plain Markdown file in a folder you choose. On top of Markdown it
+> adds a live preview, clickable task lists, tables that compute like a spreadsheet and charts
+> drawn from those tables. Free and open source (Apache-2.0). No account, no cloud, no telemetry.
+
+## Install
+
+- Homebrew: `brew install --cask pwittchen/tap/nodio` (installs nodio.app and the `nodio` command)
+- DMG, Apple Silicon: https://github.com/pwittchen/nodio/releases/latest/download/nodio-macos-aarch64.dmg
+- Update: nodio checks GitHub Releases and offers to install new versions; `brew upgrade --greedy` works too
+
+## Features
+
+- Notes are plain `.md` files in a working directory; folders are the only structure; images live
+  next to notes in `.img/` folders. nodio writes nothing else into the folder; app state lives in `~/.nodio/`
+- Editor and live preview, one at a time (⌘⇧P) or side by side; read mode (⌘E), focus mode (⌘⇧J)
+- Clickable checkboxes in the preview that update the file
+- Computed tables: cells starting with `=` are formulas (`=SUM([Amount])`, `=[@Price]*[@Qty]`,
+  `COUNTIF`, `SUMIF`, `PROGRESS`, `LOOKUP`, …), summary rows, column formats, dropdown columns
+  with colored options, sparklines (`=SPARK(B2:B13)`), inline formulas in prose; table settings
+  live in an invisible HTML comment, so files stay valid GitHub Markdown
+- Charts from tables in a ` ```chart ` block: bar, hbar, line, area, pie, donut, scatter
+- Smart Markdown editor (CodeMirror 6): list continuation, table editing with Tab, slash menu, emoji
+- Command palette (⌘K), quick open (⌘P), full-text search (⌘⇧F), go to heading (⌘⇧R)
+- Links between notes are plain relative Markdown links: `[[` inserts one, the preview lists
+  backlinks ("Linked from"), renaming or moving a note or folder rewrites the links to it
+- Daily notes (⌘⇧T opens `Daily/YYYY-MM-DD.md`) and note templates (notes in `Templates/`, with
+  `{{date}}`, `{{time}}`, `{{title}}` placeholders)
+- Home screen with a time-of-day greeting, recent notes, tasks, stats and an activity grid; a library of all notes
+- Git awareness: branch, GitHub remote, uncommitted changes, tree colors; Git Sync commits, pulls
+  (fast-forward or rebase) and pushes the workspace after the user confirms the message
+- Optional local MCP server for AI agents (off by default, read only unless allowed): syntax_guide,
+  check_note, list_notes, read_note, read_note_rendered, search, list_tasks, get_table,
+  eval_formula, workspace_info, create_note, update_note, append_to_note, toggle_task, move_note
+- The `nodio` command line tool: list, read, search, create, append, move and check notes, tasks,
+  computed tables, formulas, open in the app; `--json` everywhere
+- Configuration in `~/.nodio/config.toml`; 17 bundled themes (shared with kayet and nox), light and dark
+
+## Links
+
+- Full description (features, formulas, charts, MCP, CLI, shortcuts, config): /llms-full.txt
+- Documentation (Markdown, formulas, charts, CLI, MCP, shortcuts): /docs/
+- Source: https://github.com/pwittchen/nodio
+- README: https://raw.githubusercontent.com/pwittchen/nodio/master/README.md
+- Specification: https://raw.githubusercontent.com/pwittchen/nodio/master/SPEC.md
+- Formulas and charts: https://raw.githubusercontent.com/pwittchen/nodio/master/docs/formulas-and-charts.md
+- Command line: https://raw.githubusercontent.com/pwittchen/nodio/master/docs/cli.md
+- Releases: https://github.com/pwittchen/nodio/releases
+
+## Contact
+
+- [Email](mailto:piotr@wittchen.io): questions, feedback and bug reports
+- [Author's website](https://wittchen.io)
