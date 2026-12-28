@@ -1,0 +1,22 @@
+{{- /*
+  Returns the URLs of the HTML pages in a directory of static/, with its
+  subdirectories. Only pages whose canonical URL is their own are included,
+  so redirects and duplicates are left out.
+*/ -}}
+{{- $dir := . -}}
+{{- $urls := slice -}}
+{{- range readDir (path.Join "static" $dir) -}}
+  {{- $path := path.Join $dir .Name -}}
+  {{- if .IsDir -}}
+    {{- $urls = $urls | append (partial "static_pages.html" $path) -}}
+  {{- else if strings.HasSuffix .Name ".html" -}}
+    {{- $url := absURL (strings.TrimSuffix "index.html" $path) -}}
+    {{- range findRE `<link[^>]*rel="?canonical[^>]*>` (readFile (path.Join "static" $path)) 1 -}}
+      {{- $canonical := replaceRE `.*href="?([^" >]+).*` "$1" . -}}
+      {{- if eq $canonical $url -}}
+        {{- $urls = $urls | append $url -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $urls -}}
