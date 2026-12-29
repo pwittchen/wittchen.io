@@ -1,0 +1,6 @@
+var w=(a,e=document)=>e.querySelector(a),d=(a,e=document)=>[...e.querySelectorAll(a)],s=(a)=>a.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");function u(a){return a.split(`
+`).map((t)=>{let i=/^(\[\[?[^\]]+\]\]?)(.*)$/.exec(t);if(i)return`<span class="t-table">${s(i[1])}</span>${e(i[2])}`;return e(t)}).join(`
+`);function e(t){let i=/("(?:[^"\\]|\\.)*")|(#.*$)|(\b\d+(?:\.\d+)*\b)|([A-Za-z][\w-]*(?=\s*=))/g,o="",n=0;for(let r of t.matchAll(i)){o+=s(t.slice(n,r.index));let[c,h,g,m]=r;o+=`<span class="${h?"t-str":g?"t-com":m?"t-num":"t-key"}">${s(c)}</span>`,n=r.index+c.length}return o+s(t.slice(n))}}function v(a){return a.split(`
+`).map((e)=>{let t=e.indexOf("#");return t<0?s(e):`${s(e.slice(0,t))}<span class="t-com">${s(e.slice(t))}</span>`}).join(`
+`)}function l(a){let e=a.textContent??"",t=a.dataset.lang;a.innerHTML=t==="toml"?u(e):t==="plain"?s(e):v(e)}function p(a=document){for(let e of d(".copy",a)){let t=e.closest(".shell");if(t&&!t.querySelector("pre")?.textContent?.trim().includes(`
+`))t.classList.add("single");e.addEventListener("click",async()=>{let i=e.closest(".shell, .code")?.querySelector("pre")?.textContent??"";try{await navigator.clipboard.writeText(i.trim()),e.textContent="Copied ✓"}catch{e.textContent="Select and copy"}setTimeout(()=>e.textContent="Copy",1600)})}}for(let a of d("pre[data-lang]"))l(a);p();
