@@ -10,14 +10,22 @@
 #   tech               - technologies, as a list
 #   stars              - GitHub stars, as text (e.g. "2.5k+")
 #   note               - short remark, optionally with note_url
+#   home               - false hides a commercial app on the home page
 
 commercial:
   - name: zora
     icon: /projects/zora.png
-    description: Native, fast email client for macOS
+    description: Native, fast email client for macOS, for Gmail and any IMAP/SMTP account
     tech: [Rust]
     note: paid, with a 14-day free trial
     website: https://zoramail.app
+  - name: yapa
+    icon: /projects/yapa.png
+    description: Tiny, fast, on-device voice dictation app for macOS, with meeting notes
+    tech: [Rust]
+    note: coming soon, not available yet
+    website: https://openyapa.app
+    home: false
 
 ai:
   - name: aictl

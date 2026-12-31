@@ -49,7 +49,7 @@
             </script>
         </section>
 
-        {{- with hugo.Data.projects.commercial }}
+        {{- with where hugo.Data.projects.commercial "home" "ne" false }}
         <section class="home-projects reveal" style="--i: 1" aria-labelledby="projects-title">
             <h2 id="projects-title" class="latest-title">commercial apps</h2>
             <p class="home-projects-lead">Paid apps I build and sell as an indie developer.</p>
