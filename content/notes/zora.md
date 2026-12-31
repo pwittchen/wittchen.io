@@ -1,13 +1,14 @@
 ---
 title: "zora: a minimal email client for Mac"
 date: 2026-12-10T12:00:00+01:00
-description: "zora is a calm, minimal email client for macOS for Gmail and IMAP accounts. I built it as an alternative to Notion Mail after Notion stopped developing it. It's my first paid product as an indie developer: a one-time €99 license with a free 14-day trial."
+description: "zora is a calm, minimal macOS email client for Gmail, Outlook and IMAP accounts. I built it as an alternative to Notion Mail after Notion stopped developing it. It's my first paid product as an indie developer: a one-time €99 license with a free 14-day trial."
 keywords:
 - zora
 - email client for Mac
 - minimal email app for Mac
 - Notion Mail alternative
 - Gmail app for Mac
+- Outlook email client for Mac
 - macOS mail client
 - indie developer
 tags:
@@ -24,7 +25,7 @@ tags:
 
 <img src="/posts/2026/zora/zora-logo.png" alt="zora logo, a minimal email client for Mac" width="160" style="border: none;">
 
-**[zora](https://zoramail.app) is a calm, minimal email client for macOS.** It works with Gmail and any IMAP/SMTP account (iCloud Mail, Fastmail, Yahoo and others), keeps mail on your Mac, opens it instantly and works offline. Its tagline is "email for your Mac, without the noise". I built it as an alternative to Notion Mail, and it's **my first paid product as an indie developer**.
+**[zora](https://zoramail.app) is a calm, minimal email client for macOS.** It works with Gmail, Outlook and any IMAP/SMTP account (iCloud Mail, Fastmail, Yahoo and others), keeps mail on your Mac, opens it instantly and works offline. Its tagline is "email for your Mac, without the noise". I built it as an alternative to Notion Mail, and it's **my first paid product as an indie developer**.
 
 Website: [zoramail.app](https://zoramail.app).
 
@@ -33,7 +34,7 @@ Website: [zoramail.app](https://zoramail.app).
 ## TL;DR
 
 - **What it is:** a native email app for Mac (macOS 14 or later, Apple Silicon and Intel).
-- **Accounts:** Gmail (signed in with Google, labels included) and any IMAP/SMTP account, several of them in one window.
+- **Accounts:** Gmail (signed in with Google, labels included), Outlook.com and Microsoft 365 (signed in with Microsoft) and any IMAP/SMTP account, several of them in one window.
 - **Who it's for:** people who want a clean, minimalistic, keyboard-first email app for Mac without clutter.
 - **Why it exists:** Notion stopped developing Notion Mail. zora is my take on what Notion Mail could have been: better, faster, smarter, more minimalistic, less buggy and more configurable.
 - **Price:** a one-time €99 lifetime license, no subscription, with a free 14-day trial. One license covers up to 3 Macs.
@@ -58,11 +59,11 @@ If you're looking for a **clean, minimalistic email app for Mac**, zora is for y
 - want an inbox that shows content first and stays quiet around it,
 - prefer the keyboard over the mouse,
 - use Gmail labels and want them to behave like labels, not folders,
-- have more than one account (for example Gmail plus iCloud or Fastmail),
+- have more than one account (for example Gmail plus Outlook, iCloud or Fastmail),
 - would rather pay once than keep paying a subscription,
 - care about where their mail and passwords go.
 
-It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windows or web version), it doesn't support Outlook or Exchange yet, and it has no team features. It does fewer things, and tries to do them well.
+It's not for everyone, and that's on purpose. zora is Mac only (no iPhone, Windows or web version), it doesn't connect to a company's own Exchange server other than over IMAP, and it has no team features. It does fewer things, and tries to do them well.
 
 ## Main features
 
@@ -116,7 +117,7 @@ So if you like zora, the best thing you can do is try it, tell me what you think
 ## FAQ
 
 **What is zora?**
-zora is a minimal email client for macOS that works with Gmail and any IMAP/SMTP account. It's made by one independent developer, Piotr Wittchen.
+zora is a minimal email client for macOS that works with Gmail, Outlook and any IMAP/SMTP account. It's made by one independent developer, Piotr Wittchen.
 
 **Is zora a good Notion Mail alternative?**
 Yes. zora was built specifically as an alternative to Notion Mail after Notion stopped developing it. Like Notion Mail, it works on top of Gmail, so you sign in with the same Google account and your mail and labels are already there.
@@ -125,7 +126,7 @@ Yes. zora was built specifically as an alternative to Notion Mail after Notion s
 zora costs €99 once, as a lifetime license with no subscription. Every feature is included in the free 14-day trial, and one license covers up to 3 Macs.
 
 **Which email accounts does zora support?**
-Gmail and any IMAP/SMTP account, such as iCloud Mail, Fastmail or Yahoo. Outlook and Microsoft 365 aren't supported yet.
+Gmail, Outlook.com, Microsoft 365 and any IMAP/SMTP account, such as iCloud Mail, Fastmail or Yahoo. Some organizations have to approve zora before you can sign in with a Microsoft 365 work account.
 
 **Does zora send my email through its own servers?**
 No. zora has no server between you and your mail provider. Mail is stored on your Mac, and credentials are kept in the macOS Keychain.

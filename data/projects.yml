@@ -15,7 +15,7 @@
 commercial:
   - name: zora
     icon: /projects/zora.png
-    description: Native, fast email client for macOS, for Gmail and any IMAP/SMTP account
+    description: Native, fast macOS email client for Gmail, Outlook and any IMAP/SMTP account
     tech: [Rust]
     note: paid, with a 14-day free trial
     website: https://zoramail.app
