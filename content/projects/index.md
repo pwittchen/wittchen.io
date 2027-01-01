@@ -18,10 +18,6 @@ The projects below are made by me as a solo founder and indie developer.
 
 A selection of my free and open-source projects, grouped by area — from AI and desktop apps to Android libraries.
 
-### AI
-
-{{< projects "ai" >}}
-
 ### Desktop Apps
 
 {{< projects "desktop" >}}

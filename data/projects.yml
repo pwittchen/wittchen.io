@@ -27,19 +27,6 @@ commercial:
     website: https://openyapa.app
     home: false
 
-ai:
-  - name: aictl
-    icon: /projects/aictl.png
-    description: Native general-purpose AI agent for the terminal and macOS desktop, and LLM proxy server
-    tech: [Rust]
-    repo: https://github.com/pwittchen/aictl
-    website: /p/aictl/
-  - name: wavo
-    repo: https://github.com/pwittchen/wavo
-    tech_icon: rust
-    description: AI agent for music processing, based on Telegram, demix and plainsong
-    tech: [Rust]
-
 desktop:
   - name: kayet
     icon: /projects/kayet.png
@@ -69,6 +56,12 @@ desktop:
     tech: [Rust]
     repo: https://github.com/pwittchen/nodio
     website: /p/nodio/
+  - name: aictl
+    icon: /projects/aictl.png
+    description: Native general-purpose AI agent for the terminal and macOS desktop, and LLM proxy server
+    tech: [Rust]
+    repo: https://github.com/pwittchen/aictl
+    website: /p/aictl/
 
 devtools:
   - name: jrs
@@ -116,6 +109,11 @@ audio:
     tech_icon: rust
     description: Self-hosted minimal web app for storing and playing music files
     tech: [Rust, JS]
+  - name: wavo
+    repo: https://github.com/pwittchen/wavo
+    tech_icon: rust
+    description: AI agent for music processing, based on Telegram, demix and plainsong
+    tech: [Rust]
 
 web:
   - name: varun.surf
